@@ -1,0 +1,176 @@
+2026-11-28T16:34:52+00:00 - Apple M1, 8 cpus - clang version 22.1.8
+reference R : FAUST Version 2.95.4 ; Source commit: 43f203513 - cpp - -O3 -ffast-math -march=native
+cert7 : FAUST Version 2.94.1 ; Source commit: 89cfbad3b - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+cert8 : FAUST Version 2.95.4 ; Source commit: f12cba381 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+9 rounds, the median ; every time / R of its precision
+
+== cpp-f
+program                       cert7        cert8
+sine                           0.79         0.79
+fm_pad                         0.57         0.57
+additive64                     0.24         0.24
+noise                          0.73         0.73
+tanh_drive                     0.36         0.36
+biquad8                        0.81         0.81
+peq10                          0.73         0.73
+svf_mod                        1.04         1.02
+fir32c                         1.14         1.13
+hoa_decoder_x                  0.86         0.86
+mixer16_x                      0.89         0.96
+freeverb                       0.95         0.95
+fdn8                           0.93         0.93
+diffuser32                     0.73         0.73
+zita_rev                       1.00         0.99
+clarinet                       0.92         0.92
+violin                         1.03         1.04
+frenchbell                     1.01         1.01
+crybaby                        1.26         1.26
+moog_vcf                       1.25         1.25
+compressor                     1.06         1.06
+distortion                     0.63         0.63
+phaser                         1.12         1.11
+flanger                        0.97         0.97
+pitch_shifter                  0.29         0.29
+dattorro                       0.59         0.59
+karplus                        1.02         1.02
+bubble                         1.04         1.04
+virtual_analog                 0.48         0.48
+diode_ladder                   1.06         1.05
+filter_bank                    0.95         0.94
+noise_gate                     1.21         1.21
+exciter                        1.21         1.21
+autopan                        0.88         0.88
+greyhole                       0.93         0.93
+tapiir                         1.08         1.08
+hoa_octo                       0.05         0.05
+flute                          0.26         0.26
+geometric mean                 0.75         0.75
+
+== cpp-d
+program                       cert7        cert8
+sine                           0.84         0.84
+fm_pad                         1.01         1.01
+additive64                     0.96         0.95
+noise                          0.54         0.53
+tanh_drive                     0.99         1.00
+biquad8                        1.03         1.03
+peq10                          0.82         0.83
+svf_mod                        1.06         1.06
+fir32c                         1.10         1.10
+hoa_decoder_x                  0.88         0.88
+mixer16_x                      0.83         0.83
+freeverb                       0.97         0.97
+fdn8                           0.88         0.88
+diffuser32                     0.79         0.79
+zita_rev                       0.87         0.86
+clarinet                       0.85         0.85
+violin                         1.61         1.64
+frenchbell                     1.05         1.05
+crybaby                        1.49         1.49
+moog_vcf                       1.32         1.32
+compressor                     1.07         1.07
+distortion                     0.34         0.34
+phaser                         1.08         1.08
+flanger                        0.98         0.98
+pitch_shifter                  0.20         0.20
+dattorro                       0.58         0.58
+karplus                        0.95         0.95
+bubble                         1.01         1.01
+virtual_analog                 0.62         0.62
+diode_ladder                   1.10         1.10
+filter_bank                    0.80         0.80
+noise_gate                     1.34         1.34
+exciter                        1.29         1.27
+autopan                        0.58         0.58
+greyhole                       0.89         0.89
+tapiir                         1.07         1.07
+hoa_octo                       0.10         0.10
+flute                          0.18         0.18
+geometric mean                 0.80         0.80
+
+== ocpp-f   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp        cert7        cert8
+sine                           0.66         0.47         0.47
+fm_pad                         1.03         0.56         0.56
+additive64                     0.92         0.14         0.14
+noise                          0.53         0.27         0.27
+tanh_drive                     1.04         0.36         0.36
+biquad8                        0.56         0.56         0.56
+peq10                          0.57         0.44         0.45
+svf_mod                        0.85         2.26         2.26
+fir32c                         0.71         0.67         0.67
+hoa_decoder_x                  1.00         0.86         0.86
+mixer16_x                      1.00         0.89         0.89
+freeverb                       0.63         0.55         0.55
+fdn8                           0.91         0.72         0.72
+diffuser32                     0.50         0.57         0.57
+zita_rev                       0.73         0.57         0.57
+clarinet                       0.74         0.72         0.72
+violin                         0.69         1.00         1.00
+frenchbell                     0.32         0.25         0.25
+crybaby                        0.53         0.79         0.79
+moog_vcf                       0.78         1.03         1.03
+compressor                     0.93         1.03         1.03
+distortion                     0.47         0.23         0.23
+phaser                         0.94         1.11         1.11
+flanger                        0.90         0.81         0.81
+pitch_shifter                  0.91         0.22         0.22
+dattorro                       0.44         0.26         0.26
+karplus                        0.66         0.65         0.65
+bubble                         0.65         0.70         0.69
+virtual_analog                 0.82         0.45         0.45
+diode_ladder                   1.03         0.97         0.97
+filter_bank                    0.70         0.73         0.71
+noise_gate                     0.55         0.74         0.74
+exciter                        1.25         1.22         1.20
+autopan                        0.85         0.87         0.87
+greyhole                       0.85         0.81         0.81
+tapiir                         0.83         0.94         0.94
+hoa_octo                       0.97         0.05         0.05
+flute                          0.75         0.20         0.20
+geometric mean                 0.74         0.55         0.55
+
+== ocpp-d   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp        cert7        cert8
+sine                           1.00         0.84         0.85
+fm_pad                         1.00         1.01         1.01
+additive64                     1.00         1.11         1.11
+noise                          1.00         0.53         0.53
+tanh_drive                     0.99         0.99         1.00
+biquad8                        1.00         0.98         0.98
+peq10                          1.21         0.83         0.82
+svf_mod                        1.01         1.07         1.07
+fir32c                         0.85         0.67         0.67
+hoa_decoder_x                  1.00         0.88         0.88
+mixer16_x                      1.04         0.84         0.84
+freeverb                       1.13         0.78         0.78
+fdn8                           1.05         0.83         0.83
+diffuser32                     1.53         0.69         0.69
+zita_rev                       1.08         0.85         0.85
+clarinet                       0.99         0.93         0.93
+violin                         1.09         1.53         1.53
+frenchbell                     0.34         0.43         0.43
+crybaby                        1.01         1.50         1.50
+moog_vcf                       0.83         1.32         1.32
+compressor                     0.97         1.08         1.08
+distortion                     1.00         0.34         0.34
+phaser                         1.03         1.07         1.07
+flanger                        1.37         1.36         1.36
+pitch_shifter                  1.00         0.24         0.24
+dattorro                       0.97         0.58         0.58
+karplus                        0.94         0.91         0.91
+bubble                         1.10         1.05         1.05
+virtual_analog                 0.88         0.56         0.56
+diode_ladder                   1.06         1.07         1.07
+filter_bank                    0.74         0.45         0.45
+noise_gate                     1.00         1.34         1.34
+exciter                        1.08         1.28         1.28
+autopan                        0.98         0.59         0.59
+greyhole                       0.88         0.75         0.75
+tapiir                         1.01         1.08         1.08
+hoa_octo                       1.03         0.10         0.10
+flute                          0.98         0.17         0.17
+geometric mean                 0.99         0.76         0.76
+
+above 1.05 : additive64 cert7-ocpp-d 1.11, additive64 cert8-ocpp-d 1.11, bubble cert7-ocpp-d 1.05, bubble cert8-ocpp-d 1.05, compressor cert7-cpp-d 1.07, compressor cert7-cpp-f 1.06, compressor cert7-ocpp-d 1.08, compressor cert8-cpp-d 1.07, compressor cert8-cpp-f 1.06, compressor cert8-ocpp-d 1.08, crybaby cert7-cpp-d 1.49, crybaby cert7-cpp-f 1.26, crybaby cert7-ocpp-d 1.50, crybaby cert8-cpp-d 1.49, crybaby cert8-cpp-f 1.26, crybaby cert8-ocpp-d 1.50, diode_ladder cert7-cpp-d 1.10, diode_ladder cert7-cpp-f 1.06, diode_ladder cert7-ocpp-d 1.07, diode_ladder cert8-cpp-d 1.10, diode_ladder cert8-cpp-f 1.05, diode_ladder cert8-ocpp-d 1.07, exciter cert7-cpp-d 1.29, exciter cert7-cpp-f 1.21, exciter cert7-ocpp-d 1.28, exciter cert7-ocpp-f 1.22, exciter cert8-cpp-d 1.27, exciter cert8-cpp-f 1.21, exciter cert8-ocpp-d 1.28, exciter cert8-ocpp-f 1.20, fir32c cert7-cpp-d 1.10, fir32c cert7-cpp-f 1.14, fir32c cert8-cpp-d 1.10, fir32c cert8-cpp-f 1.13, flanger cert7-ocpp-d 1.36, flanger cert8-ocpp-d 1.36, moog_vcf cert7-cpp-d 1.32, moog_vcf cert7-cpp-f 1.25, moog_vcf cert7-ocpp-d 1.32, moog_vcf cert8-cpp-d 1.32, moog_vcf cert8-cpp-f 1.25, moog_vcf cert8-ocpp-d 1.32, noise_gate cert7-cpp-d 1.34, noise_gate cert7-cpp-f 1.21, noise_gate cert7-ocpp-d 1.34, noise_gate cert8-cpp-d 1.34, noise_gate cert8-cpp-f 1.21, noise_gate cert8-ocpp-d 1.34, phaser cert7-cpp-d 1.08, phaser cert7-cpp-f 1.12, phaser cert7-ocpp-d 1.07, phaser cert7-ocpp-f 1.11, phaser cert8-cpp-d 1.08, phaser cert8-cpp-f 1.11, phaser cert8-ocpp-d 1.07, phaser cert8-ocpp-f 1.11, svf_mod cert7-cpp-d 1.06, svf_mod cert7-ocpp-d 1.07, svf_mod cert7-ocpp-f 2.26, svf_mod cert8-cpp-d 1.06, svf_mod cert8-ocpp-d 1.07, svf_mod cert8-ocpp-f 2.26, tapiir cert7-cpp-d 1.07, tapiir cert7-cpp-f 1.08, tapiir cert7-ocpp-d 1.08, tapiir cert8-cpp-d 1.07, tapiir cert8-cpp-f 1.08, tapiir cert8-ocpp-d 1.08, violin cert7-cpp-d 1.61, violin cert7-ocpp-d 1.53, violin cert8-cpp-d 1.64, violin cert8-ocpp-d 1.53
+noise, the gap between the two best rounds : median 0.0 %, 90th percentile 0.3 %
