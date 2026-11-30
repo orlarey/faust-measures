@@ -1,0 +1,71 @@
+2026-11-29T09:21:42+00:00 - Apple M5, 10 cpus - Apple clang version 21.0.0 (clang-2100.4.1.1)
+reference R : FAUST Version 2.95.4 ; Source commit: 43f203513 - cpp - -O3 -ffast-math -march=native
+cert8 : FAUST Version 2.95.4 ; Source commit: f12cba381 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+9 rounds, the median ; every time / R of its precision
+
+== cpp-f
+program                       cert8
+2dKirchhoffThinPlate           0.53
+StiffString                    0.43
+dx7                            1.05
+FFT                            0.66
+englishBell                    1.01
+vocoder                        1.03
+oneSourceToStereo              0.01
+karplus32                      0.83
+zitaRev                        0.89
+virtualAnalog                  0.67
+multibandfilter                0.93
+parametric_eq                  0.74
+geometric mean                 0.51
+
+== cpp-d
+program                       cert8
+2dKirchhoffThinPlate           0.60
+StiffString                    0.41
+dx7                            1.01
+FFT                            0.59
+englishBell                    0.95
+vocoder                        1.08
+oneSourceToStereo              0.01
+karplus32                      1.02
+zitaRev                        0.68
+virtualAnalog                  0.53
+multibandfilter                0.87
+parametric_eq                  0.76
+geometric mean                 0.52
+
+== ocpp-f   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp        cert8
+2dKirchhoffThinPlate           1.05         0.50
+StiffString                    0.59         0.27
+dx7                            1.07         1.12
+FFT                            0.84         0.70
+englishBell                    0.32         0.25
+vocoder                        0.43         0.18
+oneSourceToStereo              1.02         0.01
+karplus32                      0.90         0.73
+zitaRev                        0.87         0.55
+virtualAnalog                  0.81         0.59
+multibandfilter                0.44         0.37
+parametric_eq                  1.00         0.65
+geometric mean                 0.73         0.33
+
+== ocpp-d   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp        cert8
+2dKirchhoffThinPlate           1.02         0.51
+StiffString                    0.59         0.43
+dx7                            1.04         1.08
+FFT                            0.88         0.62
+englishBell                    0.29         0.39
+vocoder                        0.53         0.34
+oneSourceToStereo              1.00         0.01
+karplus32                      1.02         1.04
+zitaRev                        0.98         0.63
+virtualAnalog                  0.90         0.47
+multibandfilter                1.01         0.86
+parametric_eq                  0.88         0.67
+geometric mean                 0.80         0.43
+
+above 1.05 : dx7 cert8-ocpp-d 1.08, dx7 cert8-ocpp-f 1.12, vocoder cert8-cpp-d 1.08
+noise, the gap between the two best rounds : median 0.1 %, 90th percentile 0.5 %
