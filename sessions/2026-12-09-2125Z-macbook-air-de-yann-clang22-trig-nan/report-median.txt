@@ -1,0 +1,72 @@
+2026-12-09T21:25:54+00:00 - Apple M1, 8 cpus - clang version 22.1.8
+reference R : FAUST Version 2.96.1 ; Source commit: 6e68a8ae9 - cpp - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math -include /private/tmp/claude-501/-Users-yannorlarey-Documents-Install-faust/7c80a0c8-8620-48ec-83b0-8edc6af94aed/scratchpad/prs/perf/basket/ftz.h
+trig : FAUST Version 2.96.1 ; Source commit: 2fde42579 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+nancmp : FAUST Version 2.96.1 ; Source commit: 709e73930 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+9 rounds, the median ; every time / R of its precision
+
+== cpp-f
+program                        trig       nancmp
+2dKirchhoffThinPlate           1.00     1.00 (=)
+StiffString                    1.00     1.00 (=)
+dx7                            1.00     1.00 (=)
+FFT                            1.00     1.00 (=)
+englishBell                    1.00     1.00 (=)
+vocoder                        1.00     1.00 (=)
+oneSourceToStereo              1.00     1.00 (=)
+karplus32                      1.00     1.00 (=)
+zitaRev                        1.00     1.00 (=)
+virtualAnalog                  1.00     1.00 (=)
+multibandfilter                1.02     1.02 (=)
+parametric_eq                  1.00     1.00 (=)
+geometric mean                 1.00         1.00
+
+== cpp-d
+program                        trig       nancmp
+2dKirchhoffThinPlate           1.00     1.00 (=)
+StiffString                    1.00     1.00 (=)
+dx7                            1.00     1.00 (=)
+FFT                            1.00     1.00 (=)
+englishBell                    1.00     1.00 (=)
+vocoder                        1.00     1.00 (=)
+oneSourceToStereo              1.00     1.00 (=)
+karplus32                      1.00     1.00 (=)
+zitaRev                        1.00     1.00 (=)
+virtualAnalog                  1.00     1.00 (=)
+multibandfilter                1.00     1.00 (=)
+parametric_eq                  1.00     1.00 (=)
+geometric mean                 1.00         1.00
+
+== ocpp-f   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp         trig       nancmp
+2dKirchhoffThinPlate           0.87         0.87     0.87 (=)
+StiffString                    0.57         0.57     0.57 (=)
+dx7                            1.01         1.01     1.01 (=)
+FFT                            0.99         0.99     0.99 (=)
+englishBell                    0.25         0.25     0.25 (=)
+vocoder                        0.17         0.18     0.18 (=)
+oneSourceToStereo              0.94         0.94     0.94 (=)
+karplus32                      0.91         0.91     0.91 (=)
+zitaRev                        0.59         0.59     0.59 (=)
+virtualAnalog                  0.87         0.87     0.87 (=)
+multibandfilter                0.67         0.67     0.67 (=)
+parametric_eq                  0.88         0.88     0.88 (=)
+geometric mean                 0.65         0.65         0.65
+
+== ocpp-d   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp         trig       nancmp
+2dKirchhoffThinPlate           0.80         0.80     0.80 (=)
+StiffString                    0.96         0.96     0.96 (=)
+dx7                            1.01         1.01     1.01 (=)
+FFT                            0.90         0.90     0.90 (=)
+englishBell                    0.41         0.41     0.41 (=)
+vocoder                        0.33         0.33     0.33 (=)
+oneSourceToStereo              1.00         1.00     1.00 (=)
+karplus32                      1.03         1.03     1.03 (=)
+zitaRev                        0.98         0.98     0.98 (=)
+virtualAnalog                  0.90         0.90     0.90 (=)
+multibandfilter                1.02         1.02     1.02 (=)
+parametric_eq                  0.90         0.90     0.90 (=)
+geometric mean                 0.81         0.81         0.81
+
+above 1.05 : none
+noise, the gap between the two best rounds : median 0.0 %, 90th percentile 0.4 %
