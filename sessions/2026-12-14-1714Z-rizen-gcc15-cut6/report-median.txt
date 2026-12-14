@@ -1,0 +1,72 @@
+2026-12-14T17:14:15+00:00 - AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 cpus - g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+reference R : FAUST Version 2.96.1 ; Source commit: e141f80f2 - cpp - -O3 -ffast-math -march=native
+plain : FAUST Version 2.96.1 ; Source commit: 3ed93ad1c - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+cut : FAUST Version 2.96.1 ; Source commit: 3ed93ad1c - faust -cut - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+9 rounds, the median ; every time / R of its precision
+
+== cpp-f
+program                       plain          cut
+2dKirchhoffThinPlate           0.88     0.88 (=)
+StiffString                    0.80     0.80 (=)
+dx7                            1.06     1.06 (=)
+FFT                            0.96     0.96 (=)
+englishBell                    1.03     1.03 (=)
+vocoder                        0.96     0.96 (=)
+oneSourceToStereo              0.01     0.01 (=)
+karplus32                      1.01     1.01 (=)
+zitaRev                        0.96     0.96 (=)
+virtualAnalog                  0.80     0.80 (=)
+multibandfilter                0.97     0.97 (=)
+parametric_eq                  0.76     0.76 (=)
+geometric mean                 0.62         0.62
+
+== cpp-d
+program                       plain          cut
+2dKirchhoffThinPlate           0.94     0.94 (=)
+StiffString                    1.05     1.05 (=)
+dx7                            0.99     0.99 (=)
+FFT                            0.99     0.99 (=)
+englishBell                    1.17     1.17 (=)
+vocoder                        0.97     0.97 (=)
+oneSourceToStereo              1.12     1.12 (=)
+karplus32                      1.02     1.02 (=)
+zitaRev                        1.05     1.05 (=)
+virtualAnalog                  1.19     1.19 (=)
+multibandfilter                0.86     0.86 (=)
+parametric_eq                  0.81     0.81 (=)
+geometric mean                 1.01         1.01
+
+== ocpp-f   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp        plain          cut
+2dKirchhoffThinPlate           1.11         0.52     0.52 (=)
+StiffString                    0.20         0.23     0.23 (=)
+dx7                            1.00         1.02     1.02 (=)
+FFT                            0.46         0.92     0.92 (=)
+englishBell                    0.22         0.27     0.27 (=)
+vocoder                        0.08         0.10     0.10 (=)
+oneSourceToStereo              1.07         0.01     0.01 (=)
+karplus32                      0.68         0.74         0.53
+zitaRev                        0.63         0.61     0.61 (=)
+virtualAnalog                  1.07         0.87     0.87 (=)
+multibandfilter                0.74         0.64     0.64 (=)
+parametric_eq                  0.81         0.50         0.44
+geometric mean                 0.54         0.35         0.34
+
+== ocpp-d   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp        plain          cut
+2dKirchhoffThinPlate           1.98         1.80     1.80 (=)
+StiffString                    0.40         0.46     0.46 (=)
+dx7                            0.95         0.92     0.92 (=)
+FFT                            0.50         1.03     1.03 (=)
+englishBell                    0.35         0.42     0.42 (=)
+vocoder                        0.21         0.26     0.26 (=)
+oneSourceToStereo              1.00         1.15     1.15 (=)
+karplus32                      0.91         0.94         0.66
+zitaRev                        0.96         1.03     1.03 (=)
+virtualAnalog                  0.97         1.12     1.12 (=)
+multibandfilter                1.00         0.88     0.88 (=)
+parametric_eq                  0.62         0.47         0.44
+geometric mean                 0.70         0.77         0.75
+
+above 1.05 : 2dKirchhoffThinPlate cut-ocpp-d 1.80, 2dKirchhoffThinPlate plain-ocpp-d 1.80, StiffString cut-cpp-d 1.05, StiffString plain-cpp-d 1.05, dx7 cut-cpp-f 1.06, dx7 plain-cpp-f 1.06, englishBell cut-cpp-d 1.17, englishBell plain-cpp-d 1.17, oneSourceToStereo cut-cpp-d 1.12, oneSourceToStereo cut-ocpp-d 1.15, oneSourceToStereo plain-cpp-d 1.12, oneSourceToStereo plain-ocpp-d 1.15, virtualAnalog cut-cpp-d 1.19, virtualAnalog cut-ocpp-d 1.12, virtualAnalog plain-cpp-d 1.19, virtualAnalog plain-ocpp-d 1.12, zitaRev cut-cpp-d 1.05, zitaRev plain-cpp-d 1.05
+noise, the gap between the two best rounds : median 0.0 %, 90th percentile 0.2 %
