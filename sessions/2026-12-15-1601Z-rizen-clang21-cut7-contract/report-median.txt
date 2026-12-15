@@ -1,0 +1,88 @@
+2026-12-15T16:01:34+00:00 - AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 cpus - Ubuntu clang version 21.1.8 (6ubuntu1)
+reference R : FAUST Version 2.96.1 ; Source commit: e141f80f2 - cpp - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+plain : FAUST Version 2.96.1 ; Source commit: bc69842be - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+loops2 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -cut -cut-loops 2 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+loops3 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -cut -cut-loops 3 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+loops4 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -cut -cut-loops 4 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+loops6 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -cut -cut-loops 6 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+loops8 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -cut -cut-loops 8 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+9 rounds, the median ; every time / R of its precision
+
+== cpp-f
+program                       plain       loops2       loops3       loops4       loops6       loops8
+2dKirchhoffThinPlate           1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+StiffString                    1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+dx7                            1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+FFT                            1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+englishBell                    1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+vocoder                        1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+oneSourceToStereo              1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+karplus32                      1.01     1.01 (=)     1.01 (=)     1.01 (=)     1.01 (=)     1.01 (=)
+zitaRev                        1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+virtualAnalog                  1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+multibandfilter                1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+parametric_eq                  1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+geometric mean                 1.00         1.00         1.00         1.00         1.00         1.00
+
+== cpp-d
+program                       plain       loops2       loops3       loops4       loops6       loops8
+2dKirchhoffThinPlate           1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+StiffString                    1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+dx7                            1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+FFT                            1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+englishBell                    1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+vocoder                        1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+oneSourceToStereo              1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+karplus32                      1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+zitaRev                        1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+virtualAnalog                  1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+multibandfilter                1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+parametric_eq                  1.00     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)     1.00 (=)
+geometric mean                 1.00         1.00         1.00         1.00         1.00         1.00
+
+== ocpp-f   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp        plain       loops2       loops3       loops4       loops6       loops8
+2dKirchhoffThinPlate           0.65         0.65     0.65 (=)     0.65 (=)     0.65 (=)     0.65 (=)     0.65 (=)
+StiffString                  0.30 !       0.32 !   0.32 (=) !   0.32 (=) !   0.32 (=) !   0.32 (=) !   0.32 (=) !
+dx7                            1.02         1.03         0.98     0.98 (=)     0.98 (=)     0.98 (=)     0.98 (=)
+FFT                            0.86         0.86         0.86     0.86 (=)     0.86 (=)     0.86 (=)     0.86 (=)
+englishBell                    0.26         0.26         0.26     0.26 (=)     0.26 (=)     0.26 (=)     0.26 (=)
+vocoder                      0.14 ?       0.14 ?   0.14 (=) ?   0.14 (=) ?   0.14 (=) ?   0.14 (=) ?   0.14 (=) ?
+oneSourceToStereo              0.71         0.71     0.71 (=)     0.71 (=)     0.71 (=)     0.71 (=)     0.71 (=)
+karplus32                      0.91         0.91         0.60     0.60 (=)     0.60 (=)     0.60 (=)     0.60 (=)
+zitaRev                        0.60         0.60     0.60 (=)     0.60 (=)     0.60 (=)     0.60 (=)     0.60 (=)
+virtualAnalog                  0.95         0.95     0.95 (=)     0.95 (=)     0.95 (=)     0.95 (=)     0.95 (=)
+multibandfilter                0.51         0.51     0.51 (=)     0.51 (=)     0.51 (=)     0.51 (=)     0.51 (=)
+parametric_eq                  0.77         0.77         0.55         0.49         0.51         0.51     0.51 (=)
+geometric mean                 0.56         0.56         0.52         0.52         0.52         0.52         0.52
+
+== ocpp-d   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp        plain       loops2       loops3       loops4       loops6       loops8
+2dKirchhoffThinPlate           0.91         0.91     0.91 (=)     0.91 (=)     0.91 (=)     0.91 (=)     0.91 (=)
+StiffString                    0.56         0.56     0.56 (=)     0.56 (=)     0.56 (=)     0.56 (=)     0.56 (=)
+dx7                            1.02         1.02         1.02     1.02 (=)     1.02 (=)     1.02 (=)     1.02 (=)
+FFT                            0.94         0.94         0.94     0.94 (=)     0.94 (=)     0.94 (=)     0.94 (=)
+englishBell                    0.26         0.26         0.26     0.26 (=)     0.26 (=)     0.26 (=)     0.26 (=)
+vocoder                      0.20 ?       0.20 ?   0.20 (=) ?   0.20 (=) ?   0.20 (=) ?   0.20 (=) ?   0.20 (=) ?
+oneSourceToStereo              1.01         1.01     1.01 (=)     1.01 (=)     1.01 (=)     1.01 (=)     1.01 (=)
+karplus32                      1.07         1.08         0.75     0.75 (=)     0.75 (=)     0.75 (=)     0.75 (=)
+zitaRev                        0.87         0.87     0.87 (=)     0.87 (=)     0.87 (=)     0.87 (=)     0.87 (=)
+virtualAnalog                  0.64         0.64     0.64 (=)     0.64 (=)     0.64 (=)     0.64 (=)     0.64 (=)
+multibandfilter                1.11         1.11     1.11 (=)     1.11 (=)     1.11 (=)     1.11 (=)     1.11 (=)
+parametric_eq                  0.73         0.73         0.56         0.52         0.50         0.46     0.46 (=)
+geometric mean                 0.69         0.69         0.66         0.65         0.65         0.65         0.65
+
+above 1.05 : karplus32 plain-ocpp-d 1.08, multibandfilter loops2-ocpp-d 1.11, multibandfilter loops3-ocpp-d 1.11, multibandfilter loops4-ocpp-d 1.11, multibandfilter loops6-ocpp-d 1.11, multibandfilter loops8-ocpp-d 1.11, multibandfilter plain-ocpp-d 1.11
+noise, the gap between the two best rounds : median 0.0 %, 90th percentile 0.3 %
+suspect times (below 1/5 or above 5 times R) : vocoder loops2-ocpp-d 0.20, vocoder loops2-ocpp-f 0.14, vocoder loops3-ocpp-d 0.20, vocoder loops3-ocpp-f 0.14, vocoder loops4-ocpp-d 0.20, vocoder loops4-ocpp-f 0.14, vocoder loops6-ocpp-d 0.20, vocoder loops6-ocpp-f 0.14, vocoder loops8-ocpp-d 0.20, vocoder loops8-ocpp-f 0.14, vocoder md-ocpp-d 0.20, vocoder md-ocpp-f 0.14, vocoder plain-ocpp-d 0.20, vocoder plain-ocpp-f 0.14
+
+check : 48000 frames of every variant against R of its precision, close at most -60 dB under the peak of R : 49 close, 7 divergent, 256 identical
+  the largest error of a close variant in double precision : -149.4 dB (StiffString plain-ocpp-d)
+  the largest error of a close variant in single precision : -82.9 dB (parametric_eq plain-ocpp-f)
+  StiffString loops2-ocpp-f : divergent, -20.6 dB, from frame 616
+  StiffString loops3-ocpp-f : divergent, -20.6 dB, from frame 616
+  StiffString loops4-ocpp-f : divergent, -20.6 dB, from frame 616
+  StiffString loops6-ocpp-f : divergent, -20.6 dB, from frame 616
+  StiffString loops8-ocpp-f : divergent, -20.6 dB, from frame 616
+  StiffString md-ocpp-f : divergent, -20.6 dB, from frame 616
+  StiffString plain-ocpp-f : divergent, -20.6 dB, from frame 616

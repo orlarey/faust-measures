@@ -1,0 +1,5889 @@
+{
+ "meta": {
+  "date": "2026-12-15T16:29:43+00:00",
+  "machine": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 cpus",
+  "cxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "ref_name": "master-dev",
+  "flags": {
+   "ref": "-O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h",
+   "branch": "-O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h"
+  },
+  "levers": [],
+  "faust_options": {
+   "loops2": "-cut -cut-loops 2",
+   "loops3": "-cut -cut-loops 3",
+   "loops4": "-cut -cut-loops 4",
+   "loops6": "-cut -cut-loops 6",
+   "loops8": "-cut -cut-loops 8"
+  },
+  "descriptions": {
+   "plain": "the same binary without -cut",
+   "loops2": "-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 2 loops : a single cut, the code of 5d44bb77c.",
+   "loops3": "-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 3 loops.",
+   "loops4": "-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 4 loops : the default.",
+   "loops6": "-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 6 loops.",
+   "loops8": "-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 8 loops."
+  },
+  "arch": [
+   "/home/orlarey/fm-contributeur/faust-mdx/libraries/arch/cpu_arch.cpp",
+   "1751aa6765af91e47f701c62588f39cf874f97833204ebe4e201fced701c9576"
+  ],
+  "rounds": 9,
+  "configs": [
+   "cpp-f",
+   "cpp-d",
+   "ocpp-f",
+   "ocpp-d"
+  ],
+  "versions": [
+   "plain",
+   "loops2",
+   "loops3",
+   "loops4",
+   "loops6",
+   "loops8"
+  ],
+  "binaries": {
+   "ref": [
+    "/home/orlarey/fm-contributeur/faust-md-e141/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: e141f80f2"
+   ],
+   "plain": [
+    "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "loops2": [
+    "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "loops3": [
+    "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "loops4": [
+    "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "loops6": [
+    "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "loops8": [
+    "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ]
+  },
+  "basket": "basket",
+  "entries": [
+   "2dKirchhoffThinPlate",
+   "StiffString",
+   "dx7",
+   "FFT",
+   "englishBell",
+   "vocoder",
+   "oneSourceToStereo",
+   "karplus32",
+   "zitaRev",
+   "virtualAnalog",
+   "multibandfilter",
+   "parametric_eq"
+  ],
+  "failed": {},
+  "check": {
+   "samples": 48000,
+   "threshold_db": -60.0,
+   "arch": [
+    "/home/orlarey/fm-contributeur/faust-measures-cut8/tools/check_arch.cpp",
+    "d4502b9b7d371455a34b459da495f4f9528f5ed676b59c3680627718d017791f"
+   ]
+  },
+  "provenance": {
+   "binaries": {
+    "ref": {
+     "path": "/home/orlarey/fm-contributeur/faust-md-e141/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: e141f80f2",
+     "sha256": "d1c055a0f8bc6557df8a1d0afc881200c49cc62a8e3ffc5b00e8bd431ecf1752",
+     "commit": "e141f80f2",
+     "modified": false,
+     "repo": "/home/orlarey/fm-contributeur/faust-md-e141",
+     "commit_full": "e141f80f22465508f75ee2665d7be827a6b63472",
+     "tree": "aae04bc1119a6b9bd996433b608d40b7e654a537",
+     "subject": "Cmajor, FIR : read the output stream as a string stream only when it is one",
+     "committed": "2026-12-12T20:46:35+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "cut-mac",
+      "cut-mac2",
+      "cut-v2",
+      "cut-v3",
+      "cut-v4",
+      "cut-v5",
+      "cut-v6",
+      "cut-v7",
+      "origin",
+      "origin/cut",
+      "origin/master-dev"
+     ]
+    },
+    "plain": {
+     "path": "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "2bb4abf49adbbb4753b53d131d469d70baaf68f985d3e86fe46877acddb8c599",
+     "commit": "bc69842be",
+     "modified": false
+    },
+    "loops2": {
+     "path": "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "2bb4abf49adbbb4753b53d131d469d70baaf68f985d3e86fe46877acddb8c599",
+     "commit": "bc69842be",
+     "modified": false
+    },
+    "loops3": {
+     "path": "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "2bb4abf49adbbb4753b53d131d469d70baaf68f985d3e86fe46877acddb8c599",
+     "commit": "bc69842be",
+     "modified": false
+    },
+    "loops4": {
+     "path": "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "2bb4abf49adbbb4753b53d131d469d70baaf68f985d3e86fe46877acddb8c599",
+     "commit": "bc69842be",
+     "modified": false
+    },
+    "loops6": {
+     "path": "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "2bb4abf49adbbb4753b53d131d469d70baaf68f985d3e86fe46877acddb8c599",
+     "commit": "bc69842be",
+     "modified": false
+    },
+    "loops8": {
+     "path": "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "2bb4abf49adbbb4753b53d131d469d70baaf68f985d3e86fe46877acddb8c599",
+     "commit": "bc69842be",
+     "modified": false
+    }
+   },
+   "sources": {
+    "path": "/home/orlarey/fm-contributeur/faust-mdx",
+    "commit": "3ed93ad1c76c08c6a75fc6b6b6fc5ae8eac246e4",
+    "tree": "830667144bef02365873d2bdfef6a23b73183a0c",
+    "subject": "-cut : a cut is admitted by its density of buffers ; a settled block reads the cone as it is",
+    "branch": "cut-v7",
+    "changes": [],
+    "changed": 0
+   },
+   "libraries": {
+    "path": "/home/orlarey/fm-contributeur/faust-mdx/libraries",
+    "commit": "d02cd2479fa657bf25e0fe714efb01a26e33d811",
+    "tree": "d96072ec1070c6e20e65d5245c62de944a33d1e4",
+    "subject": "physmodels.lib: the formant filters interpolate the five values of their voice type",
+    "branch": "HEAD",
+    "changes": [],
+    "changed": 0
+   },
+   "tool": {
+    "path": "/home/orlarey/fm-contributeur/faust-measures-cut8/tools",
+    "commit": "aa2f7e7f50bfdcfa9bfc7328e1eba4255e0b32d8",
+    "tree": "5a8362c93470432293145c723b1b73a801280df1",
+    "subject": "Under --contract, the reference is compiled under the execution contract too",
+    "branch": "check",
+    "changes": [],
+    "changed": 0
+   },
+   "host": {
+    "hostname": "orlarey-AI-Series",
+    "system": "Linux-7.0.0-44-generic-x86_64-inconnu-with-glibc2.43",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 cpus",
+    "load": [
+     1.0,
+     1.0576171875,
+     1.37939453125
+    ],
+    "affinity": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "governor": "powersave",
+    "load_end": [
+     1.0009765625,
+     1.0615234375,
+     1.5224609375
+    ]
+   },
+   "command": [
+    "faust-measures-cut8/tools/mesure.py",
+    "run",
+    "--faust-root",
+    "faust-mdx",
+    "--ref",
+    "faust-md-e141/build/bin/faust",
+    "--version",
+    "plain=bin/faust-cut-bc69842be",
+    "--version",
+    "loops2=bin/faust-cut-bc69842be",
+    "--version",
+    "loops3=bin/faust-cut-bc69842be",
+    "--version",
+    "loops4=bin/faust-cut-bc69842be",
+    "--version",
+    "loops6=bin/faust-cut-bc69842be",
+    "--version",
+    "loops8=bin/faust-cut-bc69842be",
+    "--faust-options",
+    "loops2=-cut -cut-loops 2",
+    "--faust-options",
+    "loops3=-cut -cut-loops 3",
+    "--faust-options",
+    "loops4=-cut -cut-loops 4",
+    "--faust-options",
+    "loops6=-cut -cut-loops 6",
+    "--faust-options",
+    "loops8=-cut -cut-loops 8",
+    "--describe",
+    "plain=the same binary without -cut",
+    "--describe",
+    "loops2=-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 2 loops : a single cut, the code of 5d44bb77c.",
+    "--describe",
+    "loops3=-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 3 loops.",
+    "--describe",
+    "loops4=-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 4 loops : the default.",
+    "--describe",
+    "loops6=-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 6 loops.",
+    "--describe",
+    "loops8=-cut (bc69842be) : the per-sample loop of a chunk of 128 samples cut by minimum cuts, each loop of a cut cut again, the heaviest first, while it weighs at least -cut-min (200) and at most 8 loops.",
+    "--contract",
+    "--cxx",
+    "g++",
+    "--machine",
+    "rizen",
+    "--out",
+    "runs-cut7c/session-g++",
+    "--archive",
+    "cut7-contract"
+   ],
+   "basket": {
+    "name": "basket",
+    "file": "/home/orlarey/fm-contributeur/faust-measures-cut8/basket/entries.txt",
+    "sha256": "fcba278c930b9becf6cc5d765d9482528d5d6da644ff63e44731bb737e70a8ea",
+    "programs": {
+     "2dKirchhoffThinPlate": "5a96a4ca227257efb1add52c14d0b4aa723d79fa9cc76a8ebbb362d43dc28be6",
+     "StiffString": "48d9b03911445284bad62118bc4869dae775184e93aade3f56158e0f44398cf0",
+     "dx7": "61cf04b203c2298e57ac10e429fa6a56b620917af01fec7abe4f5de496f550b8",
+     "FFT": "5c577d49d2f384b15b2b7393262309bc5515b992dae97037f96fa0ab9b95521a",
+     "englishBell": "607ac4df2b1fac03d1c9fce2ad544a41d86beb7b4f44401bcce2a3987598306e",
+     "vocoder": "68b36b4d37ab96a7e793498c434f62e0a904cdbfa38897195c1d72be23c88a60",
+     "oneSourceToStereo": "4295ac9ea07befeba5152a82653d79230a578c1bc7f02433e231f025ebe636cc",
+     "karplus32": "521feb3a8b73990d958885fb2eb0f071b0ff86fdb4d8ffef618452752b095489",
+     "zitaRev": "a2b975c9c616c546d47b745853f730d6c1ebb61fb988415be05285604cbe4e9b",
+     "virtualAnalog": "6fac24fbf917d3c43317ac5f181a05bf28fe14fb958605a22e956a3d346d978d",
+     "multibandfilter": "e87df5c15bb669229ebe7dbdd3fcc746f820140e7854fa8414db6fec2beee46a",
+     "parametric_eq": "f0bc3d2a1e04edb0f1897dbe80384e8e3a8d42ded618092d122d8b1ace90d9ba"
+    },
+    "imports": {
+     "2dKirchhoffThinPlate": {},
+     "StiffString": {},
+     "dx7": {},
+     "FFT": {},
+     "englishBell": {},
+     "vocoder": {},
+     "oneSourceToStereo": {},
+     "karplus32": {},
+     "zitaRev": {},
+     "virtualAnalog": {},
+     "multibandfilter": {
+      "effect.lib": "c798a8a7b5f91cdb049f72541f10cfdb4d51ae2745fbd2d689ae7bb26a492aa2",
+      "filter.lib": "2fd2093784b9683930461b93d36e3155f60595a6e6836f2d7e919b39cdd7f844",
+      "math.lib": "3504f0a0a84116cccdc3bc3874f2b92992fdd14d52f8a54e996191368a456132",
+      "maxmsp.lib": "9dbde91e90177544869a8bc0e57ca53b65d6f67d20ea8708dbec5aa392d24f1e",
+      "music.lib": "1e301fdc20b94a90926323df5d5cd74eb8e13364d9a9a3c313f0373abcf4ad73",
+      "oscillator.lib": "2ab5c24e905ccd8acb998a0a1c151e58694c25b79aa5686e17bfcb79bebe2893"
+     },
+     "parametric_eq": {
+      "effect.lib": "c798a8a7b5f91cdb049f72541f10cfdb4d51ae2745fbd2d689ae7bb26a492aa2",
+      "filter.lib": "2fd2093784b9683930461b93d36e3155f60595a6e6836f2d7e919b39cdd7f844",
+      "math.lib": "3504f0a0a84116cccdc3bc3874f2b92992fdd14d52f8a54e996191368a456132",
+      "maxmsp.lib": "9dbde91e90177544869a8bc0e57ca53b65d6f67d20ea8708dbec5aa392d24f1e",
+      "music.lib": "1e301fdc20b94a90926323df5d5cd74eb8e13364d9a9a3c313f0373abcf4ad73",
+      "oscillator.lib": "2ab5c24e905ccd8acb998a0a1c151e58694c25b79aa5686e17bfcb79bebe2893"
+     }
+    }
+   },
+   "allow_modified": false,
+   "code": {
+    "2dKirchhoffThinPlate R-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate md-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate R-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate md-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate plain-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate plain-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate plain-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate plain-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate loops2-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate loops2-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate loops2-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate loops2-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate loops3-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate loops3-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate loops3-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate loops3-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate loops4-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate loops4-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate loops4-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate loops4-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate loops6-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate loops6-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate loops6-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate loops6-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate loops8-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate loops8-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate loops8-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate loops8-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "StiffString R-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString md-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString R-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString md-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString plain-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString plain-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString plain-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString plain-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString loops2-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString loops2-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString loops2-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString loops2-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString loops3-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString loops3-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString loops3-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString loops3-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString loops4-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString loops4-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString loops4-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString loops4-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString loops6-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString loops6-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString loops6-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString loops6-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString loops8-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString loops8-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString loops8-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString loops8-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "dx7 R-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 md-ocpp-d": "f96fda47db141b10e7843e691fe304cc1476026301629377eeb125ee3382ac3a",
+    "dx7 R-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 md-ocpp-f": "787ddba598c5b86c91870d3223a8e332eb1c36abe4349dc20cea999a0307cab9",
+    "dx7 plain-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 plain-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 plain-ocpp-f": "787ddba598c5b86c91870d3223a8e332eb1c36abe4349dc20cea999a0307cab9",
+    "dx7 plain-ocpp-d": "f96fda47db141b10e7843e691fe304cc1476026301629377eeb125ee3382ac3a",
+    "dx7 loops2-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 loops2-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 loops2-ocpp-f": "9f3bd2bf24bd4fb5a6a222192b0219a13f8e4ca00c4b3578ff49748abe73911f",
+    "dx7 loops2-ocpp-d": "783c2b5de459e28e5c3e76903b2c9a869e13b455e3e4a974bfe6147c8f6efc04",
+    "dx7 loops3-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 loops3-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 loops3-ocpp-f": "9f3bd2bf24bd4fb5a6a222192b0219a13f8e4ca00c4b3578ff49748abe73911f",
+    "dx7 loops3-ocpp-d": "783c2b5de459e28e5c3e76903b2c9a869e13b455e3e4a974bfe6147c8f6efc04",
+    "dx7 loops4-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 loops4-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 loops4-ocpp-f": "9f3bd2bf24bd4fb5a6a222192b0219a13f8e4ca00c4b3578ff49748abe73911f",
+    "dx7 loops4-ocpp-d": "783c2b5de459e28e5c3e76903b2c9a869e13b455e3e4a974bfe6147c8f6efc04",
+    "dx7 loops6-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 loops6-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 loops6-ocpp-f": "9f3bd2bf24bd4fb5a6a222192b0219a13f8e4ca00c4b3578ff49748abe73911f",
+    "dx7 loops6-ocpp-d": "783c2b5de459e28e5c3e76903b2c9a869e13b455e3e4a974bfe6147c8f6efc04",
+    "dx7 loops8-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 loops8-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 loops8-ocpp-f": "9f3bd2bf24bd4fb5a6a222192b0219a13f8e4ca00c4b3578ff49748abe73911f",
+    "dx7 loops8-ocpp-d": "783c2b5de459e28e5c3e76903b2c9a869e13b455e3e4a974bfe6147c8f6efc04",
+    "FFT R-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT md-ocpp-d": "9e952c1318781a4f481503147909e8416e084cda54ad4315996ae4ccd5c8a743",
+    "FFT R-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT md-ocpp-f": "e7b0f5a77be3e90e05e71e074ac4df82e7ed02d19e56bbeac9483d0e6f4b1fad",
+    "FFT plain-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT plain-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT plain-ocpp-f": "e7b0f5a77be3e90e05e71e074ac4df82e7ed02d19e56bbeac9483d0e6f4b1fad",
+    "FFT plain-ocpp-d": "9e952c1318781a4f481503147909e8416e084cda54ad4315996ae4ccd5c8a743",
+    "FFT loops2-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT loops2-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT loops2-ocpp-f": "ad9610bc1021d4cc5f5890efee265b2f68f40c1e8a6052ae5e9160adb97abe5a",
+    "FFT loops2-ocpp-d": "c14771d9c05beb8803cfb63aaf2a245229f833be33ee6f3b198270b12527f176",
+    "FFT loops3-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT loops3-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT loops3-ocpp-f": "ad9610bc1021d4cc5f5890efee265b2f68f40c1e8a6052ae5e9160adb97abe5a",
+    "FFT loops3-ocpp-d": "c14771d9c05beb8803cfb63aaf2a245229f833be33ee6f3b198270b12527f176",
+    "FFT loops4-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT loops4-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT loops4-ocpp-f": "ad9610bc1021d4cc5f5890efee265b2f68f40c1e8a6052ae5e9160adb97abe5a",
+    "FFT loops4-ocpp-d": "c14771d9c05beb8803cfb63aaf2a245229f833be33ee6f3b198270b12527f176",
+    "FFT loops6-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT loops6-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT loops6-ocpp-f": "ad9610bc1021d4cc5f5890efee265b2f68f40c1e8a6052ae5e9160adb97abe5a",
+    "FFT loops6-ocpp-d": "c14771d9c05beb8803cfb63aaf2a245229f833be33ee6f3b198270b12527f176",
+    "FFT loops8-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT loops8-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT loops8-ocpp-f": "ad9610bc1021d4cc5f5890efee265b2f68f40c1e8a6052ae5e9160adb97abe5a",
+    "FFT loops8-ocpp-d": "c14771d9c05beb8803cfb63aaf2a245229f833be33ee6f3b198270b12527f176",
+    "englishBell R-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell md-ocpp-d": "a56d68039aeee338b1ebc457070e7a032600ebe7ab405b1a93d27cb6bcf4be8a",
+    "englishBell R-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell md-ocpp-f": "463f571e770328e47d7e4bd178f11916d7fe3d8cffeec053d51628f14c911c4c",
+    "englishBell plain-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell plain-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell plain-ocpp-f": "463f571e770328e47d7e4bd178f11916d7fe3d8cffeec053d51628f14c911c4c",
+    "englishBell plain-ocpp-d": "a56d68039aeee338b1ebc457070e7a032600ebe7ab405b1a93d27cb6bcf4be8a",
+    "englishBell loops2-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell loops2-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell loops2-ocpp-f": "4fcd2987df6ec7346c382f518089d5d43326138082fbfc72c28b22e64e40325e",
+    "englishBell loops2-ocpp-d": "79015400a3b93d5002230a7ba5b9db2d0b621695579f91480f8007280e9fff8c",
+    "englishBell loops3-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell loops3-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell loops3-ocpp-f": "4fcd2987df6ec7346c382f518089d5d43326138082fbfc72c28b22e64e40325e",
+    "englishBell loops3-ocpp-d": "79015400a3b93d5002230a7ba5b9db2d0b621695579f91480f8007280e9fff8c",
+    "englishBell loops4-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell loops4-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell loops4-ocpp-f": "4fcd2987df6ec7346c382f518089d5d43326138082fbfc72c28b22e64e40325e",
+    "englishBell loops4-ocpp-d": "79015400a3b93d5002230a7ba5b9db2d0b621695579f91480f8007280e9fff8c",
+    "englishBell loops6-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell loops6-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell loops6-ocpp-f": "4fcd2987df6ec7346c382f518089d5d43326138082fbfc72c28b22e64e40325e",
+    "englishBell loops6-ocpp-d": "79015400a3b93d5002230a7ba5b9db2d0b621695579f91480f8007280e9fff8c",
+    "englishBell loops8-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell loops8-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell loops8-ocpp-f": "4fcd2987df6ec7346c382f518089d5d43326138082fbfc72c28b22e64e40325e",
+    "englishBell loops8-ocpp-d": "79015400a3b93d5002230a7ba5b9db2d0b621695579f91480f8007280e9fff8c",
+    "vocoder R-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder md-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder R-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder md-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder plain-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder plain-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder plain-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder plain-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder loops2-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder loops2-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder loops2-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder loops2-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder loops3-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder loops3-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder loops3-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder loops3-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder loops4-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder loops4-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder loops4-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder loops4-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder loops6-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder loops6-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder loops6-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder loops6-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder loops8-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder loops8-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder loops8-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder loops8-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "oneSourceToStereo R-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo md-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo R-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo md-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo plain-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo plain-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo plain-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo plain-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo loops2-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo loops2-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo loops2-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo loops2-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo loops3-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo loops3-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo loops3-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo loops3-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo loops4-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo loops4-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo loops4-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo loops4-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo loops6-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo loops6-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo loops6-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo loops6-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo loops8-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo loops8-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo loops8-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo loops8-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "karplus32 R-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 md-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "karplus32 R-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 md-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 plain-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 plain-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 plain-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 plain-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "karplus32 loops2-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 loops2-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 loops2-ocpp-f": "cc6abc9eff9ad0fd53b0ea4be083290b37ce59c85c27366c5bd432301c72adb1",
+    "karplus32 loops2-ocpp-d": "17294ccbbf289d0e0cfbcf2683dae5a8d11626adf21f012490b1f7ca027ade3d",
+    "karplus32 loops3-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 loops3-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 loops3-ocpp-f": "cc6abc9eff9ad0fd53b0ea4be083290b37ce59c85c27366c5bd432301c72adb1",
+    "karplus32 loops3-ocpp-d": "17294ccbbf289d0e0cfbcf2683dae5a8d11626adf21f012490b1f7ca027ade3d",
+    "karplus32 loops4-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 loops4-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 loops4-ocpp-f": "cc6abc9eff9ad0fd53b0ea4be083290b37ce59c85c27366c5bd432301c72adb1",
+    "karplus32 loops4-ocpp-d": "17294ccbbf289d0e0cfbcf2683dae5a8d11626adf21f012490b1f7ca027ade3d",
+    "karplus32 loops6-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 loops6-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 loops6-ocpp-f": "cc6abc9eff9ad0fd53b0ea4be083290b37ce59c85c27366c5bd432301c72adb1",
+    "karplus32 loops6-ocpp-d": "17294ccbbf289d0e0cfbcf2683dae5a8d11626adf21f012490b1f7ca027ade3d",
+    "karplus32 loops8-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 loops8-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 loops8-ocpp-f": "cc6abc9eff9ad0fd53b0ea4be083290b37ce59c85c27366c5bd432301c72adb1",
+    "karplus32 loops8-ocpp-d": "17294ccbbf289d0e0cfbcf2683dae5a8d11626adf21f012490b1f7ca027ade3d",
+    "zitaRev R-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev md-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev R-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev md-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev plain-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev plain-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev plain-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev plain-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev loops2-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev loops2-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev loops2-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev loops2-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev loops3-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev loops3-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev loops3-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev loops3-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev loops4-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev loops4-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev loops4-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev loops4-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev loops6-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev loops6-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev loops6-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev loops6-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev loops8-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev loops8-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev loops8-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev loops8-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "virtualAnalog R-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog md-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog R-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog md-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog plain-cpp-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog plain-cpp-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog plain-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog plain-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog loops2-cpp-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog loops2-cpp-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog loops2-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog loops2-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog loops3-cpp-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog loops3-cpp-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog loops3-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog loops3-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog loops4-cpp-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog loops4-cpp-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog loops4-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog loops4-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog loops6-cpp-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog loops6-cpp-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog loops6-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog loops6-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog loops8-cpp-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog loops8-cpp-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog loops8-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog loops8-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "multibandfilter R-d": "cde50ceebdbf107930dd206c8523c001f3aee3b33b12eefe7806c46881e92d9d",
+    "multibandfilter md-ocpp-d": "43342e82290f272eee9233a573a5a994bbd51f44588a9ab992a3f30f518d19aa",
+    "multibandfilter R-f": "ab301498d258fd72c21bfb41d843fb5fcf747ece9ab30324ad57afbd634eacc5",
+    "multibandfilter md-ocpp-f": "3db8a974d7ff753d2fd4863ce59490bf9b365e5d44c24c3cd7fc95b3bc1d9c3b",
+    "multibandfilter plain-cpp-f": "ab301498d258fd72c21bfb41d843fb5fcf747ece9ab30324ad57afbd634eacc5",
+    "multibandfilter plain-cpp-d": "cde50ceebdbf107930dd206c8523c001f3aee3b33b12eefe7806c46881e92d9d",
+    "multibandfilter plain-ocpp-f": "3db8a974d7ff753d2fd4863ce59490bf9b365e5d44c24c3cd7fc95b3bc1d9c3b",
+    "multibandfilter plain-ocpp-d": "43342e82290f272eee9233a573a5a994bbd51f44588a9ab992a3f30f518d19aa",
+    "multibandfilter loops2-cpp-f": "ab301498d258fd72c21bfb41d843fb5fcf747ece9ab30324ad57afbd634eacc5",
+    "multibandfilter loops2-cpp-d": "cde50ceebdbf107930dd206c8523c001f3aee3b33b12eefe7806c46881e92d9d",
+    "multibandfilter loops2-ocpp-f": "3db8a974d7ff753d2fd4863ce59490bf9b365e5d44c24c3cd7fc95b3bc1d9c3b",
+    "multibandfilter loops2-ocpp-d": "43342e82290f272eee9233a573a5a994bbd51f44588a9ab992a3f30f518d19aa",
+    "multibandfilter loops3-cpp-f": "ab301498d258fd72c21bfb41d843fb5fcf747ece9ab30324ad57afbd634eacc5",
+    "multibandfilter loops3-cpp-d": "cde50ceebdbf107930dd206c8523c001f3aee3b33b12eefe7806c46881e92d9d",
+    "multibandfilter loops3-ocpp-f": "3db8a974d7ff753d2fd4863ce59490bf9b365e5d44c24c3cd7fc95b3bc1d9c3b",
+    "multibandfilter loops3-ocpp-d": "43342e82290f272eee9233a573a5a994bbd51f44588a9ab992a3f30f518d19aa",
+    "multibandfilter loops4-cpp-f": "ab301498d258fd72c21bfb41d843fb5fcf747ece9ab30324ad57afbd634eacc5",
+    "multibandfilter loops4-cpp-d": "cde50ceebdbf107930dd206c8523c001f3aee3b33b12eefe7806c46881e92d9d",
+    "multibandfilter loops4-ocpp-f": "3db8a974d7ff753d2fd4863ce59490bf9b365e5d44c24c3cd7fc95b3bc1d9c3b",
+    "multibandfilter loops4-ocpp-d": "43342e82290f272eee9233a573a5a994bbd51f44588a9ab992a3f30f518d19aa",
+    "multibandfilter loops6-cpp-f": "ab301498d258fd72c21bfb41d843fb5fcf747ece9ab30324ad57afbd634eacc5",
+    "multibandfilter loops6-cpp-d": "cde50ceebdbf107930dd206c8523c001f3aee3b33b12eefe7806c46881e92d9d",
+    "multibandfilter loops6-ocpp-f": "3db8a974d7ff753d2fd4863ce59490bf9b365e5d44c24c3cd7fc95b3bc1d9c3b",
+    "multibandfilter loops6-ocpp-d": "43342e82290f272eee9233a573a5a994bbd51f44588a9ab992a3f30f518d19aa",
+    "multibandfilter loops8-cpp-f": "ab301498d258fd72c21bfb41d843fb5fcf747ece9ab30324ad57afbd634eacc5",
+    "multibandfilter loops8-cpp-d": "cde50ceebdbf107930dd206c8523c001f3aee3b33b12eefe7806c46881e92d9d",
+    "multibandfilter loops8-ocpp-f": "3db8a974d7ff753d2fd4863ce59490bf9b365e5d44c24c3cd7fc95b3bc1d9c3b",
+    "multibandfilter loops8-ocpp-d": "43342e82290f272eee9233a573a5a994bbd51f44588a9ab992a3f30f518d19aa",
+    "parametric_eq R-d": "8a1c9a845b8ea39a2660849c1fbc3badb6108e32ca14d1a00f2bb461766f953c",
+    "parametric_eq md-ocpp-d": "d6790835202fb99714b92dcb131ac126198cb2fd3ed404d651090d8692babf2d",
+    "parametric_eq R-f": "5bdb19d559eda85e1d5088a0ae035f204ae558c44b6ff378bb0114cd797870e3",
+    "parametric_eq md-ocpp-f": "2247f6210317bcbdfb13a45f28e3c86f512483a4eaa648d6f98662b38f0775a8",
+    "parametric_eq plain-cpp-f": "5bdb19d559eda85e1d5088a0ae035f204ae558c44b6ff378bb0114cd797870e3",
+    "parametric_eq plain-cpp-d": "8a1c9a845b8ea39a2660849c1fbc3badb6108e32ca14d1a00f2bb461766f953c",
+    "parametric_eq plain-ocpp-f": "2247f6210317bcbdfb13a45f28e3c86f512483a4eaa648d6f98662b38f0775a8",
+    "parametric_eq plain-ocpp-d": "d6790835202fb99714b92dcb131ac126198cb2fd3ed404d651090d8692babf2d",
+    "parametric_eq loops2-cpp-f": "5bdb19d559eda85e1d5088a0ae035f204ae558c44b6ff378bb0114cd797870e3",
+    "parametric_eq loops2-cpp-d": "8a1c9a845b8ea39a2660849c1fbc3badb6108e32ca14d1a00f2bb461766f953c",
+    "parametric_eq loops2-ocpp-f": "984a5d8acb4b401bbabe4d4aeb65ba9fcb6d52b3c83e6ca3f9f7406383645314",
+    "parametric_eq loops2-ocpp-d": "3dbc98d721fb921c58003ae00cff9dcfee2e9cb3ade29557a67bb09389a4243e",
+    "parametric_eq loops3-cpp-f": "5bdb19d559eda85e1d5088a0ae035f204ae558c44b6ff378bb0114cd797870e3",
+    "parametric_eq loops3-cpp-d": "8a1c9a845b8ea39a2660849c1fbc3badb6108e32ca14d1a00f2bb461766f953c",
+    "parametric_eq loops3-ocpp-f": "618cd40fd5c29dc657e4e9e61e220c1ad47281c684683b805491b3f3a45d04ce",
+    "parametric_eq loops3-ocpp-d": "2ded0b5efe958708b4469c7efdf4003a70772f3a802554c53f0906df95320760",
+    "parametric_eq loops4-cpp-f": "5bdb19d559eda85e1d5088a0ae035f204ae558c44b6ff378bb0114cd797870e3",
+    "parametric_eq loops4-cpp-d": "8a1c9a845b8ea39a2660849c1fbc3badb6108e32ca14d1a00f2bb461766f953c",
+    "parametric_eq loops4-ocpp-f": "5066c1e06cff157fd6be08edae26f62898f9a7048eae292eb9484259b10aa5b6",
+    "parametric_eq loops4-ocpp-d": "7dcfa7fa8de5ef14714b7a2bdfc86f41fdecaa91f7bbf9eab69f649881863a80",
+    "parametric_eq loops6-cpp-f": "5bdb19d559eda85e1d5088a0ae035f204ae558c44b6ff378bb0114cd797870e3",
+    "parametric_eq loops6-cpp-d": "8a1c9a845b8ea39a2660849c1fbc3badb6108e32ca14d1a00f2bb461766f953c",
+    "parametric_eq loops6-ocpp-f": "3353636544aa59c2082ebf81e9dc9e87151ccbdf344e91765b9e4f0380bfcada",
+    "parametric_eq loops6-ocpp-d": "19a602235982d229dcba1268f79651376d4a67329336a7fc3ee950aaf1e5b3a1",
+    "parametric_eq loops8-cpp-f": "5bdb19d559eda85e1d5088a0ae035f204ae558c44b6ff378bb0114cd797870e3",
+    "parametric_eq loops8-cpp-d": "8a1c9a845b8ea39a2660849c1fbc3badb6108e32ca14d1a00f2bb461766f953c",
+    "parametric_eq loops8-ocpp-f": "3353636544aa59c2082ebf81e9dc9e87151ccbdf344e91765b9e4f0380bfcada",
+    "parametric_eq loops8-ocpp-d": "19a602235982d229dcba1268f79651376d4a67329336a7fc3ee950aaf1e5b3a1"
+   }
+  }
+ },
+ "variants": {
+  "R-d": [
+   "/home/orlarey/fm-contributeur/faust-md-e141/build/bin/faust",
+   "cpp",
+   "d",
+   "ref"
+  ],
+  "md-ocpp-d": [
+   "/home/orlarey/fm-contributeur/faust-md-e141/build/bin/faust",
+   "ocpp",
+   "d",
+   "ref"
+  ],
+  "R-f": [
+   "/home/orlarey/fm-contributeur/faust-md-e141/build/bin/faust",
+   "cpp",
+   "f",
+   "ref"
+  ],
+  "md-ocpp-f": [
+   "/home/orlarey/fm-contributeur/faust-md-e141/build/bin/faust",
+   "ocpp",
+   "f",
+   "ref"
+  ],
+  "plain-cpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "plain-cpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "plain-ocpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "plain-ocpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "loops2-cpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "loops2-cpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "loops2-ocpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "loops2-ocpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "loops3-cpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "loops3-cpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "loops3-ocpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "loops3-ocpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "loops4-cpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "loops4-cpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "loops4-ocpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "loops4-ocpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "loops6-cpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "loops6-cpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "loops6-ocpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "loops6-ocpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "loops8-cpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "loops8-cpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "loops8-ocpp-f": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "loops8-ocpp-d": [
+   "/home/orlarey/fm-contributeur/bin/faust-cut-bc69842be",
+   "ocpp",
+   "d",
+   "branch"
+  ]
+ },
+ "same": {
+  "2dKirchhoffThinPlate loops2-cpp-f": true,
+  "2dKirchhoffThinPlate loops3-cpp-f": true,
+  "2dKirchhoffThinPlate loops4-cpp-f": true,
+  "2dKirchhoffThinPlate loops6-cpp-f": true,
+  "2dKirchhoffThinPlate loops8-cpp-f": true,
+  "2dKirchhoffThinPlate loops2-cpp-d": true,
+  "2dKirchhoffThinPlate loops3-cpp-d": true,
+  "2dKirchhoffThinPlate loops4-cpp-d": true,
+  "2dKirchhoffThinPlate loops6-cpp-d": true,
+  "2dKirchhoffThinPlate loops8-cpp-d": true,
+  "2dKirchhoffThinPlate loops2-ocpp-f": true,
+  "2dKirchhoffThinPlate loops3-ocpp-f": true,
+  "2dKirchhoffThinPlate loops4-ocpp-f": true,
+  "2dKirchhoffThinPlate loops6-ocpp-f": true,
+  "2dKirchhoffThinPlate loops8-ocpp-f": true,
+  "2dKirchhoffThinPlate loops2-ocpp-d": true,
+  "2dKirchhoffThinPlate loops3-ocpp-d": true,
+  "2dKirchhoffThinPlate loops4-ocpp-d": true,
+  "2dKirchhoffThinPlate loops6-ocpp-d": true,
+  "2dKirchhoffThinPlate loops8-ocpp-d": true,
+  "StiffString loops2-cpp-f": true,
+  "StiffString loops3-cpp-f": true,
+  "StiffString loops4-cpp-f": true,
+  "StiffString loops6-cpp-f": true,
+  "StiffString loops8-cpp-f": true,
+  "StiffString loops2-cpp-d": true,
+  "StiffString loops3-cpp-d": true,
+  "StiffString loops4-cpp-d": true,
+  "StiffString loops6-cpp-d": true,
+  "StiffString loops8-cpp-d": true,
+  "StiffString loops2-ocpp-f": true,
+  "StiffString loops3-ocpp-f": true,
+  "StiffString loops4-ocpp-f": true,
+  "StiffString loops6-ocpp-f": true,
+  "StiffString loops8-ocpp-f": true,
+  "StiffString loops2-ocpp-d": true,
+  "StiffString loops3-ocpp-d": true,
+  "StiffString loops4-ocpp-d": true,
+  "StiffString loops6-ocpp-d": true,
+  "StiffString loops8-ocpp-d": true,
+  "dx7 loops2-cpp-f": true,
+  "dx7 loops3-cpp-f": true,
+  "dx7 loops4-cpp-f": true,
+  "dx7 loops6-cpp-f": true,
+  "dx7 loops8-cpp-f": true,
+  "dx7 loops2-cpp-d": true,
+  "dx7 loops3-cpp-d": true,
+  "dx7 loops4-cpp-d": true,
+  "dx7 loops6-cpp-d": true,
+  "dx7 loops8-cpp-d": true,
+  "dx7 loops2-ocpp-f": false,
+  "dx7 loops3-ocpp-f": true,
+  "dx7 loops4-ocpp-f": true,
+  "dx7 loops6-ocpp-f": true,
+  "dx7 loops8-ocpp-f": true,
+  "dx7 loops2-ocpp-d": false,
+  "dx7 loops3-ocpp-d": true,
+  "dx7 loops4-ocpp-d": true,
+  "dx7 loops6-ocpp-d": true,
+  "dx7 loops8-ocpp-d": true,
+  "FFT loops2-cpp-f": true,
+  "FFT loops3-cpp-f": true,
+  "FFT loops4-cpp-f": true,
+  "FFT loops6-cpp-f": true,
+  "FFT loops8-cpp-f": true,
+  "FFT loops2-cpp-d": true,
+  "FFT loops3-cpp-d": true,
+  "FFT loops4-cpp-d": true,
+  "FFT loops6-cpp-d": true,
+  "FFT loops8-cpp-d": true,
+  "FFT loops2-ocpp-f": false,
+  "FFT loops3-ocpp-f": true,
+  "FFT loops4-ocpp-f": true,
+  "FFT loops6-ocpp-f": true,
+  "FFT loops8-ocpp-f": true,
+  "FFT loops2-ocpp-d": false,
+  "FFT loops3-ocpp-d": true,
+  "FFT loops4-ocpp-d": true,
+  "FFT loops6-ocpp-d": true,
+  "FFT loops8-ocpp-d": true,
+  "englishBell loops2-cpp-f": true,
+  "englishBell loops3-cpp-f": true,
+  "englishBell loops4-cpp-f": true,
+  "englishBell loops6-cpp-f": true,
+  "englishBell loops8-cpp-f": true,
+  "englishBell loops2-cpp-d": true,
+  "englishBell loops3-cpp-d": true,
+  "englishBell loops4-cpp-d": true,
+  "englishBell loops6-cpp-d": true,
+  "englishBell loops8-cpp-d": true,
+  "englishBell loops2-ocpp-f": false,
+  "englishBell loops3-ocpp-f": true,
+  "englishBell loops4-ocpp-f": true,
+  "englishBell loops6-ocpp-f": true,
+  "englishBell loops8-ocpp-f": true,
+  "englishBell loops2-ocpp-d": false,
+  "englishBell loops3-ocpp-d": true,
+  "englishBell loops4-ocpp-d": true,
+  "englishBell loops6-ocpp-d": true,
+  "englishBell loops8-ocpp-d": true,
+  "vocoder loops2-cpp-f": true,
+  "vocoder loops3-cpp-f": true,
+  "vocoder loops4-cpp-f": true,
+  "vocoder loops6-cpp-f": true,
+  "vocoder loops8-cpp-f": true,
+  "vocoder loops2-cpp-d": true,
+  "vocoder loops3-cpp-d": true,
+  "vocoder loops4-cpp-d": true,
+  "vocoder loops6-cpp-d": true,
+  "vocoder loops8-cpp-d": true,
+  "vocoder loops2-ocpp-f": true,
+  "vocoder loops3-ocpp-f": true,
+  "vocoder loops4-ocpp-f": true,
+  "vocoder loops6-ocpp-f": true,
+  "vocoder loops8-ocpp-f": true,
+  "vocoder loops2-ocpp-d": true,
+  "vocoder loops3-ocpp-d": true,
+  "vocoder loops4-ocpp-d": true,
+  "vocoder loops6-ocpp-d": true,
+  "vocoder loops8-ocpp-d": true,
+  "oneSourceToStereo loops2-cpp-f": true,
+  "oneSourceToStereo loops3-cpp-f": true,
+  "oneSourceToStereo loops4-cpp-f": true,
+  "oneSourceToStereo loops6-cpp-f": true,
+  "oneSourceToStereo loops8-cpp-f": true,
+  "oneSourceToStereo loops2-cpp-d": true,
+  "oneSourceToStereo loops3-cpp-d": true,
+  "oneSourceToStereo loops4-cpp-d": true,
+  "oneSourceToStereo loops6-cpp-d": true,
+  "oneSourceToStereo loops8-cpp-d": true,
+  "oneSourceToStereo loops2-ocpp-f": true,
+  "oneSourceToStereo loops3-ocpp-f": true,
+  "oneSourceToStereo loops4-ocpp-f": true,
+  "oneSourceToStereo loops6-ocpp-f": true,
+  "oneSourceToStereo loops8-ocpp-f": true,
+  "oneSourceToStereo loops2-ocpp-d": true,
+  "oneSourceToStereo loops3-ocpp-d": true,
+  "oneSourceToStereo loops4-ocpp-d": true,
+  "oneSourceToStereo loops6-ocpp-d": true,
+  "oneSourceToStereo loops8-ocpp-d": true,
+  "karplus32 loops2-cpp-f": true,
+  "karplus32 loops3-cpp-f": true,
+  "karplus32 loops4-cpp-f": true,
+  "karplus32 loops6-cpp-f": true,
+  "karplus32 loops8-cpp-f": true,
+  "karplus32 loops2-cpp-d": true,
+  "karplus32 loops3-cpp-d": true,
+  "karplus32 loops4-cpp-d": true,
+  "karplus32 loops6-cpp-d": true,
+  "karplus32 loops8-cpp-d": true,
+  "karplus32 loops2-ocpp-f": false,
+  "karplus32 loops3-ocpp-f": true,
+  "karplus32 loops4-ocpp-f": true,
+  "karplus32 loops6-ocpp-f": true,
+  "karplus32 loops8-ocpp-f": true,
+  "karplus32 loops2-ocpp-d": false,
+  "karplus32 loops3-ocpp-d": true,
+  "karplus32 loops4-ocpp-d": true,
+  "karplus32 loops6-ocpp-d": true,
+  "karplus32 loops8-ocpp-d": true,
+  "zitaRev loops2-cpp-f": true,
+  "zitaRev loops3-cpp-f": true,
+  "zitaRev loops4-cpp-f": true,
+  "zitaRev loops6-cpp-f": true,
+  "zitaRev loops8-cpp-f": true,
+  "zitaRev loops2-cpp-d": true,
+  "zitaRev loops3-cpp-d": true,
+  "zitaRev loops4-cpp-d": true,
+  "zitaRev loops6-cpp-d": true,
+  "zitaRev loops8-cpp-d": true,
+  "zitaRev loops2-ocpp-f": true,
+  "zitaRev loops3-ocpp-f": true,
+  "zitaRev loops4-ocpp-f": true,
+  "zitaRev loops6-ocpp-f": true,
+  "zitaRev loops8-ocpp-f": true,
+  "zitaRev loops2-ocpp-d": true,
+  "zitaRev loops3-ocpp-d": true,
+  "zitaRev loops4-ocpp-d": true,
+  "zitaRev loops6-ocpp-d": true,
+  "zitaRev loops8-ocpp-d": true,
+  "virtualAnalog loops2-cpp-f": true,
+  "virtualAnalog loops3-cpp-f": true,
+  "virtualAnalog loops4-cpp-f": true,
+  "virtualAnalog loops6-cpp-f": true,
+  "virtualAnalog loops8-cpp-f": true,
+  "virtualAnalog loops2-cpp-d": true,
+  "virtualAnalog loops3-cpp-d": true,
+  "virtualAnalog loops4-cpp-d": true,
+  "virtualAnalog loops6-cpp-d": true,
+  "virtualAnalog loops8-cpp-d": true,
+  "virtualAnalog loops2-ocpp-f": true,
+  "virtualAnalog loops3-ocpp-f": true,
+  "virtualAnalog loops4-ocpp-f": true,
+  "virtualAnalog loops6-ocpp-f": true,
+  "virtualAnalog loops8-ocpp-f": true,
+  "virtualAnalog loops2-ocpp-d": true,
+  "virtualAnalog loops3-ocpp-d": true,
+  "virtualAnalog loops4-ocpp-d": true,
+  "virtualAnalog loops6-ocpp-d": true,
+  "virtualAnalog loops8-ocpp-d": true,
+  "multibandfilter loops2-cpp-f": true,
+  "multibandfilter loops3-cpp-f": true,
+  "multibandfilter loops4-cpp-f": true,
+  "multibandfilter loops6-cpp-f": true,
+  "multibandfilter loops8-cpp-f": true,
+  "multibandfilter loops2-cpp-d": true,
+  "multibandfilter loops3-cpp-d": true,
+  "multibandfilter loops4-cpp-d": true,
+  "multibandfilter loops6-cpp-d": true,
+  "multibandfilter loops8-cpp-d": true,
+  "multibandfilter loops2-ocpp-f": true,
+  "multibandfilter loops3-ocpp-f": true,
+  "multibandfilter loops4-ocpp-f": true,
+  "multibandfilter loops6-ocpp-f": true,
+  "multibandfilter loops8-ocpp-f": true,
+  "multibandfilter loops2-ocpp-d": true,
+  "multibandfilter loops3-ocpp-d": true,
+  "multibandfilter loops4-ocpp-d": true,
+  "multibandfilter loops6-ocpp-d": true,
+  "multibandfilter loops8-ocpp-d": true,
+  "parametric_eq loops2-cpp-f": true,
+  "parametric_eq loops3-cpp-f": true,
+  "parametric_eq loops4-cpp-f": true,
+  "parametric_eq loops6-cpp-f": true,
+  "parametric_eq loops8-cpp-f": true,
+  "parametric_eq loops2-cpp-d": true,
+  "parametric_eq loops3-cpp-d": true,
+  "parametric_eq loops4-cpp-d": true,
+  "parametric_eq loops6-cpp-d": true,
+  "parametric_eq loops8-cpp-d": true,
+  "parametric_eq loops2-ocpp-f": false,
+  "parametric_eq loops3-ocpp-f": false,
+  "parametric_eq loops4-ocpp-f": false,
+  "parametric_eq loops6-ocpp-f": false,
+  "parametric_eq loops8-ocpp-f": true,
+  "parametric_eq loops2-ocpp-d": false,
+  "parametric_eq loops3-ocpp-d": false,
+  "parametric_eq loops4-ocpp-d": false,
+  "parametric_eq loops6-ocpp-d": false,
+  "parametric_eq loops8-ocpp-d": true
+ },
+ "times": {
+  "2dKirchhoffThinPlate": {
+   "R-d": [
+    281.521,
+    276.766,
+    277.422,
+    276.733,
+    277.992,
+    277.948,
+    277.642,
+    277.569,
+    276.872
+   ],
+   "md-ocpp-d": [
+    541.464,
+    536.306,
+    531.447,
+    531.196,
+    532.99,
+    529.698,
+    532.491,
+    532.754,
+    530.74
+   ],
+   "R-f": [
+    475.399,
+    471.685,
+    467.955,
+    467.833,
+    468.014,
+    467.73,
+    467.843,
+    467.896,
+    467.655
+   ],
+   "md-ocpp-f": [
+    281.384,
+    276.582,
+    277.55,
+    276.322,
+    276.313,
+    276.33,
+    276.304,
+    276.627,
+    276.36
+   ],
+   "plain-cpp-f": [
+    471.793,
+    468.179,
+    468.189,
+    467.977,
+    467.856,
+    467.804,
+    467.654,
+    467.976,
+    467.846
+   ],
+   "plain-cpp-d": [
+    280.414,
+    277.23,
+    276.324,
+    277.117,
+    277.05,
+    276.641,
+    276.987,
+    277.147,
+    277.201
+   ],
+   "plain-ocpp-f": [
+    279.844,
+    276.306,
+    276.532,
+    276.241,
+    276.392,
+    276.388,
+    276.325,
+    276.224,
+    277.527
+   ],
+   "plain-ocpp-d": [
+    536.668,
+    531.42,
+    531.984,
+    531.798,
+    532.949,
+    532.076,
+    531.604,
+    530.804,
+    532.17
+   ],
+   "loops2-cpp-f": [
+    472.832,
+    468.047,
+    468.031,
+    467.813,
+    467.822,
+    468.032,
+    467.991,
+    467.714,
+    468.023
+   ],
+   "loops2-cpp-d": [
+    895.427,
+    890.957,
+    890.728,
+    890.588,
+    891.062,
+    890.542,
+    890.489,
+    890.969,
+    890.839
+   ],
+   "loops2-ocpp-f": [
+    279.05,
+    276.238,
+    276.481,
+    276.244,
+    276.206,
+    276.477,
+    276.281,
+    276.283,
+    276.137
+   ],
+   "loops2-ocpp-d": [
+    535.724,
+    531.98,
+    531.02,
+    278.95,
+    531.891,
+    540.746,
+    539.212,
+    532.769,
+    531.886
+   ],
+   "loops3-cpp-f": [
+    471.475,
+    467.856,
+    468.044,
+    468.1,
+    467.739,
+    467.865,
+    468.03,
+    467.677,
+    468.057
+   ],
+   "loops3-cpp-d": [
+    279.118,
+    277.204,
+    276.475,
+    277.027,
+    276.995,
+    276.421,
+    276.211,
+    276.297,
+    276.275
+   ],
+   "loops3-ocpp-f": [
+    276.958,
+    276.478,
+    276.198,
+    276.422,
+    276.132,
+    276.344,
+    276.105,
+    276.188,
+    276.192
+   ],
+   "loops3-ocpp-d": [
+    536.135,
+    531.364,
+    532.288,
+    531.381,
+    530.682,
+    532.576,
+    531.06,
+    532.372,
+    532.791
+   ],
+   "loops4-cpp-f": [
+    472.152,
+    467.812,
+    467.99,
+    467.955,
+    467.771,
+    468.162,
+    467.73,
+    467.662,
+    468.007
+   ],
+   "loops4-cpp-d": [
+    277.629,
+    276.313,
+    276.45,
+    277.194,
+    276.621,
+    277.249,
+    276.3,
+    276.997,
+    276.322
+   ],
+   "loops4-ocpp-f": [
+    277.681,
+    276.59,
+    276.312,
+    276.386,
+    276.525,
+    276.54,
+    276.469,
+    276.298,
+    276.705
+   ],
+   "loops4-ocpp-d": [
+    536.204,
+    533.147,
+    532.239,
+    533.52,
+    533.111,
+    533.133,
+    531.553,
+    532.208,
+    531.318
+   ],
+   "loops6-cpp-f": [
+    472.199,
+    467.953,
+    468.25,
+    468.35,
+    467.9,
+    468.23,
+    468.181,
+    468.068,
+    467.997
+   ],
+   "loops6-cpp-d": [
+    278.754,
+    276.453,
+    276.392,
+    277.123,
+    276.278,
+    277.149,
+    276.293,
+    277.04,
+    277.149
+   ],
+   "loops6-ocpp-f": [
+    278.872,
+    276.423,
+    276.446,
+    276.179,
+    276.411,
+    276.252,
+    276.21,
+    276.228,
+    276.351
+   ],
+   "loops6-ocpp-d": [
+    536.708,
+    532.775,
+    529.353,
+    531.598,
+    531.375,
+    532.062,
+    531.702,
+    531.734,
+    532.645
+   ],
+   "loops8-cpp-f": [
+    471.874,
+    467.674,
+    467.746,
+    467.792,
+    467.936,
+    467.978,
+    467.948,
+    467.972,
+    467.899
+   ],
+   "loops8-cpp-d": [
+    278.277,
+    277.86,
+    276.193,
+    276.448,
+    276.215,
+    276.966,
+    277.139,
+    276.967,
+    276.342
+   ],
+   "loops8-ocpp-f": [
+    278.875,
+    276.251,
+    276.188,
+    276.327,
+    276.224,
+    276.412,
+    276.149,
+    276.122,
+    276.211
+   ],
+   "loops8-ocpp-d": [
+    536.322,
+    531.943,
+    532.177,
+    533.447,
+    531.22,
+    531.495,
+    541.668,
+    531.551,
+    531.515
+   ]
+  },
+  "StiffString": {
+   "R-d": [
+    97.955,
+    98.043,
+    98.044,
+    97.982,
+    98.121,
+    98.057,
+    97.972,
+    97.989,
+    98.04
+   ],
+   "md-ocpp-d": [
+    42.823,
+    46.934,
+    44.13,
+    43.34,
+    42.665,
+    42.382,
+    44.227,
+    45.923,
+    47.428
+   ],
+   "R-f": [
+    102.64,
+    102.701,
+    102.575,
+    102.645,
+    102.833,
+    102.592,
+    102.81,
+    102.519,
+    102.656
+   ],
+   "md-ocpp-f": [
+    29.547,
+    29.805,
+    29.676,
+    30.549,
+    29.548,
+    29.563,
+    32.601,
+    29.548,
+    29.558
+   ],
+   "plain-cpp-f": [
+    102.632,
+    102.722,
+    102.495,
+    102.599,
+    102.672,
+    102.708,
+    102.731,
+    102.567,
+    102.759
+   ],
+   "plain-cpp-d": [
+    98.026,
+    98.123,
+    98.029,
+    98.045,
+    98.043,
+    98.092,
+    98.047,
+    97.95,
+    98.112
+   ],
+   "plain-ocpp-f": [
+    29.556,
+    29.558,
+    29.884,
+    29.541,
+    32.023,
+    29.547,
+    29.566,
+    29.567,
+    29.642
+   ],
+   "plain-ocpp-d": [
+    43.218,
+    43.531,
+    43.105,
+    47.414,
+    41.671,
+    41.655,
+    44.115,
+    41.664,
+    42.002
+   ],
+   "loops2-cpp-f": [
+    102.683,
+    102.631,
+    102.649,
+    102.748,
+    102.567,
+    102.58,
+    102.674,
+    103.064,
+    102.694
+   ],
+   "loops2-cpp-d": [
+    98.065,
+    98.009,
+    98.001,
+    97.933,
+    97.961,
+    98.051,
+    98.038,
+    98.003,
+    98.003
+   ],
+   "loops2-ocpp-f": [
+    29.565,
+    29.555,
+    29.556,
+    29.549,
+    32.029,
+    29.559,
+    29.886,
+    30.862,
+    32.657
+   ],
+   "loops2-ocpp-d": [
+    42.622,
+    41.633,
+    44.137,
+    41.915,
+    42.196,
+    42.374,
+    42.648,
+    41.66,
+    46.903
+   ],
+   "loops3-cpp-f": [
+    102.642,
+    102.577,
+    102.678,
+    102.531,
+    102.547,
+    102.622,
+    102.737,
+    102.701,
+    102.459
+   ],
+   "loops3-cpp-d": [
+    98.014,
+    98.049,
+    97.925,
+    98.105,
+    98.06,
+    98.072,
+    98.065,
+    98.056,
+    98.068
+   ],
+   "loops3-ocpp-f": [
+    29.656,
+    29.803,
+    30.851,
+    29.876,
+    29.544,
+    29.554,
+    30.543,
+    33.467,
+    29.556
+   ],
+   "loops3-ocpp-d": [
+    46.858,
+    47.129,
+    41.686,
+    42.855,
+    41.656,
+    42.01,
+    49.032,
+    42.637,
+    44.672
+   ],
+   "loops4-cpp-f": [
+    102.534,
+    102.457,
+    102.72,
+    102.666,
+    102.825,
+    102.616,
+    102.715,
+    102.613,
+    102.537
+   ],
+   "loops4-cpp-d": [
+    98.05,
+    98.022,
+    97.936,
+    98.02,
+    98.034,
+    98.017,
+    97.966,
+    98.077,
+    98.046
+   ],
+   "loops4-ocpp-f": [
+    29.563,
+    30.777,
+    29.547,
+    29.569,
+    29.555,
+    29.551,
+    29.548,
+    29.641,
+    29.55
+   ],
+   "loops4-ocpp-d": [
+    41.938,
+    44.43,
+    44.063,
+    43.53,
+    47.532,
+    42.64,
+    41.651,
+    46.916,
+    41.626
+   ],
+   "loops6-cpp-f": [
+    102.634,
+    103.008,
+    102.75,
+    102.6,
+    102.498,
+    102.723,
+    102.484,
+    102.493,
+    102.663
+   ],
+   "loops6-cpp-d": [
+    98.023,
+    98.002,
+    98.029,
+    97.97,
+    98.025,
+    98.021,
+    98.004,
+    97.973,
+    98.055
+   ],
+   "loops6-ocpp-f": [
+    29.55,
+    29.572,
+    29.56,
+    29.573,
+    29.55,
+    29.549,
+    29.895,
+    29.541,
+    30.869
+   ],
+   "loops6-ocpp-d": [
+    45.98,
+    41.692,
+    45.962,
+    41.652,
+    45.091,
+    43.236,
+    42.391,
+    43.133,
+    41.639
+   ],
+   "loops8-cpp-f": [
+    102.48,
+    102.747,
+    102.503,
+    102.699,
+    102.777,
+    102.653,
+    102.705,
+    102.649,
+    102.699
+   ],
+   "loops8-cpp-d": [
+    97.972,
+    97.968,
+    98.045,
+    98.062,
+    98.049,
+    97.993,
+    98.022,
+    98.063,
+    97.997
+   ],
+   "loops8-ocpp-f": [
+    29.561,
+    29.563,
+    30.03,
+    29.563,
+    32.036,
+    29.551,
+    37.656,
+    29.55,
+    29.56
+   ],
+   "loops8-ocpp-d": [
+    42.633,
+    41.805,
+    41.645,
+    42.031,
+    41.937,
+    45.537,
+    41.817,
+    47.506,
+    41.649
+   ]
+  },
+  "dx7": {
+   "R-d": [
+    122.07,
+    122.103,
+    121.988,
+    124.148,
+    121.959,
+    122.044,
+    122.055,
+    121.938,
+    122.439
+   ],
+   "md-ocpp-d": [
+    113.083,
+    113.122,
+    113.227,
+    113.335,
+    113.355,
+    113.102,
+    113.087,
+    113.268,
+    113.175
+   ],
+   "R-f": [
+    95.743,
+    95.884,
+    95.786,
+    95.778,
+    95.708,
+    95.742,
+    95.782,
+    95.757,
+    95.781
+   ],
+   "md-ocpp-f": [
+    92.083,
+    91.988,
+    91.944,
+    91.987,
+    91.966,
+    92.104,
+    92.201,
+    91.885,
+    91.981
+   ],
+   "plain-cpp-f": [
+    95.757,
+    95.892,
+    95.705,
+    95.76,
+    95.703,
+    95.793,
+    95.811,
+    95.778,
+    95.719
+   ],
+   "plain-cpp-d": [
+    122.068,
+    123.839,
+    121.976,
+    121.951,
+    122.085,
+    121.935,
+    122.089,
+    124.203,
+    122.035
+   ],
+   "plain-ocpp-f": [
+    92.125,
+    91.951,
+    91.912,
+    91.917,
+    92.031,
+    91.93,
+    92.134,
+    91.916,
+    92.158
+   ],
+   "plain-ocpp-d": [
+    113.207,
+    113.99,
+    113.239,
+    113.128,
+    113.139,
+    113.169,
+    114.514,
+    113.173,
+    113.19
+   ],
+   "loops2-cpp-f": [
+    95.766,
+    95.807,
+    95.862,
+    95.809,
+    95.751,
+    95.768,
+    95.697,
+    95.844,
+    95.764
+   ],
+   "loops2-cpp-d": [
+    121.934,
+    123.157,
+    122.043,
+    121.966,
+    122.261,
+    121.963,
+    121.972,
+    121.952,
+    121.964
+   ],
+   "loops2-ocpp-f": [
+    93.026,
+    91.937,
+    91.914,
+    91.879,
+    92.016,
+    92.051,
+    91.832,
+    91.88,
+    91.787
+   ],
+   "loops2-ocpp-d": [
+    113.15,
+    113.034,
+    113.023,
+    113.079,
+    112.925,
+    113.174,
+    113.107,
+    114.328,
+    113.06
+   ],
+   "loops3-cpp-f": [
+    96.955,
+    96.576,
+    96.902,
+    96.697,
+    96.634,
+    96.52,
+    96.652,
+    96.551,
+    96.961
+   ],
+   "loops3-cpp-d": [
+    121.969,
+    121.998,
+    121.999,
+    121.99,
+    121.996,
+    122.033,
+    121.952,
+    122.049,
+    122.033
+   ],
+   "loops3-ocpp-f": [
+    91.933,
+    91.84,
+    91.929,
+    91.813,
+    91.866,
+    91.848,
+    91.946,
+    91.897,
+    91.899
+   ],
+   "loops3-ocpp-d": [
+    112.987,
+    113.346,
+    113.287,
+    113.942,
+    113.037,
+    113.181,
+    113.034,
+    113.003,
+    113.119
+   ],
+   "loops4-cpp-f": [
+    95.739,
+    95.722,
+    95.788,
+    95.815,
+    95.756,
+    95.821,
+    95.906,
+    95.812,
+    95.916
+   ],
+   "loops4-cpp-d": [
+    125.341,
+    121.986,
+    121.989,
+    121.979,
+    122.016,
+    121.952,
+    121.942,
+    122.019,
+    122.701
+   ],
+   "loops4-ocpp-f": [
+    91.923,
+    91.923,
+    91.852,
+    92.801,
+    91.828,
+    91.814,
+    91.897,
+    91.872,
+    91.885
+   ],
+   "loops4-ocpp-d": [
+    113.209,
+    113.071,
+    113.077,
+    113.324,
+    113.056,
+    113.096,
+    113.282,
+    113.053,
+    113.089
+   ],
+   "loops6-cpp-f": [
+    95.738,
+    95.819,
+    95.743,
+    95.732,
+    95.786,
+    95.764,
+    95.743,
+    95.762,
+    95.795
+   ],
+   "loops6-cpp-d": [
+    124.283,
+    122.013,
+    121.965,
+    122.005,
+    122.088,
+    122.129,
+    122.021,
+    122.167,
+    123.965
+   ],
+   "loops6-ocpp-f": [
+    92.278,
+    92.948,
+    91.927,
+    91.864,
+    92.03,
+    91.906,
+    91.877,
+    91.848,
+    91.876
+   ],
+   "loops6-ocpp-d": [
+    112.983,
+    113.305,
+    113.031,
+    113.365,
+    113.058,
+    113.132,
+    113.065,
+    113.14,
+    113.059
+   ],
+   "loops8-cpp-f": [
+    97.936,
+    100.474,
+    97.983,
+    97.964,
+    97.983,
+    98.073,
+    98.368,
+    97.996,
+    97.954
+   ],
+   "loops8-cpp-d": [
+    121.959,
+    122.085,
+    123.957,
+    121.939,
+    121.987,
+    121.965,
+    121.988,
+    121.943,
+    121.987
+   ],
+   "loops8-ocpp-f": [
+    92.098,
+    91.933,
+    91.796,
+    91.909,
+    91.82,
+    91.878,
+    91.847,
+    91.887,
+    91.87
+   ],
+   "loops8-ocpp-d": [
+    113.145,
+    113.034,
+    113.064,
+    113.376,
+    113.0,
+    113.114,
+    113.034,
+    113.824,
+    113.777
+   ]
+  },
+  "FFT": {
+   "R-d": [
+    97.757,
+    97.661,
+    97.643,
+    97.631,
+    97.642,
+    97.592,
+    98.131,
+    97.564,
+    98.037
+   ],
+   "md-ocpp-d": [
+    101.303,
+    101.546,
+    101.365,
+    101.907,
+    101.471,
+    101.17,
+    101.598,
+    101.291,
+    102.647
+   ],
+   "R-f": [
+    69.86,
+    70.04,
+    70.247,
+    70.273,
+    71.327,
+    69.79,
+    69.838,
+    69.766,
+    69.804
+   ],
+   "md-ocpp-f": [
+    66.949,
+    67.081,
+    67.098,
+    67.042,
+    66.941,
+    66.971,
+    67.468,
+    67.03,
+    66.863
+   ],
+   "plain-cpp-f": [
+    69.612,
+    69.762,
+    69.892,
+    71.818,
+    69.836,
+    69.623,
+    69.628,
+    69.587,
+    69.803
+   ],
+   "plain-cpp-d": [
+    97.554,
+    97.619,
+    98.171,
+    97.648,
+    97.589,
+    97.88,
+    97.621,
+    97.539,
+    97.685
+   ],
+   "plain-ocpp-f": [
+    67.01,
+    67.139,
+    66.875,
+    67.416,
+    66.909,
+    67.115,
+    67.098,
+    66.859,
+    66.903
+   ],
+   "plain-ocpp-d": [
+    101.17,
+    101.7,
+    101.76,
+    101.907,
+    101.53,
+    101.214,
+    101.433,
+    101.282,
+    101.288
+   ],
+   "loops2-cpp-f": [
+    69.671,
+    70.247,
+    69.974,
+    69.809,
+    69.908,
+    69.878,
+    69.632,
+    69.764,
+    69.769
+   ],
+   "loops2-cpp-d": [
+    97.595,
+    100.829,
+    97.972,
+    97.567,
+    97.686,
+    97.644,
+    97.665,
+    97.71,
+    97.739
+   ],
+   "loops2-ocpp-f": [
+    66.709,
+    66.366,
+    66.865,
+    66.281,
+    67.411,
+    67.877,
+    66.336,
+    66.361,
+    66.334
+   ],
+   "loops2-ocpp-d": [
+    101.757,
+    102.057,
+    101.809,
+    101.961,
+    101.706,
+    101.636,
+    102.27,
+    101.673,
+    101.665
+   ],
+   "loops3-cpp-f": [
+    69.713,
+    69.542,
+    72.265,
+    70.296,
+    71.364,
+    69.535,
+    69.828,
+    70.092,
+    69.446
+   ],
+   "loops3-cpp-d": [
+    97.96,
+    97.577,
+    97.648,
+    97.864,
+    97.647,
+    97.614,
+    97.617,
+    97.633,
+    97.675
+   ],
+   "loops3-ocpp-f": [
+    68.222,
+    67.505,
+    66.333,
+    67.082,
+    66.482,
+    66.344,
+    66.339,
+    66.304,
+    66.363
+   ],
+   "loops3-ocpp-d": [
+    101.643,
+    101.863,
+    102.784,
+    101.664,
+    102.174,
+    101.739,
+    101.709,
+    102.565,
+    102.517
+   ],
+   "loops4-cpp-f": [
+    69.529,
+    69.597,
+    69.456,
+    70.179,
+    69.704,
+    69.622,
+    71.259,
+    69.832,
+    69.537
+   ],
+   "loops4-cpp-d": [
+    97.588,
+    97.736,
+    97.602,
+    97.638,
+    97.798,
+    97.701,
+    97.826,
+    97.668,
+    97.743
+   ],
+   "loops4-ocpp-f": [
+    66.326,
+    66.482,
+    66.374,
+    66.423,
+    66.411,
+    68.233,
+    67.512,
+    66.34,
+    66.332
+   ],
+   "loops4-ocpp-d": [
+    102.049,
+    102.278,
+    102.813,
+    102.301,
+    101.819,
+    102.324,
+    101.727,
+    102.594,
+    105.099
+   ],
+   "loops6-cpp-f": [
+    70.164,
+    69.648,
+    69.436,
+    70.098,
+    69.661,
+    69.993,
+    69.74,
+    70.252,
+    69.492
+   ],
+   "loops6-cpp-d": [
+    97.603,
+    97.633,
+    97.873,
+    97.722,
+    97.658,
+    97.684,
+    99.195,
+    97.991,
+    97.686
+   ],
+   "loops6-ocpp-f": [
+    66.285,
+    66.307,
+    68.176,
+    66.759,
+    67.983,
+    66.814,
+    67.095,
+    66.403,
+    66.4
+   ],
+   "loops6-ocpp-d": [
+    101.747,
+    102.411,
+    102.939,
+    101.871,
+    102.143,
+    102.366,
+    102.103,
+    102.45,
+    101.683
+   ],
+   "loops8-cpp-f": [
+    69.757,
+    69.648,
+    69.953,
+    69.589,
+    71.515,
+    69.546,
+    69.456,
+    71.309,
+    70.612
+   ],
+   "loops8-cpp-d": [
+    97.577,
+    97.66,
+    97.587,
+    107.33,
+    97.659,
+    97.553,
+    97.605,
+    97.64,
+    97.631
+   ],
+   "loops8-ocpp-f": [
+    66.428,
+    66.333,
+    66.499,
+    66.341,
+    66.613,
+    66.353,
+    66.348,
+    66.855,
+    66.316
+   ],
+   "loops8-ocpp-d": [
+    101.707,
+    102.093,
+    102.047,
+    101.783,
+    101.781,
+    102.261,
+    101.79,
+    101.799,
+    102.172
+   ]
+  },
+  "englishBell": {
+   "R-d": [
+    34.405,
+    34.41,
+    34.411,
+    34.401,
+    34.387,
+    34.395,
+    34.399,
+    34.402,
+    34.407
+   ],
+   "md-ocpp-d": [
+    12.43,
+    12.438,
+    12.435,
+    12.436,
+    12.428,
+    12.533,
+    12.435,
+    12.43,
+    12.431
+   ],
+   "R-f": [
+    46.751,
+    46.817,
+    46.768,
+    46.774,
+    46.752,
+    46.81,
+    46.813,
+    46.769,
+    46.76
+   ],
+   "md-ocpp-f": [
+    12.282,
+    12.284,
+    12.287,
+    12.289,
+    12.28,
+    12.286,
+    12.286,
+    12.284,
+    12.281
+   ],
+   "plain-cpp-f": [
+    46.788,
+    46.823,
+    46.813,
+    46.771,
+    46.828,
+    46.774,
+    46.777,
+    46.818,
+    46.808
+   ],
+   "plain-cpp-d": [
+    34.407,
+    34.395,
+    34.419,
+    34.408,
+    34.395,
+    34.405,
+    34.409,
+    34.4,
+    34.395
+   ],
+   "plain-ocpp-f": [
+    12.288,
+    12.278,
+    12.274,
+    12.283,
+    12.278,
+    12.289,
+    12.283,
+    12.278,
+    12.272
+   ],
+   "plain-ocpp-d": [
+    12.442,
+    12.431,
+    12.433,
+    12.442,
+    12.492,
+    12.427,
+    12.429,
+    12.515,
+    12.437
+   ],
+   "loops2-cpp-f": [
+    46.82,
+    46.812,
+    46.81,
+    46.794,
+    46.802,
+    46.805,
+    46.802,
+    46.786,
+    46.789
+   ],
+   "loops2-cpp-d": [
+    34.404,
+    34.412,
+    34.411,
+    34.395,
+    34.394,
+    34.406,
+    34.404,
+    34.408,
+    34.397
+   ],
+   "loops2-ocpp-f": [
+    12.28,
+    12.287,
+    12.273,
+    12.283,
+    12.29,
+    12.275,
+    12.282,
+    12.276,
+    12.274
+   ],
+   "loops2-ocpp-d": [
+    12.427,
+    12.441,
+    12.434,
+    12.434,
+    12.424,
+    12.446,
+    12.442,
+    12.433,
+    12.434
+   ],
+   "loops3-cpp-f": [
+    46.771,
+    46.816,
+    46.819,
+    46.809,
+    46.82,
+    46.775,
+    46.758,
+    46.771,
+    46.775
+   ],
+   "loops3-cpp-d": [
+    34.402,
+    34.409,
+    34.401,
+    34.396,
+    34.399,
+    34.407,
+    34.409,
+    34.41,
+    34.412
+   ],
+   "loops3-ocpp-f": [
+    12.283,
+    12.284,
+    12.279,
+    12.271,
+    12.275,
+    12.273,
+    12.274,
+    12.288,
+    12.278
+   ],
+   "loops3-ocpp-d": [
+    12.426,
+    12.433,
+    12.431,
+    12.427,
+    12.439,
+    12.428,
+    12.533,
+    12.52,
+    12.429
+   ],
+   "loops4-cpp-f": [
+    46.801,
+    46.812,
+    46.785,
+    46.809,
+    46.78,
+    46.768,
+    46.78,
+    46.767,
+    46.783
+   ],
+   "loops4-cpp-d": [
+    34.406,
+    34.398,
+    34.402,
+    34.396,
+    34.41,
+    34.415,
+    34.426,
+    34.41,
+    34.413
+   ],
+   "loops4-ocpp-f": [
+    12.279,
+    12.279,
+    12.286,
+    12.283,
+    12.288,
+    12.275,
+    12.291,
+    12.279,
+    12.273
+   ],
+   "loops4-ocpp-d": [
+    12.428,
+    12.437,
+    12.501,
+    12.429,
+    12.423,
+    12.425,
+    12.438,
+    12.43,
+    12.433
+   ],
+   "loops6-cpp-f": [
+    46.78,
+    46.804,
+    46.786,
+    46.809,
+    46.772,
+    46.796,
+    46.807,
+    46.797,
+    46.768
+   ],
+   "loops6-cpp-d": [
+    34.41,
+    34.414,
+    34.403,
+    34.404,
+    34.402,
+    34.399,
+    34.402,
+    34.403,
+    34.412
+   ],
+   "loops6-ocpp-f": [
+    12.277,
+    12.287,
+    12.287,
+    12.284,
+    12.279,
+    12.276,
+    12.298,
+    12.284,
+    12.278
+   ],
+   "loops6-ocpp-d": [
+    12.426,
+    12.435,
+    12.432,
+    12.437,
+    12.498,
+    12.487,
+    12.432,
+    12.431,
+    12.42
+   ],
+   "loops8-cpp-f": [
+    46.772,
+    46.819,
+    46.804,
+    46.774,
+    46.755,
+    46.767,
+    46.82,
+    46.781,
+    46.789
+   ],
+   "loops8-cpp-d": [
+    34.408,
+    34.405,
+    34.393,
+    34.408,
+    34.415,
+    34.4,
+    34.399,
+    34.409,
+    34.408
+   ],
+   "loops8-ocpp-f": [
+    12.273,
+    12.276,
+    12.275,
+    12.284,
+    12.288,
+    12.293,
+    12.283,
+    12.279,
+    12.286
+   ],
+   "loops8-ocpp-d": [
+    12.436,
+    12.438,
+    12.431,
+    12.43,
+    12.685,
+    12.43,
+    12.438,
+    12.517,
+    12.436
+   ]
+  },
+  "vocoder": {
+   "R-d": [
+    59.62,
+    59.752,
+    59.791,
+    59.679,
+    59.719,
+    59.675,
+    59.659,
+    59.756,
+    59.801
+   ],
+   "md-ocpp-d": [
+    15.938,
+    15.94,
+    15.943,
+    15.962,
+    15.976,
+    15.942,
+    15.947,
+    15.943,
+    15.946
+   ],
+   "R-f": [
+    108.152,
+    107.998,
+    107.994,
+    108.025,
+    107.933,
+    107.902,
+    107.964,
+    107.949,
+    107.856
+   ],
+   "md-ocpp-f": [
+    10.866,
+    10.885,
+    10.862,
+    10.866,
+    10.865,
+    10.863,
+    10.865,
+    10.868,
+    10.867
+   ],
+   "plain-cpp-f": [
+    108.104,
+    108.094,
+    108.129,
+    108.341,
+    108.385,
+    108.133,
+    108.05,
+    108.239,
+    108.499
+   ],
+   "plain-cpp-d": [
+    59.815,
+    59.691,
+    59.705,
+    59.668,
+    59.652,
+    59.631,
+    59.666,
+    59.675,
+    59.645
+   ],
+   "plain-ocpp-f": [
+    10.865,
+    10.877,
+    10.886,
+    10.864,
+    10.863,
+    10.861,
+    10.864,
+    10.876,
+    10.868
+   ],
+   "plain-ocpp-d": [
+    15.946,
+    15.968,
+    15.939,
+    15.934,
+    15.944,
+    15.937,
+    15.943,
+    15.933,
+    15.969
+   ],
+   "loops2-cpp-f": [
+    107.903,
+    108.033,
+    107.954,
+    108.252,
+    108.034,
+    108.257,
+    108.054,
+    107.989,
+    107.947
+   ],
+   "loops2-cpp-d": [
+    59.602,
+    59.707,
+    59.703,
+    59.697,
+    59.914,
+    59.7,
+    59.591,
+    59.716,
+    59.737
+   ],
+   "loops2-ocpp-f": [
+    10.87,
+    10.874,
+    10.868,
+    10.88,
+    10.874,
+    10.865,
+    10.879,
+    10.875,
+    10.871
+   ],
+   "loops2-ocpp-d": [
+    15.942,
+    15.951,
+    15.942,
+    15.938,
+    15.953,
+    15.949,
+    15.942,
+    15.953,
+    15.973
+   ],
+   "loops3-cpp-f": [
+    107.867,
+    107.932,
+    107.872,
+    107.905,
+    107.933,
+    108.44,
+    107.997,
+    107.914,
+    107.966
+   ],
+   "loops3-cpp-d": [
+    59.717,
+    59.713,
+    59.621,
+    59.642,
+    59.705,
+    59.557,
+    59.757,
+    59.596,
+    59.644
+   ],
+   "loops3-ocpp-f": [
+    10.874,
+    10.886,
+    10.878,
+    10.866,
+    10.879,
+    10.876,
+    10.875,
+    10.862,
+    10.887
+   ],
+   "loops3-ocpp-d": [
+    15.943,
+    15.947,
+    15.959,
+    15.951,
+    15.944,
+    15.944,
+    15.946,
+    15.945,
+    15.949
+   ],
+   "loops4-cpp-f": [
+    107.877,
+    107.969,
+    107.905,
+    107.974,
+    108.044,
+    107.989,
+    108.024,
+    107.934,
+    107.964
+   ],
+   "loops4-cpp-d": [
+    59.579,
+    59.753,
+    59.694,
+    59.689,
+    59.659,
+    59.895,
+    59.768,
+    59.687,
+    59.692
+   ],
+   "loops4-ocpp-f": [
+    10.879,
+    10.878,
+    10.872,
+    10.873,
+    10.871,
+    10.882,
+    10.869,
+    10.86,
+    10.87
+   ],
+   "loops4-ocpp-d": [
+    15.964,
+    15.962,
+    15.97,
+    15.936,
+    15.944,
+    15.954,
+    15.934,
+    15.951,
+    15.946
+   ],
+   "loops6-cpp-f": [
+    107.972,
+    108.115,
+    107.984,
+    107.956,
+    107.856,
+    108.007,
+    107.915,
+    107.898,
+    107.998
+   ],
+   "loops6-cpp-d": [
+    59.917,
+    59.779,
+    59.773,
+    59.757,
+    59.647,
+    59.645,
+    59.632,
+    59.635,
+    59.907
+   ],
+   "loops6-ocpp-f": [
+    10.87,
+    10.866,
+    10.863,
+    10.867,
+    10.876,
+    10.867,
+    10.878,
+    10.869,
+    10.869
+   ],
+   "loops6-ocpp-d": [
+    15.957,
+    15.956,
+    15.958,
+    15.957,
+    15.939,
+    15.964,
+    15.943,
+    15.933,
+    15.953
+   ],
+   "loops8-cpp-f": [
+    108.04,
+    107.889,
+    107.836,
+    108.024,
+    108.02,
+    107.997,
+    107.972,
+    107.868,
+    108.016
+   ],
+   "loops8-cpp-d": [
+    59.721,
+    59.755,
+    59.758,
+    59.811,
+    59.588,
+    59.684,
+    59.608,
+    59.713,
+    59.715
+   ],
+   "loops8-ocpp-f": [
+    10.868,
+    10.867,
+    10.87,
+    10.867,
+    10.868,
+    10.879,
+    10.868,
+    10.868,
+    10.874
+   ],
+   "loops8-ocpp-d": [
+    15.957,
+    15.947,
+    15.935,
+    15.934,
+    15.946,
+    15.95,
+    15.927,
+    15.946,
+    15.962
+   ]
+  },
+  "oneSourceToStereo": {
+   "R-d": [
+    0.21,
+    0.21,
+    0.213,
+    0.209,
+    0.21,
+    0.209,
+    0.209,
+    0.21,
+    0.21
+   ],
+   "md-ocpp-d": [
+    0.213,
+    0.213,
+    0.213,
+    0.214,
+    0.213,
+    0.213,
+    0.213,
+    0.212,
+    0.213
+   ],
+   "R-f": [
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096
+   ],
+   "md-ocpp-f": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.101,
+    0.1
+   ],
+   "plain-cpp-f": [
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096
+   ],
+   "plain-cpp-d": [
+    0.21,
+    0.209,
+    0.209,
+    0.209,
+    0.209,
+    0.209,
+    0.209,
+    0.21,
+    0.21
+   ],
+   "plain-ocpp-f": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "plain-ocpp-d": [
+    0.213,
+    0.213,
+    0.215,
+    0.213,
+    0.213,
+    0.214,
+    0.213,
+    0.213,
+    0.213
+   ],
+   "loops2-cpp-f": [
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096
+   ],
+   "loops2-cpp-d": [
+    0.21,
+    0.21,
+    0.209,
+    0.211,
+    0.209,
+    0.209,
+    0.209,
+    0.209,
+    0.209
+   ],
+   "loops2-ocpp-f": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.102,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "loops2-ocpp-d": [
+    0.212,
+    0.213,
+    0.213,
+    0.213,
+    0.212,
+    0.213,
+    0.213,
+    0.213,
+    0.213
+   ],
+   "loops3-cpp-f": [
+    0.096,
+    0.097,
+    0.097,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.098
+   ],
+   "loops3-cpp-d": [
+    0.209,
+    0.21,
+    0.209,
+    0.21,
+    0.209,
+    0.21,
+    0.209,
+    0.21,
+    0.209
+   ],
+   "loops3-ocpp-f": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "loops3-ocpp-d": [
+    0.213,
+    0.213,
+    0.213,
+    0.213,
+    0.214,
+    0.213,
+    0.215,
+    0.213,
+    0.213
+   ],
+   "loops4-cpp-f": [
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.096
+   ],
+   "loops4-cpp-d": [
+    0.21,
+    0.21,
+    0.21,
+    0.209,
+    0.21,
+    0.21,
+    0.21,
+    0.209,
+    0.209
+   ],
+   "loops4-ocpp-f": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.101,
+    0.1
+   ],
+   "loops4-ocpp-d": [
+    0.213,
+    0.212,
+    0.213,
+    0.213,
+    0.214,
+    0.213,
+    0.213,
+    0.213,
+    0.213
+   ],
+   "loops6-cpp-f": [
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.098,
+    0.096,
+    0.096,
+    0.096,
+    0.096
+   ],
+   "loops6-cpp-d": [
+    0.21,
+    0.209,
+    0.212,
+    0.21,
+    0.21,
+    0.209,
+    0.213,
+    0.209,
+    0.21
+   ],
+   "loops6-ocpp-f": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.101,
+    0.1,
+    0.1
+   ],
+   "loops6-ocpp-d": [
+    0.213,
+    0.216,
+    0.212,
+    0.212,
+    0.213,
+    0.213,
+    0.211,
+    0.212,
+    0.213
+   ],
+   "loops8-cpp-f": [
+    0.096,
+    0.096,
+    0.096,
+    0.096,
+    0.099,
+    0.096,
+    0.098,
+    0.096,
+    0.096
+   ],
+   "loops8-cpp-d": [
+    0.21,
+    0.21,
+    0.209,
+    0.209,
+    0.209,
+    0.21,
+    0.209,
+    0.209,
+    0.252
+   ],
+   "loops8-ocpp-f": [
+    0.1,
+    0.101,
+    0.1,
+    0.1,
+    0.101,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "loops8-ocpp-d": [
+    0.213,
+    0.214,
+    0.213,
+    0.213,
+    0.213,
+    0.213,
+    0.214,
+    0.213,
+    0.213
+   ]
+  },
+  "karplus32": {
+   "R-d": [
+    23.896,
+    23.771,
+    23.913,
+    23.822,
+    23.847,
+    23.774,
+    23.878,
+    23.995,
+    23.784
+   ],
+   "md-ocpp-d": [
+    22.126,
+    21.912,
+    22.044,
+    22.064,
+    21.916,
+    22.281,
+    21.97,
+    22.028,
+    21.725
+   ],
+   "R-f": [
+    29.972,
+    28.953,
+    29.218,
+    29.391,
+    28.969,
+    28.997,
+    29.569,
+    28.914,
+    29.175
+   ],
+   "md-ocpp-f": [
+    21.153,
+    21.396,
+    21.241,
+    21.18,
+    21.21,
+    21.431,
+    21.493,
+    21.135,
+    21.438
+   ],
+   "plain-cpp-f": [
+    28.958,
+    29.141,
+    30.081,
+    29.029,
+    28.982,
+    29.209,
+    29.22,
+    28.963,
+    28.921
+   ],
+   "plain-cpp-d": [
+    23.682,
+    23.661,
+    23.968,
+    23.841,
+    23.915,
+    23.82,
+    23.724,
+    23.71,
+    23.721
+   ],
+   "plain-ocpp-f": [
+    21.17,
+    21.174,
+    21.445,
+    21.182,
+    21.447,
+    21.173,
+    21.226,
+    21.148,
+    21.24
+   ],
+   "plain-ocpp-d": [
+    21.766,
+    21.705,
+    21.766,
+    21.892,
+    22.257,
+    22.011,
+    21.799,
+    21.733,
+    21.948
+   ],
+   "loops2-cpp-f": [
+    29.266,
+    29.363,
+    29.101,
+    29.391,
+    29.369,
+    29.193,
+    29.048,
+    29.23,
+    29.643
+   ],
+   "loops2-cpp-d": [
+    23.74,
+    23.737,
+    23.782,
+    23.791,
+    23.684,
+    23.85,
+    23.665,
+    23.838,
+    24.099
+   ],
+   "loops2-ocpp-f": [
+    14.782,
+    14.871,
+    14.887,
+    14.87,
+    14.771,
+    14.781,
+    14.9,
+    14.78,
+    14.785
+   ],
+   "loops2-ocpp-d": [
+    15.248,
+    15.249,
+    15.122,
+    15.241,
+    15.314,
+    15.254,
+    15.145,
+    15.153,
+    15.105
+   ],
+   "loops3-cpp-f": [
+    29.232,
+    29.95,
+    29.284,
+    28.968,
+    29.013,
+    29.298,
+    28.973,
+    28.991,
+    29.271
+   ],
+   "loops3-cpp-d": [
+    23.675,
+    23.845,
+    23.793,
+    23.89,
+    23.888,
+    23.813,
+    23.693,
+    24.0,
+    24.025
+   ],
+   "loops3-ocpp-f": [
+    14.91,
+    15.113,
+    14.873,
+    14.883,
+    14.932,
+    14.798,
+    14.942,
+    14.891,
+    14.878
+   ],
+   "loops3-ocpp-d": [
+    15.184,
+    15.231,
+    15.205,
+    15.328,
+    15.18,
+    15.184,
+    15.159,
+    15.232,
+    15.155
+   ],
+   "loops4-cpp-f": [
+    29.499,
+    28.896,
+    28.938,
+    28.921,
+    28.93,
+    29.836,
+    29.161,
+    28.972,
+    29.228
+   ],
+   "loops4-cpp-d": [
+    23.818,
+    23.74,
+    23.716,
+    23.64,
+    23.692,
+    23.763,
+    23.629,
+    23.903,
+    23.816
+   ],
+   "loops4-ocpp-f": [
+    14.859,
+    14.775,
+    15.038,
+    14.934,
+    14.931,
+    14.917,
+    14.93,
+    14.777,
+    14.937
+   ],
+   "loops4-ocpp-d": [
+    15.242,
+    15.131,
+    15.228,
+    15.213,
+    15.277,
+    15.184,
+    15.308,
+    15.134,
+    15.203
+   ],
+   "loops6-cpp-f": [
+    28.999,
+    28.993,
+    28.956,
+    29.056,
+    29.705,
+    28.999,
+    29.044,
+    28.985,
+    28.939
+   ],
+   "loops6-cpp-d": [
+    24.023,
+    23.691,
+    23.744,
+    23.955,
+    23.828,
+    23.781,
+    23.903,
+    23.9,
+    23.799
+   ],
+   "loops6-ocpp-f": [
+    14.907,
+    14.886,
+    14.794,
+    14.801,
+    14.895,
+    14.802,
+    14.96,
+    14.774,
+    14.781
+   ],
+   "loops6-ocpp-d": [
+    15.136,
+    15.224,
+    15.229,
+    15.182,
+    15.279,
+    15.112,
+    15.326,
+    15.217,
+    15.211
+   ],
+   "loops8-cpp-f": [
+    29.466,
+    29.23,
+    29.463,
+    29.035,
+    29.532,
+    29.5,
+    29.325,
+    28.943,
+    28.973
+   ],
+   "loops8-cpp-d": [
+    23.719,
+    23.761,
+    23.829,
+    23.883,
+    23.398,
+    23.674,
+    24.122,
+    23.792,
+    23.734
+   ],
+   "loops8-ocpp-f": [
+    14.906,
+    14.773,
+    14.772,
+    14.888,
+    14.873,
+    14.967,
+    14.905,
+    14.883,
+    14.886
+   ],
+   "loops8-ocpp-d": [
+    15.173,
+    15.148,
+    15.192,
+    15.279,
+    15.217,
+    15.381,
+    15.247,
+    15.282,
+    15.259
+   ]
+  },
+  "zitaRev": {
+   "R-d": [
+    18.509,
+    18.508,
+    18.577,
+    18.52,
+    18.568,
+    18.474,
+    18.445,
+    18.511,
+    18.448
+   ],
+   "md-ocpp-d": [
+    18.209,
+    18.098,
+    18.226,
+    18.221,
+    18.196,
+    18.145,
+    18.174,
+    18.304,
+    18.145
+   ],
+   "R-f": [
+    27.396,
+    28.584,
+    27.408,
+    27.426,
+    28.546,
+    27.808,
+    27.423,
+    27.776,
+    27.836
+   ],
+   "md-ocpp-f": [
+    17.226,
+    17.244,
+    17.286,
+    17.221,
+    17.241,
+    17.244,
+    17.232,
+    17.244,
+    17.17
+   ],
+   "plain-cpp-f": [
+    27.426,
+    27.376,
+    27.373,
+    27.483,
+    27.419,
+    27.375,
+    27.335,
+    27.394,
+    27.381
+   ],
+   "plain-cpp-d": [
+    18.521,
+    18.661,
+    18.502,
+    18.481,
+    18.448,
+    18.633,
+    18.495,
+    18.467,
+    18.597
+   ],
+   "plain-ocpp-f": [
+    17.188,
+    17.209,
+    17.186,
+    17.224,
+    17.188,
+    17.221,
+    17.201,
+    17.16,
+    17.184
+   ],
+   "plain-ocpp-d": [
+    18.112,
+    18.083,
+    18.105,
+    18.302,
+    18.204,
+    18.24,
+    18.16,
+    18.24,
+    18.119
+   ],
+   "loops2-cpp-f": [
+    27.339,
+    27.334,
+    28.044,
+    27.4,
+    27.383,
+    27.77,
+    27.321,
+    27.366,
+    27.375
+   ],
+   "loops2-cpp-d": [
+    18.541,
+    18.624,
+    18.466,
+    18.518,
+    18.466,
+    18.712,
+    18.579,
+    18.496,
+    18.617
+   ],
+   "loops2-ocpp-f": [
+    17.216,
+    17.192,
+    17.233,
+    17.359,
+    17.168,
+    17.197,
+    17.245,
+    17.172,
+    17.184
+   ],
+   "loops2-ocpp-d": [
+    18.055,
+    18.123,
+    18.276,
+    18.088,
+    18.228,
+    18.158,
+    18.142,
+    18.186,
+    18.064
+   ],
+   "loops3-cpp-f": [
+    27.943,
+    27.337,
+    27.342,
+    27.438,
+    27.48,
+    27.954,
+    27.396,
+    27.337,
+    27.347
+   ],
+   "loops3-cpp-d": [
+    18.727,
+    18.69,
+    18.697,
+    18.518,
+    18.579,
+    18.6,
+    18.558,
+    18.685,
+    18.711
+   ],
+   "loops3-ocpp-f": [
+    17.225,
+    17.172,
+    17.244,
+    17.178,
+    17.21,
+    17.246,
+    17.182,
+    17.256,
+    17.328
+   ],
+   "loops3-ocpp-d": [
+    18.244,
+    18.203,
+    18.123,
+    18.196,
+    18.12,
+    18.049,
+    18.253,
+    18.176,
+    18.139
+   ],
+   "loops4-cpp-f": [
+    27.421,
+    27.401,
+    27.369,
+    27.391,
+    27.346,
+    27.84,
+    27.38,
+    28.004,
+    27.4
+   ],
+   "loops4-cpp-d": [
+    18.623,
+    18.522,
+    18.579,
+    18.579,
+    18.673,
+    18.655,
+    18.64,
+    18.561,
+    18.482
+   ],
+   "loops4-ocpp-f": [
+    17.214,
+    17.243,
+    17.201,
+    17.255,
+    17.211,
+    17.179,
+    17.181,
+    17.232,
+    17.174
+   ],
+   "loops4-ocpp-d": [
+    18.104,
+    18.234,
+    18.194,
+    18.24,
+    18.225,
+    18.149,
+    18.272,
+    18.123,
+    18.186
+   ],
+   "loops6-cpp-f": [
+    27.499,
+    27.328,
+    27.344,
+    27.521,
+    27.434,
+    27.346,
+    27.348,
+    27.34,
+    27.416
+   ],
+   "loops6-cpp-d": [
+    18.777,
+    18.594,
+    18.625,
+    18.597,
+    18.661,
+    18.635,
+    18.653,
+    18.674,
+    18.712
+   ],
+   "loops6-ocpp-f": [
+    17.308,
+    17.23,
+    17.185,
+    17.222,
+    17.219,
+    17.198,
+    17.203,
+    17.218,
+    17.185
+   ],
+   "loops6-ocpp-d": [
+    18.309,
+    18.101,
+    18.212,
+    18.196,
+    18.188,
+    18.188,
+    18.127,
+    18.087,
+    18.094
+   ],
+   "loops8-cpp-f": [
+    27.383,
+    27.352,
+    27.385,
+    27.384,
+    27.767,
+    27.356,
+    27.472,
+    28.721,
+    27.384
+   ],
+   "loops8-cpp-d": [
+    18.486,
+    18.647,
+    18.727,
+    18.433,
+    18.529,
+    18.476,
+    18.496,
+    18.455,
+    18.443
+   ],
+   "loops8-ocpp-f": [
+    17.233,
+    17.271,
+    17.221,
+    17.264,
+    17.22,
+    17.163,
+    17.233,
+    17.198,
+    17.253
+   ],
+   "loops8-ocpp-d": [
+    18.14,
+    18.299,
+    18.127,
+    18.227,
+    18.212,
+    18.082,
+    18.201,
+    18.16,
+    18.136
+   ]
+  },
+  "virtualAnalog": {
+   "R-d": [
+    16.018,
+    16.009,
+    16.051,
+    16.015,
+    16.041,
+    16.016,
+    16.005,
+    16.032,
+    16.003
+   ],
+   "md-ocpp-d": [
+    15.143,
+    15.171,
+    15.163,
+    15.158,
+    15.137,
+    15.138,
+    15.136,
+    15.186,
+    15.17
+   ],
+   "R-f": [
+    28.127,
+    27.656,
+    27.684,
+    27.732,
+    27.898,
+    27.711,
+    27.686,
+    28.081,
+    27.709
+   ],
+   "md-ocpp-f": [
+    29.991,
+    29.911,
+    29.997,
+    29.97,
+    29.967,
+    30.131,
+    29.955,
+    29.966,
+    29.976
+   ],
+   "plain-cpp-f": [
+    27.683,
+    27.671,
+    27.677,
+    27.697,
+    27.732,
+    27.709,
+    27.693,
+    28.085,
+    27.729
+   ],
+   "plain-cpp-d": [
+    16.01,
+    16.114,
+    16.023,
+    16.014,
+    16.02,
+    16.037,
+    15.987,
+    16.01,
+    16.005
+   ],
+   "plain-ocpp-f": [
+    30.001,
+    29.966,
+    29.93,
+    29.994,
+    29.936,
+    29.999,
+    29.938,
+    29.969,
+    30.016
+   ],
+   "plain-ocpp-d": [
+    15.187,
+    15.175,
+    15.158,
+    15.157,
+    15.14,
+    15.16,
+    15.139,
+    15.194,
+    15.154
+   ],
+   "loops2-cpp-f": [
+    27.725,
+    27.674,
+    27.712,
+    27.735,
+    27.682,
+    28.048,
+    27.677,
+    27.677,
+    27.71
+   ],
+   "loops2-cpp-d": [
+    16.006,
+    16.03,
+    16.01,
+    16.052,
+    16.016,
+    16.009,
+    16.023,
+    16.026,
+    16.047
+   ],
+   "loops2-ocpp-f": [
+    29.936,
+    29.997,
+    29.987,
+    29.996,
+    29.94,
+    30.009,
+    29.98,
+    30.012,
+    29.938
+   ],
+   "loops2-ocpp-d": [
+    15.158,
+    15.137,
+    15.155,
+    15.15,
+    15.156,
+    15.152,
+    15.166,
+    15.166,
+    15.153
+   ],
+   "loops3-cpp-f": [
+    27.689,
+    27.779,
+    27.668,
+    28.129,
+    27.677,
+    27.679,
+    27.678,
+    27.662,
+    27.675
+   ],
+   "loops3-cpp-d": [
+    16.016,
+    16.01,
+    16.009,
+    16.039,
+    16.009,
+    16.025,
+    16.007,
+    16.039,
+    16.011
+   ],
+   "loops3-ocpp-f": [
+    29.983,
+    30.006,
+    29.963,
+    30.011,
+    29.999,
+    30.003,
+    29.971,
+    29.962,
+    29.965
+   ],
+   "loops3-ocpp-d": [
+    15.228,
+    15.207,
+    15.215,
+    15.213,
+    15.236,
+    15.218,
+    15.25,
+    15.212,
+    15.243
+   ],
+   "loops4-cpp-f": [
+    27.663,
+    27.668,
+    27.676,
+    27.676,
+    27.682,
+    28.07,
+    27.675,
+    27.687,
+    27.655
+   ],
+   "loops4-cpp-d": [
+    16.019,
+    16.014,
+    16.02,
+    16.011,
+    16.042,
+    16.025,
+    16.084,
+    16.006,
+    16.056
+   ],
+   "loops4-ocpp-f": [
+    29.952,
+    29.949,
+    29.988,
+    29.975,
+    29.932,
+    30.01,
+    29.964,
+    29.976,
+    29.967
+   ],
+   "loops4-ocpp-d": [
+    15.153,
+    15.134,
+    15.171,
+    15.135,
+    15.184,
+    15.2,
+    15.191,
+    15.146,
+    15.15
+   ],
+   "loops6-cpp-f": [
+    27.737,
+    27.672,
+    28.135,
+    27.667,
+    28.772,
+    27.664,
+    27.664,
+    27.667,
+    27.68
+   ],
+   "loops6-cpp-d": [
+    16.009,
+    16.02,
+    16.03,
+    16.05,
+    16.039,
+    16.047,
+    16.02,
+    16.023,
+    16.009
+   ],
+   "loops6-ocpp-f": [
+    29.972,
+    29.965,
+    30.017,
+    29.929,
+    30.059,
+    29.961,
+    30.005,
+    29.934,
+    29.972
+   ],
+   "loops6-ocpp-d": [
+    15.161,
+    15.151,
+    15.139,
+    15.147,
+    15.141,
+    15.135,
+    15.186,
+    15.151,
+    15.176
+   ],
+   "loops8-cpp-f": [
+    27.671,
+    27.671,
+    27.68,
+    27.659,
+    27.686,
+    27.697,
+    27.712,
+    27.667,
+    27.681
+   ],
+   "loops8-cpp-d": [
+    16.005,
+    16.029,
+    16.018,
+    16.03,
+    16.031,
+    16.008,
+    16.019,
+    16.033,
+    16.046
+   ],
+   "loops8-ocpp-f": [
+    29.931,
+    29.981,
+    30.0,
+    29.929,
+    29.96,
+    29.952,
+    29.99,
+    30.05,
+    29.964
+   ],
+   "loops8-ocpp-d": [
+    15.152,
+    15.138,
+    15.145,
+    15.164,
+    15.152,
+    15.141,
+    15.139,
+    15.158,
+    15.132
+   ]
+  },
+  "multibandfilter": {
+   "R-d": [
+    4.678,
+    4.68,
+    4.679,
+    4.678,
+    4.677,
+    4.679,
+    4.679,
+    4.679,
+    4.68
+   ],
+   "md-ocpp-d": [
+    4.755,
+    4.757,
+    4.759,
+    4.76,
+    4.758,
+    4.757,
+    4.759,
+    4.756,
+    4.759
+   ],
+   "R-f": [
+    6.977,
+    6.981,
+    6.978,
+    6.978,
+    6.981,
+    6.99,
+    6.982,
+    6.98,
+    6.977
+   ],
+   "md-ocpp-f": [
+    4.643,
+    4.643,
+    4.641,
+    4.641,
+    4.638,
+    4.639,
+    4.641,
+    4.64,
+    4.637
+   ],
+   "plain-cpp-f": [
+    6.979,
+    6.981,
+    6.98,
+    6.98,
+    6.98,
+    6.978,
+    6.994,
+    6.97,
+    6.996
+   ],
+   "plain-cpp-d": [
+    4.678,
+    4.677,
+    4.678,
+    4.679,
+    4.678,
+    4.677,
+    4.68,
+    4.678,
+    4.688
+   ],
+   "plain-ocpp-f": [
+    4.653,
+    4.643,
+    4.64,
+    4.643,
+    4.643,
+    4.64,
+    4.637,
+    4.636,
+    4.644
+   ],
+   "plain-ocpp-d": [
+    4.758,
+    4.758,
+    4.758,
+    4.756,
+    4.758,
+    4.757,
+    4.757,
+    4.758,
+    4.76
+   ],
+   "loops2-cpp-f": [
+    6.981,
+    6.979,
+    6.994,
+    6.979,
+    6.981,
+    6.984,
+    6.977,
+    6.996,
+    6.977
+   ],
+   "loops2-cpp-d": [
+    4.677,
+    4.678,
+    4.678,
+    4.678,
+    4.678,
+    4.677,
+    4.676,
+    4.677,
+    4.681
+   ],
+   "loops2-ocpp-f": [
+    4.639,
+    4.64,
+    4.645,
+    4.638,
+    4.642,
+    4.64,
+    4.644,
+    4.642,
+    4.64
+   ],
+   "loops2-ocpp-d": [
+    4.759,
+    4.756,
+    4.757,
+    4.759,
+    4.759,
+    4.759,
+    4.757,
+    4.757,
+    4.757
+   ],
+   "loops3-cpp-f": [
+    6.977,
+    6.979,
+    6.982,
+    6.977,
+    6.982,
+    6.978,
+    6.979,
+    6.979,
+    6.981
+   ],
+   "loops3-cpp-d": [
+    4.677,
+    4.677,
+    4.678,
+    4.677,
+    4.679,
+    4.677,
+    4.678,
+    4.678,
+    4.676
+   ],
+   "loops3-ocpp-f": [
+    4.637,
+    4.643,
+    4.641,
+    4.638,
+    4.645,
+    4.642,
+    4.638,
+    4.638,
+    4.64
+   ],
+   "loops3-ocpp-d": [
+    4.759,
+    4.757,
+    4.758,
+    4.76,
+    4.756,
+    4.757,
+    4.759,
+    4.762,
+    4.761
+   ],
+   "loops4-cpp-f": [
+    6.988,
+    6.977,
+    6.979,
+    6.981,
+    6.982,
+    6.979,
+    6.979,
+    6.984,
+    6.977
+   ],
+   "loops4-cpp-d": [
+    4.678,
+    4.686,
+    4.677,
+    4.693,
+    4.677,
+    4.677,
+    4.678,
+    4.677,
+    4.677
+   ],
+   "loops4-ocpp-f": [
+    4.645,
+    4.641,
+    4.642,
+    4.644,
+    4.644,
+    4.64,
+    4.642,
+    4.672,
+    4.644
+   ],
+   "loops4-ocpp-d": [
+    4.756,
+    4.758,
+    4.757,
+    4.759,
+    4.771,
+    4.757,
+    4.756,
+    4.757,
+    4.756
+   ],
+   "loops6-cpp-f": [
+    6.982,
+    6.98,
+    6.978,
+    6.977,
+    6.978,
+    6.979,
+    6.975,
+    6.98,
+    6.992
+   ],
+   "loops6-cpp-d": [
+    4.679,
+    4.676,
+    4.678,
+    4.679,
+    4.678,
+    4.679,
+    4.678,
+    4.679,
+    4.686
+   ],
+   "loops6-ocpp-f": [
+    4.644,
+    4.644,
+    4.642,
+    4.643,
+    4.645,
+    4.639,
+    4.639,
+    4.643,
+    4.643
+   ],
+   "loops6-ocpp-d": [
+    4.763,
+    4.758,
+    4.758,
+    4.759,
+    4.756,
+    4.755,
+    4.757,
+    4.757,
+    4.757
+   ],
+   "loops8-cpp-f": [
+    6.979,
+    6.977,
+    6.989,
+    6.979,
+    6.994,
+    6.998,
+    6.978,
+    6.985,
+    6.992
+   ],
+   "loops8-cpp-d": [
+    4.677,
+    4.678,
+    4.678,
+    4.677,
+    4.678,
+    4.676,
+    4.677,
+    4.677,
+    4.683
+   ],
+   "loops8-ocpp-f": [
+    4.645,
+    4.642,
+    4.642,
+    4.643,
+    4.641,
+    4.641,
+    4.64,
+    4.64,
+    4.639
+   ],
+   "loops8-ocpp-d": [
+    4.756,
+    4.757,
+    4.756,
+    4.756,
+    4.757,
+    4.759,
+    4.759,
+    4.757,
+    4.755
+   ]
+  },
+  "parametric_eq": {
+   "R-d": [
+    252.245,
+    251.933,
+    252.01,
+    251.605,
+    251.834,
+    251.667,
+    251.948,
+    251.936,
+    252.183
+   ],
+   "md-ocpp-d": [
+    148.03,
+    147.786,
+    147.951,
+    147.95,
+    148.055,
+    147.845,
+    147.97,
+    147.84,
+    148.16
+   ],
+   "R-f": [
+    227.905,
+    227.736,
+    227.985,
+    227.615,
+    227.917,
+    227.769,
+    227.657,
+    227.803,
+    227.546
+   ],
+   "md-ocpp-f": [
+    151.009,
+    150.932,
+    151.061,
+    151.377,
+    150.91,
+    154.027,
+    150.931,
+    150.887,
+    151.007
+   ],
+   "plain-cpp-f": [
+    227.822,
+    228.387,
+    229.145,
+    228.622,
+    227.911,
+    227.62,
+    227.351,
+    227.879,
+    228.125
+   ],
+   "plain-cpp-d": [
+    252.223,
+    252.311,
+    252.127,
+    252.39,
+    252.353,
+    251.83,
+    252.309,
+    252.311,
+    252.061
+   ],
+   "plain-ocpp-f": [
+    154.973,
+    155.011,
+    154.903,
+    155.109,
+    155.051,
+    154.887,
+    154.934,
+    155.063,
+    155.097
+   ],
+   "plain-ocpp-d": [
+    147.828,
+    147.98,
+    147.863,
+    147.949,
+    147.929,
+    147.816,
+    148.065,
+    147.884,
+    147.806
+   ],
+   "loops2-cpp-f": [
+    228.119,
+    227.921,
+    227.94,
+    227.718,
+    227.709,
+    227.661,
+    227.738,
+    227.772,
+    227.786
+   ],
+   "loops2-cpp-d": [
+    251.595,
+    251.964,
+    251.907,
+    252.321,
+    251.641,
+    251.768,
+    251.53,
+    252.337,
+    251.907
+   ],
+   "loops2-ocpp-f": [
+    127.87,
+    129.305,
+    127.81,
+    127.793,
+    127.801,
+    127.944,
+    129.46,
+    129.324,
+    127.794
+   ],
+   "loops2-ocpp-d": [
+    137.432,
+    137.458,
+    137.387,
+    137.474,
+    137.418,
+    137.417,
+    137.447,
+    137.463,
+    137.462
+   ],
+   "loops3-cpp-f": [
+    227.761,
+    227.907,
+    227.747,
+    228.903,
+    227.819,
+    229.81,
+    228.0,
+    227.843,
+    227.688
+   ],
+   "loops3-cpp-d": [
+    251.64,
+    252.025,
+    251.706,
+    262.996,
+    252.136,
+    251.691,
+    252.197,
+    251.675,
+    252.034
+   ],
+   "loops3-ocpp-f": [
+    122.146,
+    122.068,
+    122.038,
+    122.241,
+    122.085,
+    122.223,
+    122.135,
+    122.115,
+    122.116
+   ],
+   "loops3-ocpp-d": [
+    133.816,
+    133.828,
+    134.229,
+    133.753,
+    133.856,
+    133.829,
+    133.872,
+    133.831,
+    134.063
+   ],
+   "loops4-cpp-f": [
+    227.916,
+    228.041,
+    227.736,
+    227.692,
+    227.62,
+    227.649,
+    227.791,
+    227.766,
+    227.842
+   ],
+   "loops4-cpp-d": [
+    251.754,
+    251.972,
+    251.81,
+    252.211,
+    251.793,
+    251.738,
+    251.806,
+    251.714,
+    252.103
+   ],
+   "loops4-ocpp-f": [
+    117.697,
+    117.572,
+    117.541,
+    117.551,
+    117.55,
+    117.554,
+    117.577,
+    117.54,
+    117.658
+   ],
+   "loops4-ocpp-d": [
+    124.844,
+    124.835,
+    124.813,
+    124.78,
+    124.832,
+    124.785,
+    124.798,
+    124.777,
+    124.828
+   ],
+   "loops6-cpp-f": [
+    228.36,
+    228.147,
+    227.376,
+    227.485,
+    227.813,
+    227.684,
+    227.456,
+    227.833,
+    228.277
+   ],
+   "loops6-cpp-d": [
+    251.749,
+    252.065,
+    251.619,
+    252.67,
+    251.956,
+    252.219,
+    251.53,
+    252.027,
+    251.709
+   ],
+   "loops6-ocpp-f": [
+    113.83,
+    114.03,
+    114.02,
+    113.986,
+    113.863,
+    113.887,
+    113.972,
+    113.847,
+    113.979
+   ],
+   "loops6-ocpp-d": [
+    121.489,
+    121.358,
+    121.482,
+    121.447,
+    121.466,
+    121.498,
+    121.543,
+    121.501,
+    121.492
+   ],
+   "loops8-cpp-f": [
+    227.818,
+    227.92,
+    227.648,
+    227.682,
+    227.971,
+    229.4,
+    227.797,
+    227.683,
+    228.025
+   ],
+   "loops8-cpp-d": [
+    251.868,
+    251.92,
+    252.094,
+    251.449,
+    252.078,
+    251.69,
+    251.842,
+    251.94,
+    251.94
+   ],
+   "loops8-ocpp-f": [
+    113.845,
+    114.022,
+    113.794,
+    115.306,
+    113.859,
+    113.867,
+    115.371,
+    113.95,
+    113.83
+   ],
+   "loops8-ocpp-d": [
+    122.946,
+    123.036,
+    122.895,
+    122.868,
+    122.85,
+    122.925,
+    122.982,
+    122.933,
+    123.356
+   ]
+  }
+ },
+ "nonfinite": {},
+ "cxx_times": {},
+ "check": {
+  "2dKirchhoffThinPlate md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate plain-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops2-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops3-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops4-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops6-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString md-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString md-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString plain-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString plain-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString loops2-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString loops2-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString loops3-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString loops3-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString loops4-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString loops4-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString loops6-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString loops6-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString loops8-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString loops8-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "dx7 md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 plain-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops2-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops3-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops4-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops6-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 loops8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT plain-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops2-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops3-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops4-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops6-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT loops8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -106.0,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell plain-ocpp-f": {
+   "verdict": "close",
+   "err_db": -106.0,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops2-ocpp-f": {
+   "verdict": "close",
+   "err_db": -106.0,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops3-ocpp-f": {
+   "verdict": "close",
+   "err_db": -106.0,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops4-ocpp-f": {
+   "verdict": "close",
+   "err_db": -106.0,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops6-ocpp-f": {
+   "verdict": "close",
+   "err_db": -106.0,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell loops8-ocpp-f": {
+   "verdict": "close",
+   "err_db": -106.0,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder plain-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops2-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops3-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops4-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops6-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder loops8-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo plain-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops2-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops3-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops4-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops6-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo loops8-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 plain-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops2-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops3-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops4-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops6-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 loops8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev plain-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops2-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops3-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops4-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops6-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev loops8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog plain-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops2-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops3-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops4-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops6-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter plain-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops2-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops2-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops3-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops3-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops4-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops4-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops6-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops6-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter loops8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -82.7,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq plain-cpp-f": {
+   "verdict": "identical"
+  },
+  "parametric_eq plain-cpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq plain-ocpp-f": {
+   "verdict": "close",
+   "err_db": -82.7,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq plain-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops2-cpp-f": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops2-cpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops2-ocpp-f": {
+   "verdict": "close",
+   "err_db": -82.7,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq loops2-ocpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq loops3-cpp-f": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops3-cpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops3-ocpp-f": {
+   "verdict": "close",
+   "err_db": -82.7,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq loops3-ocpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq loops4-cpp-f": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops4-cpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops4-ocpp-f": {
+   "verdict": "close",
+   "err_db": -82.7,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq loops4-ocpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq loops6-cpp-f": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops6-cpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops6-ocpp-f": {
+   "verdict": "close",
+   "err_db": -82.7,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq loops6-ocpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq loops8-cpp-f": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops8-cpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq loops8-ocpp-f": {
+   "verdict": "close",
+   "err_db": -82.7,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq loops8-ocpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  }
+ }
+}
