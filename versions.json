@@ -56,6 +56,12 @@
     {"commit": "af2754021", "version": "plain", "date": "2026-12-14", "branch": "cut", "subject": "-cut : a cut admitted for its registers alone adds at most four buffers", "description": "the cut branch at af2754021 without -cut: the same code as master-dev, the control of the campaign."},
     {"commit": "af2754021", "version": "cut", "date": "2026-12-14", "branch": "cut", "subject": "-cut : a cut admitted for its registers alone adds at most four buffers"},
     {"commit": "3ed93ad1c", "version": "plain", "date": "2026-12-14", "branch": "cut", "subject": "-cut : a cut is admitted by its density of buffers ; a settled block reads the cone as it is", "description": "the cut branch at 3ed93ad1c without -cut: the same code as master-dev, the control of the campaign."},
-    {"commit": "3ed93ad1c", "version": "cut", "date": "2026-12-14", "branch": "cut", "subject": "-cut : a cut is admitted by its density of buffers ; a settled block reads the cone as it is"}
+    {"commit": "3ed93ad1c", "version": "cut", "date": "2026-12-14", "branch": "cut", "subject": "-cut : a cut is admitted by its density of buffers ; a settled block reads the cone as it is"},
+    {"commit": "bc69842be", "version": "plain", "date": "2026-12-15", "branch": "cut", "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search", "description": "the cut branch at bc69842be without -cut, the control of the campaign."},
+    {"commit": "bc69842be", "version": "loops2", "date": "2026-12-15", "branch": "cut", "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search"},
+    {"commit": "bc69842be", "version": "loops3", "date": "2026-12-15", "branch": "cut", "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search"},
+    {"commit": "bc69842be", "version": "loops4", "date": "2026-12-15", "branch": "cut", "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search"},
+    {"commit": "bc69842be", "version": "loops6", "date": "2026-12-15", "branch": "cut", "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search"},
+    {"commit": "bc69842be", "version": "loops8", "date": "2026-12-15", "branch": "cut", "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search"}
   ]
 }
