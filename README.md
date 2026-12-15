@@ -124,20 +124,24 @@ The options that change what is compared:
 | `--version NAME=<faust>` | a version to compare; repeat it for several versions |
 | `--faust-options NAME="…"` | Faust options for one version (`-vec`, `-fam`…) |
 | `--ref-name NAME` | the name of the reference (default `master-dev`) |
-| `--ref-flags "…"` | C++ options of the reference (default `-O3 -ffast-math -march=native`) |
-| `--version-flags "…"` | C++ options of the versions (default: those of the reference) |
-| `--contract` | the versions under the execution contract of the certification branch, see below |
+| `--contract` | the reference and the versions under the execution contract, see below |
+| `--ref-flags "…"` | C++ options of the reference (default: the contract under `--contract`, `-O3 -ffast-math -march=native` otherwise) |
+| `--version-flags "…"` | C++ options of the versions, without `--contract` (default: those of the reference) |
 | `--describe NAME="…"` | what a version, or the reference, tries to do |
 
-**The certification branch.** Its generated code is meant to be compiled without `-ffast-math`,
-under an execution contract: `-O3 -march=native -fno-fast-math -ffp-contract=fast
--fno-math-errno -fno-trapping-math`, with denormals flushed to zero by a header the tool includes
-(`ftz.h`). The last option says that the program does not read the floating-point exception
-flags: it changes the code under gcc and nothing under clang, and the sessions measured before
-it was added record the options they were compiled with. Pass
-`--contract` whenever a version comes from that branch. The reference keeps its own options
-(`-ffast-math` by default, as master-dev is used), so the ratio compares each side as it is
-meant to run. `--contract` and `--version-flags` exclude each other.
+**The execution contract.** Since master-dev holds the certification branch, its generated code
+is meant to be compiled without `-ffast-math`, under an execution contract: `-O3 -march=native
+-fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math`, with denormals flushed to
+zero by a header the tool includes (`ftz.h`), as the audio architectures do in their callback
+(`AVOIDDENORMALS`). The intervals and guards the compiler proves hold under that contract, not
+under reassociation. The option `-fno-trapping-math` says that the program does not read the
+floating-point exception flags: it changes the code under gcc and nothing under clang. Pass
+`--contract` for every measure: the reference and the versions are then compiled alike, and a
+ratio measures what Faust changes, not what `-ffast-math` changes. Without `--contract`, the
+reference is compiled with `-ffast-math`, as master-dev was before; the sessions measured that way
+record it (`flags.ref` in `results.json`), and the site never compares two sessions whose
+reference was compiled differently. The cost of `-ffast-math` is measured apart, with
+`--levers fastmath`. `--contract` and `--version-flags` exclude each other.
 
 **Choosing the reference.** To compare a branch with master-dev, measure master-dev at the commit
 the branch starts from (`git merge-base origin/master-dev origin/<branch>`): the difference is

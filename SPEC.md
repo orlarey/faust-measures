@@ -91,6 +91,10 @@ program whose code differs makes the session a measure of its own.
 ## The reference of a session
 
 Every session so far measures master-dev, `R`, in cpp and in ocpp, besides the versions it compares.
+Since master-dev holds the certification branch, `R` is compiled under the same execution contract as
+the versions (`--contract`: no `-ffast-math`, `-ffp-contract=fast`, denormals flushed to zero); the
+sessions measured before compiled it with `-ffast-math`. `meta.flags.ref` records which, and two
+sessions whose reference was compiled differently never share a campaign.
 The site groups the sessions in campaigns: one master-dev commit, one commit of the libraries, one
 basket and one set of compared versions, one session per C++ compiler; two sessions compiled with other libraries
 never share a centre. It centres every program on the geometric mean of the chosen reference in cpp

@@ -3,13 +3,15 @@ r"""mesure.py : versions of the Faust compiler measured against a reference (SPE
 written in faust-migration, LA-MESURE-CONTRE-MASTER-DEV.md).
 
 One reference per precision, R_f and R_d : the reference binary (named by --ref-name, master-dev
-by default) in cpp, default options, compiled by the C++ compiler with --ref-flags (-O3
--ffast-math -march=native by default). Every version, in cpp and ocpp, is compiled with
---version-flags (by default the same as the reference) or, under --contract, under the execution
-contract of the certification branch (-fno-fast-math -ffp-contract=fast -fno-math-errno
--fno-trapping-math, the denormals flushed to zero at start), and divided by the reference of its
-precision ; the
-reference in ocpp is given for information, against the same reference.
+by default) in cpp, default options. Under --contract, the reference and every version are
+compiled under the execution contract of the certification branch (-fno-fast-math
+-ffp-contract=fast -fno-math-errno -fno-trapping-math, the denormals flushed to zero at start) :
+master-dev holds that branch, and its code is meant to run under that contract. Without
+--contract, the reference is compiled with --ref-flags (-O3 -ffast-math -march=native by
+default) and the versions with --version-flags (by default those of the reference) ; --ref-flags
+under --contract gives the reference other options. Every version, in cpp and ocpp, is divided
+by the reference of its precision ; the reference in ocpp is given for information, against the
+same reference.
 
   mesure.py run --ref <faust> --version NAME=<faust> [--version NAME=<faust> ...] --out DIR
       [--entries basket/entries.txt] [--faust-root DIR] [--cxx clang++] [--rounds 9]
@@ -177,13 +179,31 @@ def variants(args):
     for lever in args.levers.split(",") if args.levers else []:
         for c in configs:
             lang, p = c.split("-")
-            # master-dev under -ffast-math and the branch under its contract are measured already
-            if lever != "fastmath":
+            # master-dev under its own options and the branch under its contract are measured already
+            if lever != ("contract" if ref_contract(args) else "fastmath"):
                 V[f"md-{c}~{lever}"] = (args.ref, lang, p, f"lever:{lever}")
             if lever != "contract":
                 for name, binary in args.versions:
                     V[f"{name}-{c}~{lever}"] = (binary, lang, p, f"lever:{lever}")
     return V
+
+
+def ref_contract(args):
+    """the reference under the execution contract : --contract, and no --ref-flags of its own"""
+    return args.contract and not args.ref_flags
+
+
+def reference_flags(args):
+    """the C++ options of the reference, ftz.h aside"""
+    if args.ref_flags:
+        return args.ref_flags
+    return BRANCH_FLAGS if args.contract else REF_FLAGS
+
+
+def md_own_lever(ref_flags):
+    """the lever under which the reference itself is compiled : the contract when its options
+    are the contract (ftz.h included), -ffast-math in the measures made before"""
+    return "contract" if ref_flags.endswith("+ ftz.h") else "fastmath"
 
 
 def lever_flags(lever, ftz):
@@ -231,7 +251,7 @@ def version_flags(args):
         sys.exit("--contract and --version-flags : one or the other")
     if args.contract:
         return BRANCH_FLAGS
-    return args.version_flags or args.ref_flags
+    return args.version_flags or args.ref_flags or REF_FLAGS
 
 
 def faust_options(v, fopts):
@@ -497,7 +517,8 @@ def cmd_run(args):
     prov = provenance(args.ref, args.versions, root, args.entries)
     check_modified(prov, args.allow_modified)
     vflags = version_flags(args)
-    flags = {"ref": shlex.split(args.ref_flags),
+    rflags = reference_flags(args)
+    flags = {"ref": shlex.split(rflags) + (["-include", ftz] if ref_contract(args) else []),
              "branch": shlex.split(vflags) + (["-include", ftz] if args.contract else []),
              **{f"lever:{l}": lever_flags(l, ftz) for l in LEVERS}}
 
@@ -614,7 +635,7 @@ def cmd_run(args):
         "machine": machine(),
         "cxx": cxx_version(args.cxx),
         "ref_name": args.ref_name,
-        "flags": {"ref": args.ref_flags, "branch": vflags + (" + ftz.h" if args.contract else ""),
+        "flags": {"ref": rflags + (" + ftz.h" if ref_contract(args) else ""), "branch": vflags + (" + ftz.h" if args.contract else ""),
                   **{f"lever:{l}": " ".join(lever_flags(l, "ftz.h")) for l in
                      (args.levers.split(",") if args.levers else [])}},
         "levers": args.levers.split(",") if args.levers else [],
@@ -813,11 +834,12 @@ def check_report(D):
     return L
 
 
-def lever_times(tv, side, c, lever):
+def lever_times(tv, side, c, lever, md_own):
     """the rounds of master-dev (side md) or of a version of the branch in configuration c,
-    compiled with one lever : master-dev's own variant is -ffast-math, the branch's the contract"""
+    compiled with one lever : master-dev's own variant is md_own (the contract, or -ffast-math in
+    the measures made before), the branch's the contract"""
     lang, p = c.split("-")
-    if side == "md" and lever == "fastmath":
+    if side == "md" and lever == md_own:
         return tv.get(f"R-{p}" if lang == "cpp" else f"md-ocpp-{p}", [])
     if side != "md" and lever == "contract":
         return tv.get(f"{side}-{c}", [])
@@ -829,6 +851,7 @@ def lever_report(D, stat):
     -ffast-math alone, every time / R of its precision"""
     meta, times = D["meta"], D["times"]
     levers = [l for l in LEVERS if l in meta["levers"]]
+    md_own = md_own_lever(meta["flags"]["ref"])
     L = ["", "the levers of -ffast-math, one at a time over the contract, every time / R of its precision :"]
     for l in levers:
         L.append(f"  {l:9s} {meta['flags'].get(f'lever:{l}', '')}")
@@ -843,7 +866,7 @@ def lever_report(D, stat):
                 r = tv.get(f"R-{p}")
                 cells = []
                 for l in levers:
-                    t = lever_times(tv, side, c, l)
+                    t = lever_times(tv, side, c, l, md_own)
                     if not r or not t:
                         cells.append(f"{'-':>9s}")
                         continue
@@ -1349,10 +1372,10 @@ def main():
     r.add_argument("--describe", action="append", default=[], metavar='NAME="<text>"',
                    help="what the version NAME, or the reference, tries to do")
     r.add_argument("--ref-name", default="master-dev", help="the name of the reference (default master-dev)")
-    r.add_argument("--ref-flags", default=REF_FLAGS, help=f"C++ options of the reference (default {REF_FLAGS})")
+    r.add_argument("--ref-flags", help=f"C++ options of the reference (default {REF_FLAGS}, under --contract the contract)")
     r.add_argument("--version-flags", help="C++ options of the versions (default : those of the reference)")
     r.add_argument("--contract", action="store_true",
-                   help=f"the versions under the contract of the certification branch : {BRANCH_FLAGS} + ftz.h")
+                   help=f"the reference and the versions under the execution contract : {BRANCH_FLAGS} + ftz.h")
     r.add_argument("--levers", help="the diagnostic : a comma-separated list among " + ",".join(LEVERS))
     r.add_argument("--no-check", action="store_true", help="no check of what the variants compute")
     r.add_argument("--check-db", type=float, default=CHECK_DB,

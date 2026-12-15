@@ -16,6 +16,8 @@ repetition, the earlier session it repeats : the same machine, compiler, options
 and generated code, whatever the commits. check is the verdict of the check of the variant
 against the reference of its precision (identical, close, divergent, nonfinite, failed ; empty for
 a session made before the check), check_db its largest error in dB under the peak of the reference.
+cxx_flags says how the C++ compiler compiled the series : contract (the execution contract, ftz.h
+included), fast-math, or the options themselves ; the exact options are in results.json.
 A session without results.json (an older protocol, see its NOTICE.md) has no rows.
 """
 import argparse
@@ -30,7 +32,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 COLUMNS = ["session", "date", "machine", "cxx", "cxx_full", "libraries", "basket", "role", "version", "commit", "options",
-           "generator", "precision", "program", "ns_min", "ns_median", "rounds", "repeats", "check", "check_db"]
+           "cxx_flags", "generator", "precision", "program", "ns_min", "ns_median", "rounds", "repeats", "check", "check_db"]
 LIBRARIES_REPO = os.environ.get("FAUST_LIBRARIES_REPO", "")
 
 
@@ -103,6 +105,15 @@ def note_libraries(libs, prov):
     return c + ("-modified" if e["changed"] else "")
 
 
+def flags_label(flags):
+    """contract, fast-math, or the C++ options themselves"""
+    if "ftz.h" in flags and "-ffast-math" not in flags.split():
+        return "contract"
+    if "-ffast-math" in flags.split():
+        return "fast-math"
+    return flags
+
+
 def rows_of(path, info, libs):
     D = json.load(open(path))
     if "meta" not in D:
@@ -122,6 +133,7 @@ def rows_of(path, info, libs):
                      meta.get("descriptions", {}).get(vname, ""))
     series = [("R", ref_name, "cpp", "ref"), ("md-ocpp", ref_name, "ocpp", "ref")]
     series += [(f"{n}-{g}", n, g, n) for n in meta["versions"] for g in ("cpp", "ocpp")]
+    flags = meta.get("flags", {})
     out = []
     for prog in meta["entries"]:
         tv = times.get(prog, {})
@@ -135,6 +147,7 @@ def rows_of(path, info, libs):
                     "libraries": lib, "basket": meta.get("basket", "basket"),
                     "role": "reference" if b == "ref" else "version",
                     "version": version, "commit": commit.get(b, ""), "options": fopts.get(version, ""),
+                    "cxx_flags": flags_label(flags.get("ref" if b == "ref" else "branch", "")),
                     "generator": gen, "precision": "float" if p == "f" else "double", "program": prog,
                     "ns_min": round(min(t), 4), "ns_median": round(statistics.median(t), 4), "rounds": len(t),
                     "check": checks.get(f"{prog} {key}-{p}", {}).get("verdict", ""),
