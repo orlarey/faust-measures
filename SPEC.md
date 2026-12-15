@@ -31,6 +31,38 @@ A **series** is the measures of every program of the basket that share all the o
 Comparing two branches, two options, two C++ compilers, or one branch at two dates, is always
 comparing two series.
 
+## What a measure computes
+
+A time says nothing of a program that computes something else, or nothing. Before any timing, every
+variant of a session (a program, a Faust binary with its options, a generator, a precision, a C++
+compiler with its options) is checked: its code is generated again with the harness
+`tools/check_arch.cpp`, which sets the program as `cpu_arch.cpp` does (the sample rate, every widget
+at its default, the buttons pressed, the soundfiles loaded, LCG noise on the inputs) in a fresh
+instance; compiled with the same C++ options, it computes one second (48000 frames), and the frames
+are compared with those of the reference of the same precision:
+
+| verdict | the variant |
+| :--- | :--- |
+| `identical` | the same frames, to the bit |
+| `close` | its largest error at most 60 dB under the peak of the reference (`--check-db`); in single precision, also a variant at most 6 dB less accurate than the reference in single precision, both measured against the reference in double precision |
+| `divergent` | above, or another number of outputs |
+| `nonfinite` | a NaN or an infinity where the reference has none |
+| `failed` | not built, or not run |
+
+The second rule of `close` is the one of a program that single precision makes sensitive to every
+rounding, a physical model or a chaotic reverb: under two C++ options or two orders of operations,
+the same program drifts away from itself in single precision, as far as the reference drifts from
+its own computation in double precision. The first frame whose error passes the threshold (the
+onset) is recorded too: an early onset is a different computation, a late one after a long
+agreement a drift.
+
+A session records the verdicts (`check` in `results.json`: the verdict, the largest error in dB
+under the peak of the reference, the onset) and the threshold (`meta.check`). The report marks
+`!` a measure whose variant is `divergent`, `nonfinite` or `failed`, and `?` a time below 1/5 or
+above 5 times the reference, a gap that a change of the code rarely explains; the table gives the
+verdict and the error of every row (`check`, `check_db`, empty for a session made before the
+check); the site rings a mark whose variant computes something else.
+
 ## What compares
 
 1. **Within a session**: any two series. Their rounds are alternated, the machine is the same,

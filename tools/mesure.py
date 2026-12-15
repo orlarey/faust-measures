@@ -16,6 +16,7 @@ reference in ocpp is given for information, against the same reference.
       [--configs cpp-f,cpp-d,ocpp-f,ocpp-d] [--no-info] [--cxx-times] [--jobs 4]
       [--allow-modified] [--archive NAME [--machine NAME]] [--levers LEVER,...]
       [--faust-options NAME="<options>" ...] [--describe NAME="<text>" ...]
+      [--no-check] [--check-db -60] [--check-samples 48000]
     generates the code of every program of the basket for the reference, master-dev ocpp
     and every version of the branch, compiles it with the harness cpu_arch.cpp, then runs
     the executables program after program, 9 rounds, the versions of a program in an order
@@ -33,6 +34,16 @@ reference in ocpp is given for information, against the same reference.
     default) ; they are recorded in results.json and shown by the report.
     --describe NAME="..." says in a sentence what a version tries to do (master-dev for the
     reference) ; recorded in results.json, shown on the site (see also versions.json).
+    Before any timing, every variant is checked : its code is generated again with the check
+    harness tools/check_arch.cpp (the same program state as cpu_arch.cpp, a fresh instance),
+    compiled with the same C++ options, and the --check-samples frames it computes are compared
+    with those of R of its precision : identical (to the bit), close (the largest error at most
+    --check-db dB under the peak of R ; in single precision, also a variant at most 6 dB less
+    accurate than R in single precision, both measured against R in double precision : a
+    program sensitive to rounding drifts from R as R drifts from its own computation in double),
+    divergent (above, or another number of outputs), nonfinite
+    (a NaN or an infinity where R has none), failed (not built or not run). The verdicts go into
+    results.json ("check") and the report ; --no-check skips them.
 
   mesure.py report DIR [--median]
     the report again, from DIR/results.json.
@@ -66,10 +77,14 @@ reference in ocpp is given for information, against the same reference.
 
 The report : for each configuration, the time of each version divided by R of its precision
 (the minimum of the rounds) ; a case marked (=) has the code of the previous version, and
-the rounds of both are pooled ; the geometric mean ; the cases above 1.05 ; the noise, the
-relative gap between the two best rounds of every measure (median, 90th percentile).
+the rounds of both are pooled ; a case marked ! computes something else than R (divergent,
+nonfinite or failed), a case marked ? has a time below 1/5 or above 5 times R, a gap that a
+change of the code rarely explains ; the geometric mean ; the cases above 1.05 ; the noise, the
+relative gap between the two best rounds of every measure (median, 90th percentile) ; the
+check, verdict by verdict, and every case that is not identical or close.
 """
 import argparse
+import array
 import csv
 import datetime
 import glob
@@ -117,6 +132,17 @@ static const int faust_ftz_daz_init = faust_ftz_daz_set();
 #endif
 """
 PRECISION = {"f": "-single", "d": "-double"}
+# the check : the harness, the default threshold (dB under the peak of the reference), the
+# default number of frames, and the bounds of a time / R beyond which a time is suspect
+CHECK_ARCH = os.path.join(HERE, "check_arch.cpp")
+CHECK_DB = -60.0
+CHECK_SAMPLES = 48000
+# a single-precision variant above the threshold is still close when, against R in double
+# precision, it is at most this many dB less accurate than R in single precision : a program that
+# single precision makes sensitive to every rounding (a physical model, a chaotic reverb) drifts
+# from R as R drifts from its own double-precision computation
+CHECK_LADDER_DB = 6.0
+SUSPECT = (0.2, 5.0)
 # the levers of -ffast-math, one at a time over the execution contract (the diagnostic of
 # --levers) ; contract : the contract alone ; fastmath : -ffast-math whole
 LEVERS = {
@@ -410,6 +436,48 @@ def code_body(path):
     return [l for l in out if l]
 
 
+def read_check(path, nouts, frames):
+    """the frames a check executable wrote : one array of doubles per output"""
+    a = array.array("d")
+    with open(path, "rb") as f:
+        a.frombytes(f.read())
+    if len(a) != nouts * frames:
+        return None
+    return [a[i * frames:(i + 1) * frames] for i in range(nouts)]
+
+
+def compare_check(ref, out, threshold_db):
+    """the verdict of one variant against R of its precision : identical, close, divergent,
+    nonfinite ; with the largest error in dB under the peak of R, and the first frame whose
+    error passes the threshold (the onset : a late onset after a long agreement is the drift
+    of a chaotic program, an early one a different computation)"""
+    if len(ref) != len(out):
+        return {"verdict": "divergent", "why": f"{len(out)} outputs, R has {len(ref)}"}
+    if all(r.tobytes() == o.tobytes() for r, o in zip(ref, out)):
+        return {"verdict": "identical"}
+    finite = math.isfinite
+    if any(not finite(x) for o, r in zip(out, ref) for x, y in zip(o, r) if finite(y)):
+        return {"verdict": "nonfinite"}
+    peak = max((abs(y) for r in ref for y in r if finite(y)), default=0.0)
+    tol = peak * 10 ** (threshold_db / 20)
+    err, onset = 0.0, None
+    for o, r in zip(out, ref):
+        for n, (x, y) in enumerate(zip(o, r)):
+            if not finite(y):
+                continue
+            e = abs(x - y)
+            err = max(err, e)
+            if e > tol and (onset is None or n < onset):
+                onset = n
+    if err == 0.0:
+        return {"verdict": "close", "err_db": None, "peak": peak, "onset": None}
+    if peak == 0.0:
+        return {"verdict": "divergent", "err_db": None, "peak": 0.0, "onset": onset, "why": "R is silent"}
+    err_db = 20 * math.log10(err / peak)
+    return {"verdict": "close" if err_db <= threshold_db else "divergent", "err_db": round(err_db, 1),
+            "peak": peak, "onset": onset}
+
+
 def cmd_run(args):
     start = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     args.versions = parse_versions(args.version)
@@ -433,13 +501,13 @@ def cmd_run(args):
              "branch": shlex.split(vflags) + (["-include", ftz] if args.contract else []),
              **{f"lever:{l}": lever_flags(l, ftz) for l in LEVERS}}
 
-    def build(e, v):
+    def build(e, v, harness=None, suffix=""):
         binary, lang, p, side = V[v]
-        cpp = os.path.join(out, f"{short(e)}.{v}.cpp")
-        exe = os.path.join(out, f"{short(e)}.{v}")
+        cpp = os.path.join(out, f"{short(e)}.{v}{suffix}.cpp")
+        exe = os.path.join(out, f"{short(e)}.{v}{suffix}")
         r = subprocess.run([binary, *faust_options(v, fopts), "-lang", lang, PRECISION[p], "-I", lib,
                             "-I", os.path.join(lib, "dx7"),
-                            "-a", arch, os.path.join(root, e), "-o", cpp], capture_output=True, text=True,
+                            "-a", harness or arch, os.path.join(root, e), "-o", cpp], capture_output=True, text=True,
                            timeout=900)
         if r.returncode != 0:
             return f"faust : {r.stderr.strip()[:120]}"
@@ -455,6 +523,61 @@ def cmd_run(args):
     for k, msg in failed.items():
         print(f"not built : {k} : {msg}", file=sys.stderr)
     ok = [e for e in E if not any(f"{short(e)} {v}" in failed for v in V)]
+
+    # the check, before any timing : every variant against R of its precision
+    check = {}
+    if not args.no_check:
+        with ThreadPoolExecutor(args.jobs) as ex:
+            futs = {(e, v): ex.submit(build, e, v, CHECK_ARCH, ".check") for e in ok for v in V}
+        notbuilt = {k: f.result() for k, f in futs.items() if f.result()}
+        env = {**os.environ, "CHECK_SAMPLES": str(args.check_samples)}
+
+        def run_check(e, v):
+            if (e, v) in notbuilt:
+                return None
+            exe = os.path.join(out, f"{short(e)}.{v}.check")
+            try:
+                r = subprocess.run([exe, exe + ".out"], capture_output=True, text=True, timeout=600, env=env)
+            except subprocess.TimeoutExpired:
+                return None
+            m = re.match(r"check (\d+) (\d+)", r.stdout)
+            if r.returncode != 0 or not m:
+                return None
+            return read_check(exe + ".out", int(m.group(1)), int(m.group(2)))
+
+        for e in ok:
+            outs = {v: run_check(e, v) for v in V}
+            for v in V:
+                p = V[v][2]
+                ref = outs.get(f"R-{p}")
+                if v.startswith("R-"):
+                    if ref is None:
+                        check[f"{short(e)} {v}"] = {"verdict": "failed", "why": notbuilt.get((e, v), "not run")}
+                    continue
+                if ref is None or outs[v] is None:
+                    why = notbuilt.get((e, v)) or ("R not checked" if ref is None else "not run")
+                    check[f"{short(e)} {v}"] = {"verdict": "failed", "why": why}
+                    continue
+                c = compare_check(ref, outs[v], args.check_db)
+                refd = outs.get("R-d")
+                if c["verdict"] == "divergent" and p == "f" and refd is not None and len(refd) == len(ref):
+                    # the ladder : the variant and R in single precision, both against R in double
+                    ev = compare_check(refd, outs[v], args.check_db).get("err_db")
+                    er = compare_check(refd, ref, args.check_db).get("err_db")
+                    if ev is not None and er is not None:
+                        c["vs_double_db"], c["ref_vs_double_db"] = ev, er
+                        if ev <= max(args.check_db, er + CHECK_LADDER_DB):
+                            c["verdict"] = "close"
+                            c["why"] = f"{ev:g} dB from R in double, R in single {er:g} dB"
+                check[f"{short(e)} {v}"] = c
+            for v in V:
+                for f in (f"{short(e)}.{v}.check.out",):
+                    if os.path.exists(os.path.join(out, f)):
+                        os.remove(os.path.join(out, f))
+        counts = {}
+        for c in check.values():
+            counts[c["verdict"]] = counts.get(c["verdict"], 0) + 1
+        print("check : " + ", ".join(f"{n} {k}" for k, n in sorted(counts.items())), file=sys.stderr, flush=True)
 
     # the versions of the branch with the code of the previous one, per program and config
     same = {}
@@ -506,6 +629,8 @@ def cmd_run(args):
         "basket": basket_name(args.entries),
         "entries": [short(e) for e in ok],
         "failed": failed,
+        "check": None if args.no_check else {"samples": args.check_samples, "threshold_db": args.check_db,
+                                             "arch": [CHECK_ARCH, sha256_file(CHECK_ARCH)]},
         "provenance": prov,
     }
     times = {short(e): {v: [] for v in V} for e in ok}
@@ -515,7 +640,7 @@ def cmd_run(args):
     def dump():
         tmp = path + ".tmp"
         json.dump({"meta": meta, "variants": {v: list(V[v]) for v in V}, "same": same, "times": times,
-                   "nonfinite": finite, "cxx_times": cxxtimes}, open(tmp, "w"), indent=1)
+                   "nonfinite": finite, "cxx_times": cxxtimes, "check": check}, open(tmp, "w"), indent=1)
         os.replace(tmp, path)
 
     vs = list(V)
@@ -563,7 +688,8 @@ def report(D, median=False):
     L.append(f"{meta['rounds']} rounds, the {'median' if median else 'minimum'} ; every time / R of its precision")
     if meta["failed"]:
         L.append("not built : " + ", ".join(sorted(meta["failed"])))
-    above = []
+    above, suspects = [], []
+    checks = D.get("check") or {}
     for c in configs:
         lang, p = c.split("-")
         info = f"md-ocpp-{p}" if lang == "ocpp" and any(f"md-ocpp-{p}" in t for t in times.values()) else None
@@ -601,6 +727,12 @@ def report(D, median=False):
                 col_vals[x].append(val)
                 if x != info and val > 1.05:
                     above.append(f"{prog} {x}-{c} {val:.2f}")
+                vkey = f"{prog} {x if x == info else x + '-' + c}"
+                if checks.get(vkey, {}).get("verdict") in BAD:
+                    mark += " !"
+                if not SUSPECT[0] <= val <= SUSPECT[1]:
+                    mark += " ?"
+                    suspects.append(f"{vkey} {val:.2f}")
                 cells.append(f"{val:.2f}{mark}".rjust(12))
             L.append(f"{prog:22s} " + " ".join(cells))
         L.append(f"{'geometric mean':22s} " + " ".join(f"{gmean(col_vals[x]):12.2f}" for x in cols))
@@ -619,6 +751,9 @@ def report(D, median=False):
                  f"90th percentile {100 * gaps[int(0.9 * (len(gaps) - 1))]:.1f} %")
     if D.get("nonfinite"):
         L.append("non-finite outputs : " + ", ".join(sorted(D["nonfinite"])))
+    if suspects:
+        L.append("suspect times (below 1/5 or above 5 times R) : " + ", ".join(sorted(suspects)))
+    L += check_report(D)
     if D.get("cxx_times"):
         L.append("")
         L.append("C++ compile time (CPU, the minimum of 3), / the compile time of R of the precision")
@@ -636,6 +771,46 @@ def report(D, median=False):
     if meta.get("levers"):
         L += lever_report(D, stat)
     return "\n".join(L) + "\n"
+
+
+BAD = ("divergent", "nonfinite", "failed")
+
+
+def check_report(D):
+    """the check : how many variants of each verdict, the largest error of the close ones, and
+    every variant that is neither identical nor close"""
+    C, cm = D.get("check"), D["meta"].get("check")
+    if not cm:
+        return ["", "check : not made"]
+    counts = {}
+    for c in C.values():
+        counts[c["verdict"]] = counts.get(c["verdict"], 0) + 1
+    L = ["", f"check : {cm['samples']} frames of every variant against R of its precision, close at most "
+             f"{cm['threshold_db']:g} dB under the peak of R : " +
+         ", ".join(f"{n} {k}" for k, n in sorted(counts.items()))]
+    for p, label in (("-d", "double"), ("-f", "single")):
+        close = [(c["err_db"], k) for k, c in C.items()
+                 if c["verdict"] == "close" and c.get("err_db") is not None and k.endswith(p) and not c.get("why")]
+        if close:
+            db, k = max(close)
+            L.append(f"  the largest error of a close variant in {label} precision : {db:g} dB ({k})")
+    ladder = sorted(k for k, c in C.items() if c["verdict"] == "close" and c.get("why"))
+    for k in ladder:
+        c = C[k]
+        L.append(f"  {k} : close by the double precision, {c['err_db']:g} dB from R in single precision from frame "
+                 f"{c['onset']}, {c['why']}")
+    for k in sorted(C):
+        c = C[k]
+        if c["verdict"] in BAD:
+            parts = [c["verdict"]]
+            if c.get("err_db") is not None:
+                parts.append(f"{c['err_db']:g} dB")
+            if c.get("onset") is not None:
+                parts.append(f"from frame {c['onset']}")
+            if c.get("why"):
+                parts.append(c["why"])
+            L.append(f"  {k} : " + ", ".join(parts))
+    return L
 
 
 def lever_times(tv, side, c, lever):
@@ -1179,6 +1354,11 @@ def main():
     r.add_argument("--contract", action="store_true",
                    help=f"the versions under the contract of the certification branch : {BRANCH_FLAGS} + ftz.h")
     r.add_argument("--levers", help="the diagnostic : a comma-separated list among " + ",".join(LEVERS))
+    r.add_argument("--no-check", action="store_true", help="no check of what the variants compute")
+    r.add_argument("--check-db", type=float, default=CHECK_DB,
+                   help=f"the largest error of a close variant, in dB under the peak of R (default {CHECK_DB:g})")
+    r.add_argument("--check-samples", type=int, default=CHECK_SAMPLES,
+                   help=f"the frames computed by the check (default {CHECK_SAMPLES})")
     r.set_defaults(func=cmd_run)
     q = S.add_parser("report")
     q.add_argument("dir")

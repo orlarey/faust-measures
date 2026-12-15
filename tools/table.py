@@ -13,7 +13,9 @@ the provenance of the sessions, their --describe, and versions.json, which compl
 them. libraries describes the commits of the Faust libraries the sessions compiled with (their date
 from the repository named by FAUST_LIBRARIES_REPO, when given). repeats names, on every row of a
 repetition, the earlier session it repeats : the same machine, compiler, options, libraries, basket
-and generated code, whatever the commits.
+and generated code, whatever the commits. check is the verdict of the check of the variant
+against the reference of its precision (identical, close, divergent, nonfinite, failed ; empty for
+a session made before the check), check_db its largest error in dB under the peak of the reference.
 A session without results.json (an older protocol, see its NOTICE.md) has no rows.
 """
 import argparse
@@ -28,7 +30,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 COLUMNS = ["session", "date", "machine", "cxx", "cxx_full", "libraries", "basket", "role", "version", "commit", "options",
-           "generator", "precision", "program", "ns_min", "ns_median", "rounds", "repeats"]
+           "generator", "precision", "program", "ns_min", "ns_median", "rounds", "repeats", "check", "check_db"]
 LIBRARIES_REPO = os.environ.get("FAUST_LIBRARIES_REPO", "")
 
 
@@ -105,7 +107,7 @@ def rows_of(path, info, libs):
     D = json.load(open(path))
     if "meta" not in D:
         return []
-    meta, times = D["meta"], D["times"]
+    meta, times, checks = D["meta"], D["times"], D.get("check") or {}
     name = os.path.basename(os.path.dirname(path))
     commit = {k: v[1].rpartition(": ")[2] for k, v in meta["binaries"].items()}
     fopts = meta.get("faust_options", {})
@@ -135,6 +137,8 @@ def rows_of(path, info, libs):
                     "version": version, "commit": commit.get(b, ""), "options": fopts.get(version, ""),
                     "generator": gen, "precision": "float" if p == "f" else "double", "program": prog,
                     "ns_min": round(min(t), 4), "ns_median": round(statistics.median(t), 4), "rounds": len(t),
+                    "check": checks.get(f"{prog} {key}-{p}", {}).get("verdict", ""),
+                    "check_db": checks.get(f"{prog} {key}-{p}", {}).get("err_db"),
                 })
     return out
 

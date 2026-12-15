@@ -32,7 +32,8 @@ compared.
   from MacPorts or Homebrew, comes first. Give a full path when in doubt; the session records
   the version of the compiler it used;
 - a Faust source tree with its `libraries` submodule. It gives the sources of the basket
-  (`examples/…`, `tests/impulse-tests/dsp/…`) and the harness `libraries/arch/cpu_arch.cpp`.
+  (`examples/…`, `tests/impulse-tests/dsp/…`) and the timing harness `libraries/arch/cpu_arch.cpp`
+  (the check harness, `tools/check_arch.cpp`, is in this repository: SPEC.md, *What a measure computes*).
   Every series of a session is compiled with the libraries of this tree: choose its commit
   knowingly, it is recorded;
 - one Faust binary for the reference and one for each version to compare, each built from a

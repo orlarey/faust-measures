@@ -143,7 +143,7 @@
 
   <details>
     <summary>How to read the charts</summary>
-    <p class="muted">Every time, in nanoseconds per frame, is divided by the centre of its program: the geometric mean of the reference in cpp and in ocpp, on a logarithmic axis; below 1, faster than the centre. The reference is a level line, solid for cpp, dashed for ocpp; a compared version is a filled square for cpp, a filled circle for ocpp; several versions follow each other in a column, each a little lighter. The colour says the C++ compiler. A thin grey line marks, in each column, the fastest value of the campaign, every series and compiler included, shown or not. The programs follow the order of the basket. <em>Order</em> sorts them by gain instead: each chart follows its thin grey line, the program whose fastest value is the lowest first, or last; this order depends on the centre, not on what is ticked.</p>
+    <p class="muted">Every time, in nanoseconds per frame, is divided by the centre of its program: the geometric mean of the reference in cpp and in ocpp, on a logarithmic axis; below 1, faster than the centre. The reference is a level line, solid for cpp, dashed for ocpp; a compared version is a filled square for cpp, a filled circle for ocpp; several versions follow each other in a column, each a little lighter. The colour says the C++ compiler. A thin grey line marks, in each column, the fastest value of the campaign, every series and compiler included, shown or not. The programs follow the order of the basket. <em>Order</em> sorts them by gain instead: each chart follows its thin grey line, the program whose fastest value is the lowest first, or last; this order depends on the centre, not on what is ticked. Since December 2026 every variant is also checked before it is timed: one second of its output is compared with that of the reference of its precision (identical, close, or divergent beyond a threshold in dB under the peak of the reference); a red ring marks a variant that computes something else, and the tooltip gives the verdict.</p>
     <p class="muted">The centre decides what compares. With <em>same compiler</em> or <em>whole machine</em>, each column is divided by the reference of its own compiler or machine: two machines then compare in gain over their own reference, not in speed. With <em>one compiler</em>, every column is divided by the same nanoseconds, those of the reference of the chosen compiler: machines and compilers compare in absolute time. <em>Lock</em> keeps those nanoseconds when the campaign changes, so that every campaign reads in the same unit. A click on a mark pins it: the pin keeps its time and is placed, in any campaign, at that time divided by the centre of its column there (under <em>one compiler</em>, in any column; otherwise only where its compiler was measured); a click on the pin removes it. Two sessions of one machine differ by about 0.2 % in geometric mean and by a few percent on one program, and two campaigns with other libraries compile slightly different programs: a gap of one or two percent between campaigns says nothing. A session that measured the same code again (the same machine, compiler, options, libraries, basket and generated code, whatever the commits) is a repetition: it joins the campaign of the first measure, the charts leave it out unless <em>Repetitions</em> is ticked (hollow marks, thin lines), and its gaps to the first measure are in the table <em>Repetitions</em>. Pins and the lock are kept in this browser. Data: <a href="https://github.com/orlarey/faust-measures">faust-measures</a>, <code>table/measures.csv</code>.</p>
   </details>
 </div>
@@ -222,6 +222,11 @@ const versions = () => [...new Set(inCampaign().map((r) => r.version))].sort((a,
 const compared = () => versions().filter((v) => v !== S.reference);
 const shade = (v) => [1, 0.62, 0.4, 0.26][Math.max(0, compared().indexOf(v)) % 4];
 const symbolOf = (gen) => (gen === 'cpp' ? d3.symbolSquare : d3.symbolCircle);
+// the verdicts of the check that say a variant computes something else than the reference
+const BAD = new Set(['divergent', 'nonfinite', 'failed']);
+const checkText = (r) => r.role === 'reference' && r.generator === 'cpp' ? 'check: the reference'
+  : !r.check ? 'check: not made (a session before the check)'
+  : 'check: ' + r.check + (r.check_db != null ? ', the largest error ' + r.check_db + ' dB under the peak of the reference' : '');
 const commitOf = (v) => { const r = inCampaign().find((q) => q.version === v); return r ? r.commit : ''; };
 // what a version is : its branch, its last commit, its options, and what it tries to do (versions.json)
 const infoOf = (v) => VERSIONS[v + '|' + commitOf(v)] || { version: v, commit: commitOf(v) };
@@ -505,7 +510,7 @@ function drawChart(R, REPS) {
         r.version + ' ' + r.generator + ' (' + r.commit + ')' + (r.options ? ' ' + r.options : '') + (infoOf(r.version).branch ? ' · ' + infoOf(r.version).branch : ''), 'session ' + r.session + (r.repeats ? ' · repeats ' + r.repeats : '') + (r.libraries ? ' · libraries ' + r.libraries : ''),
         'time: ' + fmt(S.stat === 'min' ? r.ns_min : r.ns_median) + ' ns/frame (' + S.stat + ' of ' + r.rounds + ' rounds)',
         '/ centre' + (S.combined ? ' in single precision' : '') + ': ' + fmt(r.y), '/ reference cpp: ' + fmt(r.vsref),
-        '/ reference cpp in single precision: ' + fmt(r.vsreff)]
+        '/ reference cpp in single precision: ' + fmt(r.vsreff), checkText(r)]
         .forEach((t, i) => { const d = document.createElement('div'); d.textContent = t; if (i === 0) d.style.fontWeight = '600'; tip.append(d); });
       tip.hidden = false;
       tip.style.left = Math.min(ev.clientX - box.left + wrap.scrollLeft + 12, W - 260) + 'px';
@@ -515,6 +520,11 @@ function drawChart(R, REPS) {
     // a click on a mark pins it, a click on a pin removes it
     const hover = (sel, r, what) => sel.style('cursor', 'pointer').on('pointerenter', (ev) => show(ev, r, what)).on('pointermove', (ev) => show(ev, r, what))
       .on('pointerleave', hide).on('click', () => { hide(); togglePin(r); });
+    // a ring around a mark whose variant computes something else than the reference
+    const badRing = (r, cx0, cy0) => {
+      if (BAD.has(r.check)) g.append('circle').attr('cx', cx0).attr('cy', cy0).attr('r', 8).style('fill', 'none')
+        .style('stroke', 'var(--bad)').style('stroke-width', 1.6).style('pointer-events', 'none');
+    };
     const fastestLine = (fr, x1, x2) => {
       g.append('line').attr('x1', x1).attr('x2', x2).attr('y1', y(fr.y)).attr('y2', y(fr.y)).style('stroke', 'var(--muted)').style('stroke-width', 0.8);
       hover(g.append('line').attr('x1', x1).attr('x2', x2).attr('y1', y(fr.y)).attr('y2', y(fr.y)).style('stroke', 'transparent').style('stroke-width', 6), fr, 'fastest of the campaign');
@@ -536,6 +546,7 @@ function drawChart(R, REPS) {
             g.append('line').attr('x1', sx + 1).attr('x2', sx + cw - 1).attr('y1', y(r.y)).attr('y2', y(r.y))
               .style('stroke', col).style('stroke-width', 2.2).style('stroke-dasharray', gen === 'ocpp' ? '4 3' : null);
             hover(g.append('line').attr('x1', sx).attr('x2', sx + cw).attr('y1', y(r.y)).attr('y2', y(r.y)).style('stroke', 'transparent').style('stroke-width', 10), r);
+            badRing(r, sx + cw / 2, y(r.y));
           }
           branch.forEach((s, bi) => {
             const v = s.slice(0, s.lastIndexOf(' ')), gen = s.slice(s.lastIndexOf(' ') + 1);
@@ -543,6 +554,7 @@ function drawChart(R, REPS) {
             if (!r) return;
             hover(g.append('path').attr('d', d3.symbol(symbolOf(gen), 46)()).attr('transform', 'translate(' + (sx + cw * (bi + 0.5) / branch.length) + ',' + y(r.y) + ')')
               .style('fill', col).style('fill-opacity', shade(v)).style('stroke', col).style('stroke-width', 1), r);
+            badRing(r, sx + cw * (bi + 0.5) / branch.length, y(r.y));
           });
           // the repetitions : a thin line for the reference, a hollow mark for a version, at the place of the first measure
           for (const q of REPS.filter((q) => q.program === p && q.cx === cx && q.precision === prec && q.y != null && S.series.includes(q.version + ' ' + q.generator))) {
