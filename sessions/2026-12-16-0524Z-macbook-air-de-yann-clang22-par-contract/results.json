@@ -1,0 +1,6359 @@
+{
+ "meta": {
+  "date": "2026-12-16T05:24:56+00:00",
+  "machine": "Apple M1, 8 cpus",
+  "cxx": "clang version 22.1.8",
+  "ref_name": "master-dev",
+  "flags": {
+   "ref": "-O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h",
+   "branch": "-O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h"
+  },
+  "levers": [],
+  "faust_options": {
+   "nofam": "-nofam",
+   "ls": "-ls",
+   "fu": "-ls-fuse",
+   "fumodel": "-ls-fuse -ls-sched model",
+   "cut": "-cut",
+   "ss8": "-ss 8",
+   "ss9": "-ss 9 -ls-R 32 -ls-U 4",
+   "ss11": "-ss 11 -ls-R 32 -ls-U 4",
+   "ss12": "-ss 12 -ls-R 32 -ls-U 8",
+   "lsum": "-lsum",
+   "lsummxr": "-lsum -mxr"
+  },
+  "descriptions": {
+   "def": "the cut branch bc69842be by default : the control, the code of master-dev on the basket",
+   "nofam": "families off : the members of a family stay scalar code",
+   "ls": "-ls : the materialized DAG emitted as separate loops over a block (what -vec is in ocpp)",
+   "fu": "-ls-fuse : the loops of -ls fused by the greedy cost oracle, depth-first order",
+   "fumodel": "-ls-fuse -ls-sched model : the same, ordered by the register and width model",
+   "cut": "-cut : the scalar loop cut by minimum cuts when the model predicts a gain, up to 4 loops",
+   "ss8": "-ss 8 : aligned instruction order of the scalar loop",
+   "ss9": "-ss 9 -ls-R 32 -ls-U 4 : bank-compositional instruction order",
+   "ss11": "-ss 11 -ls-R 32 -ls-U 4 : compositional order, deep spine",
+   "ss12": "-ss 12 -ls-R 32 -ls-U 8 : compositional order, wide spine",
+   "lsum": "-lsum : polynomial form of the large sums before emission (control of lsummxr)",
+   "lsummxr": "-lsum -mxr : families of parallel rows over a shared vector as matrix-vector emission"
+  },
+  "arch": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/libraries/arch/cpu_arch.cpp",
+   "1751aa6765af91e47f701c62588f39cf874f97833204ebe4e201fced701c9576"
+  ],
+  "rounds": 9,
+  "configs": [
+   "ocpp-f",
+   "ocpp-d"
+  ],
+  "versions": [
+   "def",
+   "nofam",
+   "ls",
+   "fu",
+   "fumodel",
+   "cut",
+   "ss8",
+   "ss9",
+   "ss11",
+   "ss12",
+   "lsum",
+   "lsummxr"
+  ],
+  "binaries": {
+   "ref": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/build/bin/faust",
+    "FAUST Version 2.97.0 ; Source commit: bbf112ac0"
+   ],
+   "def": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "nofam": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "ls": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "fu": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "fumodel": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "cut": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "ss8": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "ss9": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "ss11": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "ss12": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "lsum": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ],
+   "lsummxr": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "FAUST Version 2.96.1 ; Source commit: bc69842be"
+   ]
+  },
+  "basket": "basket",
+  "entries": [
+   "2dKirchhoffThinPlate",
+   "StiffString",
+   "dx7",
+   "FFT",
+   "englishBell",
+   "vocoder",
+   "oneSourceToStereo",
+   "karplus32",
+   "zitaRev",
+   "virtualAnalog",
+   "multibandfilter",
+   "parametric_eq"
+  ],
+  "failed": {},
+  "check": {
+   "samples": 48000,
+   "threshold_db": -60.0,
+   "arch": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-measures-par/tools/check_arch.cpp",
+    "d4502b9b7d371455a34b459da495f4f9528f5ed676b59c3680627718d017791f"
+   ]
+  },
+  "provenance": {
+   "binaries": {
+    "ref": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/build/bin/faust",
+     "version": "FAUST Version 2.97.0 ; Source commit: bbf112ac0",
+     "sha256": "e9d53687cf648b65ae466f4b5a5d2228164412f4f2c6a73c19ee781710151c02",
+     "commit": "bbf112ac0",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf",
+     "commit_full": "bbf112ac0969f133802934785e5a712d369ef887",
+     "tree": "7fa98298a272d2f33109f7883c1b42da6694d92b",
+     "subject": "unity Android, chaos-stratus: armv7 keeps -ffast-math, the other ABIs do not",
+     "committed": "2026-12-15T22:55:51+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "contract-flags",
+      "ocpp-no-omp",
+      "origin",
+      "origin/master-dev"
+     ]
+    },
+    "def": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "nofam": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "ls": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "fu": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "fumodel": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "cut": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "ss8": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "ss9": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "ss11": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "ss12": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "lsum": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    },
+    "lsummxr": {
+     "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+     "version": "FAUST Version 2.96.1 ; Source commit: bc69842be",
+     "sha256": "21a83d93ad7a5e3f14567819ffd4e9a29e0384dc9f078b180b1ada43cd4f2c80",
+     "commit": "bc69842be",
+     "modified": false,
+     "repo": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69",
+     "commit_full": "bc69842be7afb270474fd79eb89e82a8d49e4a8f",
+     "tree": "500b99fe9566e6eae4c34020e21b54e86884f7bb",
+     "subject": "-cut-loops <N> : up to N loops per chunk, 4 by default, a loop of the cut cut again by the same search",
+     "committed": "2026-12-15T08:11:48+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "cut",
+      "origin/cut"
+     ]
+    }
+   },
+   "sources": {
+    "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf",
+    "commit": "bbf112ac0969f133802934785e5a712d369ef887",
+    "tree": "7fa98298a272d2f33109f7883c1b42da6694d92b",
+    "subject": "unity Android, chaos-stratus: armv7 keeps -ffast-math, the other ABIs do not",
+    "branch": "HEAD",
+    "changes": [],
+    "changed": 0
+   },
+   "libraries": {
+    "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/libraries",
+    "commit": "d02cd2479fa657bf25e0fe714efb01a26e33d811",
+    "tree": "d96072ec1070c6e20e65d5245c62de944a33d1e4",
+    "subject": "physmodels.lib: the formant filters interpolate the five values of their voice type",
+    "branch": "HEAD",
+    "changes": [],
+    "changed": 0
+   },
+   "tool": {
+    "path": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-measures-par/tools",
+    "commit": "a415556b5af651d7ac6cdac592d173fa743b8473",
+    "tree": "b0e3e00ef3d4c01cc4baac98a0c4645ee3748b9d",
+    "subject": "Campaign 2026-12-15 : -cut-loops on rizen (bc69842be), the reference under the contract",
+    "branch": "main",
+    "changes": [],
+    "changed": 0
+   },
+   "host": {
+    "hostname": "macbook-air-de-yann.home",
+    "system": "macOS-26.6.2-arm64-arm-64bit",
+    "cpu": "Apple M1, 8 cpus",
+    "load": [
+     2.20263671875,
+     3.173828125,
+     3.103515625
+    ],
+    "load_end": [
+     1.97607421875,
+     2.46484375,
+     2.994140625
+    ]
+   },
+   "command": [
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-measures-par/tools/mesure.py",
+    "run",
+    "--faust-root",
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf",
+    "--ref",
+    "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/build/bin/faust",
+    "--ref-name",
+    "master-dev",
+    "--version",
+    "def=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "nofam=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "ls=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "fu=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "fumodel=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "cut=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "ss8=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "ss9=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "ss11=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "ss12=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "lsum=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--version",
+    "lsummxr=/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+    "--faust-options",
+    "nofam=-nofam",
+    "--faust-options",
+    "ls=-ls",
+    "--faust-options",
+    "fu=-ls-fuse",
+    "--faust-options",
+    "fumodel=-ls-fuse -ls-sched model",
+    "--faust-options",
+    "cut=-cut",
+    "--faust-options",
+    "ss8=-ss 8",
+    "--faust-options",
+    "ss9=-ss 9 -ls-R 32 -ls-U 4",
+    "--faust-options",
+    "ss11=-ss 11 -ls-R 32 -ls-U 4",
+    "--faust-options",
+    "ss12=-ss 12 -ls-R 32 -ls-U 8",
+    "--faust-options",
+    "lsum=-lsum",
+    "--faust-options",
+    "lsummxr=-lsum -mxr",
+    "--describe",
+    "def=the cut branch bc69842be by default : the control, the code of master-dev on the basket",
+    "--describe",
+    "nofam=families off : the members of a family stay scalar code",
+    "--describe",
+    "ls=-ls : the materialized DAG emitted as separate loops over a block (what -vec is in ocpp)",
+    "--describe",
+    "fu=-ls-fuse : the loops of -ls fused by the greedy cost oracle, depth-first order",
+    "--describe",
+    "fumodel=-ls-fuse -ls-sched model : the same, ordered by the register and width model",
+    "--describe",
+    "cut=-cut : the scalar loop cut by minimum cuts when the model predicts a gain, up to 4 loops",
+    "--describe",
+    "ss8=-ss 8 : aligned instruction order of the scalar loop",
+    "--describe",
+    "ss9=-ss 9 -ls-R 32 -ls-U 4 : bank-compositional instruction order",
+    "--describe",
+    "ss11=-ss 11 -ls-R 32 -ls-U 4 : compositional order, deep spine",
+    "--describe",
+    "ss12=-ss 12 -ls-R 32 -ls-U 8 : compositional order, wide spine",
+    "--describe",
+    "lsum=-lsum : polynomial form of the large sums before emission (control of lsummxr)",
+    "--describe",
+    "lsummxr=-lsum -mxr : families of parallel rows over a shared vector as matrix-vector emission",
+    "--configs",
+    "ocpp-f,ocpp-d",
+    "--contract",
+    "--cxx",
+    "clang++",
+    "--machine",
+    "macbook-air-de-yann",
+    "--out",
+    "runs/par-clang22",
+    "--archive",
+    "par-contract"
+   ],
+   "basket": {
+    "name": "basket",
+    "file": "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-measures-par/basket/entries.txt",
+    "sha256": "fcba278c930b9becf6cc5d765d9482528d5d6da644ff63e44731bb737e70a8ea",
+    "programs": {
+     "2dKirchhoffThinPlate": "5a96a4ca227257efb1add52c14d0b4aa723d79fa9cc76a8ebbb362d43dc28be6",
+     "StiffString": "48d9b03911445284bad62118bc4869dae775184e93aade3f56158e0f44398cf0",
+     "dx7": "61cf04b203c2298e57ac10e429fa6a56b620917af01fec7abe4f5de496f550b8",
+     "FFT": "5c577d49d2f384b15b2b7393262309bc5515b992dae97037f96fa0ab9b95521a",
+     "englishBell": "607ac4df2b1fac03d1c9fce2ad544a41d86beb7b4f44401bcce2a3987598306e",
+     "vocoder": "68b36b4d37ab96a7e793498c434f62e0a904cdbfa38897195c1d72be23c88a60",
+     "oneSourceToStereo": "4295ac9ea07befeba5152a82653d79230a578c1bc7f02433e231f025ebe636cc",
+     "karplus32": "521feb3a8b73990d958885fb2eb0f071b0ff86fdb4d8ffef618452752b095489",
+     "zitaRev": "a2b975c9c616c546d47b745853f730d6c1ebb61fb988415be05285604cbe4e9b",
+     "virtualAnalog": "6fac24fbf917d3c43317ac5f181a05bf28fe14fb958605a22e956a3d346d978d",
+     "multibandfilter": "e87df5c15bb669229ebe7dbdd3fcc746f820140e7854fa8414db6fec2beee46a",
+     "parametric_eq": "f0bc3d2a1e04edb0f1897dbe80384e8e3a8d42ded618092d122d8b1ace90d9ba"
+    },
+    "imports": {
+     "2dKirchhoffThinPlate": {},
+     "StiffString": {},
+     "dx7": {},
+     "FFT": {},
+     "englishBell": {},
+     "vocoder": {},
+     "oneSourceToStereo": {},
+     "karplus32": {},
+     "zitaRev": {},
+     "virtualAnalog": {},
+     "multibandfilter": {
+      "effect.lib": "c798a8a7b5f91cdb049f72541f10cfdb4d51ae2745fbd2d689ae7bb26a492aa2",
+      "filter.lib": "2fd2093784b9683930461b93d36e3155f60595a6e6836f2d7e919b39cdd7f844",
+      "math.lib": "3504f0a0a84116cccdc3bc3874f2b92992fdd14d52f8a54e996191368a456132",
+      "maxmsp.lib": "9dbde91e90177544869a8bc0e57ca53b65d6f67d20ea8708dbec5aa392d24f1e",
+      "music.lib": "1e301fdc20b94a90926323df5d5cd74eb8e13364d9a9a3c313f0373abcf4ad73",
+      "oscillator.lib": "2ab5c24e905ccd8acb998a0a1c151e58694c25b79aa5686e17bfcb79bebe2893"
+     },
+     "parametric_eq": {
+      "effect.lib": "c798a8a7b5f91cdb049f72541f10cfdb4d51ae2745fbd2d689ae7bb26a492aa2",
+      "filter.lib": "2fd2093784b9683930461b93d36e3155f60595a6e6836f2d7e919b39cdd7f844",
+      "math.lib": "3504f0a0a84116cccdc3bc3874f2b92992fdd14d52f8a54e996191368a456132",
+      "maxmsp.lib": "9dbde91e90177544869a8bc0e57ca53b65d6f67d20ea8708dbec5aa392d24f1e",
+      "music.lib": "1e301fdc20b94a90926323df5d5cd74eb8e13364d9a9a3c313f0373abcf4ad73",
+      "oscillator.lib": "2ab5c24e905ccd8acb998a0a1c151e58694c25b79aa5686e17bfcb79bebe2893"
+     }
+    }
+   },
+   "allow_modified": false,
+   "code": {
+    "2dKirchhoffThinPlate R-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate md-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate R-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate md-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate def-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate def-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate nofam-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate nofam-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate ls-ocpp-f": "414cb525309b093cb92528d23ca95e067afdb402246f07a9ef9bb7485ca9c61f",
+    "2dKirchhoffThinPlate ls-ocpp-d": "a3e644ca9f2946d22507ad8b6c8d1141c5eb0aa7647d211696005f986cbb1453",
+    "2dKirchhoffThinPlate fu-ocpp-f": "d8cbadab5271081ca90282e7acca2662a94d09d99f9c09d707492da830d94a0e",
+    "2dKirchhoffThinPlate fu-ocpp-d": "ecbb1d46ba7069e7479ed80937b38fa44309716cdeb977fb8ddf7cf81822547a",
+    "2dKirchhoffThinPlate fumodel-ocpp-f": "2d9f7fcb18e00e681cb0f615eadc56cb5fc91a5a078ba07ab9269a0191e97192",
+    "2dKirchhoffThinPlate fumodel-ocpp-d": "9b0eb36755ef278f09d9cfaf274af4056a6bf36966a48bce9cdbbedc828b36f7",
+    "2dKirchhoffThinPlate cut-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate cut-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate ss8-ocpp-f": "4cb9fb9dab252b616f3acb6b5391ab0b683a96e9710f1f1589e62dad54c6ab6f",
+    "2dKirchhoffThinPlate ss8-ocpp-d": "c6181f2e22504cc810833bdc560567305c77576138972417d53f4b6bbbe567c6",
+    "2dKirchhoffThinPlate ss9-ocpp-f": "99d1a9e27c187a0ba6ceda1ed1eb362806f704e6a23ca87a2974d1e43a026e0f",
+    "2dKirchhoffThinPlate ss9-ocpp-d": "40d42860b43e259f59e4be8570a2839a441fa14142a32ee049b7f70fd9f1573d",
+    "2dKirchhoffThinPlate ss11-ocpp-f": "6b88759ff422f3e58082cf4d45857adf7f45394deea1638dbd499f66f3e8bfd1",
+    "2dKirchhoffThinPlate ss11-ocpp-d": "153bed615d87628f855fbe618ed8253319424e7f48465debdb7b5a1b4e0de09e",
+    "2dKirchhoffThinPlate ss12-ocpp-f": "3344bf767e57aa2a565451e097936031bbc864a282bd7196e6ac9e659e86b68a",
+    "2dKirchhoffThinPlate ss12-ocpp-d": "d76ebfc4ca39076148ab142df4222f9f50669cf7413929eb3d5cb363f64a46a4",
+    "2dKirchhoffThinPlate lsum-ocpp-f": "dec124951099274f19c78c9ee2c6b18a1fbd8bd7e0ccfe9e1697f56206811791",
+    "2dKirchhoffThinPlate lsum-ocpp-d": "6220840902bc8a4f06fa18a070ba5fbf995cd2faf2dd6f0df2580c15fb09b1df",
+    "2dKirchhoffThinPlate lsummxr-ocpp-f": "dec124951099274f19c78c9ee2c6b18a1fbd8bd7e0ccfe9e1697f56206811791",
+    "2dKirchhoffThinPlate lsummxr-ocpp-d": "6220840902bc8a4f06fa18a070ba5fbf995cd2faf2dd6f0df2580c15fb09b1df",
+    "StiffString R-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString md-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString R-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString md-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString def-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString def-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString nofam-ocpp-f": "0502f809f9623573918c4c3ff651ef955d8d8d5fe33d2aa8736336b825d4cca1",
+    "StiffString nofam-ocpp-d": "7b653c2aea700546e201d8f1e4c2c64383394a4181ed92a2a506d916b693ce97",
+    "StiffString ls-ocpp-f": "bd7f7ff46e67747308f64eab9eef84eda839d9d556b3b16b16b195da4b9eec1d",
+    "StiffString ls-ocpp-d": "f00d464cef498c8ae07d8daf151fb418aa129d68bd7113e4b653c9462c8899ed",
+    "StiffString fu-ocpp-f": "119e42d02440580bf4a3cbf965da9f29babd67a13ba9397271ac254dabd8ec88",
+    "StiffString fu-ocpp-d": "c066f0d92db2aefddced983a5d5e5172f5c2d8a33d3cb03643a7fd1ac2027fe0",
+    "StiffString fumodel-ocpp-f": "b4546ab2b9fc6f089d64ab6f554793fec1de5efe01021be96a5b46728b0cca4e",
+    "StiffString fumodel-ocpp-d": "8b0fb4e4d3422ed7c25926954ef8aa9f5c950b4046a65ae97cdd061c6ffcb465",
+    "StiffString cut-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString cut-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString ss8-ocpp-f": "42b499ffdbbb00ee6565175d982ea9167d3e3a2fc244add23dca66836b598aaa",
+    "StiffString ss8-ocpp-d": "82722d328e68ed0107d31b8183f9629c3470305f9f7fa61c1dc79d50fae36a68",
+    "StiffString ss9-ocpp-f": "876a73b1efe02e62e07babe73a898d86b8c57efd10e819af5e48865350bba673",
+    "StiffString ss9-ocpp-d": "c037180c73e127d637c6602cd80fb2462580197ee4d3b73fb57eb4d62c5d91a9",
+    "StiffString ss11-ocpp-f": "d2ecbfd54461dfab8b3418ac993595aeac62a700c5c4244bfb9f8b616a20662e",
+    "StiffString ss11-ocpp-d": "7a5259ca198caf30e7e722d2c19f7c83f11eeb3a299939195abddf1c178c607b",
+    "StiffString ss12-ocpp-f": "776f3e1a6e5d190a398d405d4ddde3152d1133a1cd333b6978aa8c4d8aec1e7f",
+    "StiffString ss12-ocpp-d": "ffaef953fa9d5776d9927a37bf3579a9add91898b087e12dee58d0f84c3ef6c2",
+    "StiffString lsum-ocpp-f": "134d730be89776a38157fdd5901e1305a1483cc0519f9fff63e1327f298f357d",
+    "StiffString lsum-ocpp-d": "9b930646931afb3619faf119893da7dc5929d6d3c2613b758a60d4dc7851a86e",
+    "StiffString lsummxr-ocpp-f": "134d730be89776a38157fdd5901e1305a1483cc0519f9fff63e1327f298f357d",
+    "StiffString lsummxr-ocpp-d": "9b930646931afb3619faf119893da7dc5929d6d3c2613b758a60d4dc7851a86e",
+    "dx7 R-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 md-ocpp-d": "f96fda47db141b10e7843e691fe304cc1476026301629377eeb125ee3382ac3a",
+    "dx7 R-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 md-ocpp-f": "787ddba598c5b86c91870d3223a8e332eb1c36abe4349dc20cea999a0307cab9",
+    "dx7 def-ocpp-f": "787ddba598c5b86c91870d3223a8e332eb1c36abe4349dc20cea999a0307cab9",
+    "dx7 def-ocpp-d": "f96fda47db141b10e7843e691fe304cc1476026301629377eeb125ee3382ac3a",
+    "dx7 nofam-ocpp-f": "787ddba598c5b86c91870d3223a8e332eb1c36abe4349dc20cea999a0307cab9",
+    "dx7 nofam-ocpp-d": "f96fda47db141b10e7843e691fe304cc1476026301629377eeb125ee3382ac3a",
+    "dx7 ls-ocpp-f": "4a80dd1a6ef47915cbe0bec0f6ccc47d7126e95e512bc9f18338b3f196fd39b1",
+    "dx7 ls-ocpp-d": "d5827a8aa1d4e8785629f4d36ea6f6ffc6f73457a80c30ab6f807bd20c429ac7",
+    "dx7 fu-ocpp-f": "3c4b47b4afa2dc51ed423ac1676d153ecc583351f574b1375024417436eb42c0",
+    "dx7 fu-ocpp-d": "7332dce49cf9ce980ada86603e73e6face81140deab7a7c6ac12fb46279e2f40",
+    "dx7 fumodel-ocpp-f": "2604e9f3ea7a223b71534867cc139cb8e7f84e1256f212f3bb6d3e3669d40954",
+    "dx7 fumodel-ocpp-d": "da644af36bc9859712cb700e8c49fceeb5c648d49ca1f99d085a81f77d6d0694",
+    "dx7 cut-ocpp-f": "9f3bd2bf24bd4fb5a6a222192b0219a13f8e4ca00c4b3578ff49748abe73911f",
+    "dx7 cut-ocpp-d": "783c2b5de459e28e5c3e76903b2c9a869e13b455e3e4a974bfe6147c8f6efc04",
+    "dx7 ss8-ocpp-f": "eaab71a66bc0b179a337ce90f0352aa1c10a37da79aed813d1bedd18bb9707d5",
+    "dx7 ss8-ocpp-d": "4af9ee5c0629bf39e0e7f5e023c0fb3a022a43e5bf4720855e1212990b81d35b",
+    "dx7 ss9-ocpp-f": "600d9906895865b6cf6ec0ae492f07c6334dbb6250b2bbdded13c118035a3b9b",
+    "dx7 ss9-ocpp-d": "d7e69e2e203133000343fe48502884fe7352d16fb079279e276a3e1c58055bb5",
+    "dx7 ss11-ocpp-f": "112076b8e4be01b6ff63093d8a8345480eb521067fadab9efff6e08e8d01909d",
+    "dx7 ss11-ocpp-d": "628298c7d313b3fad8a5ad335b15b589703d87032bbb7db727086c7ebfc2b522",
+    "dx7 ss12-ocpp-f": "2fcc29d6e8c20d07cf1a5febd178011b2c087c0849871aed6b94bdf82fb80e42",
+    "dx7 ss12-ocpp-d": "0cdd1a61175767cf57b04202d89222635a2e5cf66fdf30eecdd4909a59a94491",
+    "dx7 lsum-ocpp-f": "bf53e55045bb531c3cd9f232fc3b6a78cedaabb3e036c60a26e4085426f295ac",
+    "dx7 lsum-ocpp-d": "8674fb72658bede1fd984754c03d2733a4c3fbafb53794d35caefe74baa0530b",
+    "dx7 lsummxr-ocpp-f": "bf53e55045bb531c3cd9f232fc3b6a78cedaabb3e036c60a26e4085426f295ac",
+    "dx7 lsummxr-ocpp-d": "8674fb72658bede1fd984754c03d2733a4c3fbafb53794d35caefe74baa0530b",
+    "FFT R-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT md-ocpp-d": "9e952c1318781a4f481503147909e8416e084cda54ad4315996ae4ccd5c8a743",
+    "FFT R-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT md-ocpp-f": "e7b0f5a77be3e90e05e71e074ac4df82e7ed02d19e56bbeac9483d0e6f4b1fad",
+    "FFT def-ocpp-f": "e7b0f5a77be3e90e05e71e074ac4df82e7ed02d19e56bbeac9483d0e6f4b1fad",
+    "FFT def-ocpp-d": "9e952c1318781a4f481503147909e8416e084cda54ad4315996ae4ccd5c8a743",
+    "FFT nofam-ocpp-f": "e7b0f5a77be3e90e05e71e074ac4df82e7ed02d19e56bbeac9483d0e6f4b1fad",
+    "FFT nofam-ocpp-d": "9e952c1318781a4f481503147909e8416e084cda54ad4315996ae4ccd5c8a743",
+    "FFT ls-ocpp-f": "a801eb718fd35d5f43fd3e70af93aabb6d97653445c28c8f76da71959347e577",
+    "FFT ls-ocpp-d": "368b1c16f3fbc2f34f09e1374795909f211c60031ff782ce32cf98dacee73a52",
+    "FFT fu-ocpp-f": "d5fa07815cc8ed4dbf477f06922ff014d93a2a1718059f00be949cb15d7ed4b2",
+    "FFT fu-ocpp-d": "23a9dc23879c7101005da7d156fcdcc8c1a41c95797279247007303ee3719fd2",
+    "FFT fumodel-ocpp-f": "7e28464b998a3a39cb29b7e2997047cce546439a9e3028373d8f620fdfeb97e5",
+    "FFT fumodel-ocpp-d": "d477c71a1d5690446e3a3313d4b7fa9814258511d72c3635f7f52d5428905085",
+    "FFT cut-ocpp-f": "ad9610bc1021d4cc5f5890efee265b2f68f40c1e8a6052ae5e9160adb97abe5a",
+    "FFT cut-ocpp-d": "c14771d9c05beb8803cfb63aaf2a245229f833be33ee6f3b198270b12527f176",
+    "FFT ss8-ocpp-f": "5a00f5bfbba03d1dd00a15a8d0076ef973d121d59a7acee33bb675646b0aaff3",
+    "FFT ss8-ocpp-d": "3b0d39eb89dd58849dfb9f0f86fbed31f0e6b57cf459d20f79dfdf9250c10634",
+    "FFT ss9-ocpp-f": "39f258c591eeac6579bc5c73dfc28fc31045b3a15a13ebf066707076eb635ec7",
+    "FFT ss9-ocpp-d": "f607a0e07f1529ff47c7022104bc4df781e280e359eb2793705d512846534dc8",
+    "FFT ss11-ocpp-f": "618609bdc3c359fa595a29e1eda7ebfa922d8027e7d2edd00e04951dbf825506",
+    "FFT ss11-ocpp-d": "94b441ff9866b16e2235a4bce8ea27fa7dd13569208cae14a2a8cbc97a8b94aa",
+    "FFT ss12-ocpp-f": "5232b0601e5251513bba00fe50e302eb6f977cf95c57d8700e110c18948c3f49",
+    "FFT ss12-ocpp-d": "d7741bd1c7c7fdc91ea1258bf296b18a047504984cf8f4bb75bf7c5c2d0e0a19",
+    "FFT lsum-ocpp-f": "9ec3d8dee215bb3ac01feedc2921e81fda231bae24a2663bddd8ac825aa959f1",
+    "FFT lsum-ocpp-d": "c319ab3313491a0ff8b15a0005d971bcfe8e99d630741a456a066531c53d2f23",
+    "FFT lsummxr-ocpp-f": "9ec3d8dee215bb3ac01feedc2921e81fda231bae24a2663bddd8ac825aa959f1",
+    "FFT lsummxr-ocpp-d": "c319ab3313491a0ff8b15a0005d971bcfe8e99d630741a456a066531c53d2f23",
+    "englishBell R-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell md-ocpp-d": "a56d68039aeee338b1ebc457070e7a032600ebe7ab405b1a93d27cb6bcf4be8a",
+    "englishBell R-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell md-ocpp-f": "463f571e770328e47d7e4bd178f11916d7fe3d8cffeec053d51628f14c911c4c",
+    "englishBell def-ocpp-f": "463f571e770328e47d7e4bd178f11916d7fe3d8cffeec053d51628f14c911c4c",
+    "englishBell def-ocpp-d": "a56d68039aeee338b1ebc457070e7a032600ebe7ab405b1a93d27cb6bcf4be8a",
+    "englishBell nofam-ocpp-f": "ef91e5408baad441cff2c8f46d985d3bbae40162b74a6a038eb7c79355f8b982",
+    "englishBell nofam-ocpp-d": "db76c925a28aff7aecdbdc44176bd3f3eb953903e1f0ed9179aa9387e8604b75",
+    "englishBell ls-ocpp-f": "a5ca94fa3f16033629539f4a5e916bb054ba93660ef3db9f1fd5ba08125b3b58",
+    "englishBell ls-ocpp-d": "6399852f327a477576a6f4453a29f0ca98a2415024bd0002326f07069b629383",
+    "englishBell fu-ocpp-f": "0bb6ead9d96f16d10eaae6d7b3454a0df79d68903f825d71fb89a046387e9139",
+    "englishBell fu-ocpp-d": "e438bcd65561d7d80d9d263421ea0a71f51fd6b66dc5757f771487798aec8423",
+    "englishBell fumodel-ocpp-f": "b37a189392d3e24056be2da327f0711b30a4a9648f0f334c37f51b16efa2f711",
+    "englishBell fumodel-ocpp-d": "88225e9e7c31dcfbaaf1f0c78ea5cbb7268f7dbc5568529a6daa15bff301b327",
+    "englishBell cut-ocpp-f": "4fcd2987df6ec7346c382f518089d5d43326138082fbfc72c28b22e64e40325e",
+    "englishBell cut-ocpp-d": "79015400a3b93d5002230a7ba5b9db2d0b621695579f91480f8007280e9fff8c",
+    "englishBell ss8-ocpp-f": "b0830a437dfc34afea21d92feae11aa95b56254bc8a13febce7e910fd30e705e",
+    "englishBell ss8-ocpp-d": "1fd2a4ae6be4c91f831bc8dbb2ec5547ca025a4e6ca5efd1729de584692592c0",
+    "englishBell ss9-ocpp-f": "91b4bda3b7917d1d68d3e4f2b6621c7788209da3fbf6d57cb1fe40d731d17c30",
+    "englishBell ss9-ocpp-d": "ac7ca47e4d0b4847d91443d311a6f8bb0989c22850e441ad165edfce8473597d",
+    "englishBell ss11-ocpp-f": "b9454ca89e814a0cb564ff97d9815a4a603468416399d72ac14daeb33e367f73",
+    "englishBell ss11-ocpp-d": "150604449c4da46b19dd62984a5992c6121d82c257ecd7d267fc1c7b960c437a",
+    "englishBell ss12-ocpp-f": "9a0e119340028bf9985b4390d7a4239b771b7b806b9432df5c8a7106bbd7a69b",
+    "englishBell ss12-ocpp-d": "1f6f8e26711404ab551a16e822ad463ac3c2f721b187dd6a33f96e997bff707f",
+    "englishBell lsum-ocpp-f": "9248e0cd6e9eb341230091e108f4c9d82151a08412e422eff4849ed5f9a6653a",
+    "englishBell lsum-ocpp-d": "25ca158d8319bfdb4095f489b9f2a1dbfcf8f52624801ff3a7c0d5087589c092",
+    "englishBell lsummxr-ocpp-f": "9248e0cd6e9eb341230091e108f4c9d82151a08412e422eff4849ed5f9a6653a",
+    "englishBell lsummxr-ocpp-d": "25ca158d8319bfdb4095f489b9f2a1dbfcf8f52624801ff3a7c0d5087589c092",
+    "vocoder R-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder md-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder R-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder md-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder def-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder def-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder nofam-ocpp-f": "f3a770c385e8d05edfea268bd469624e38ddafc76d411b23711036b9e16e91a7",
+    "vocoder nofam-ocpp-d": "f947ad4c510b62d25425684d8d9fc30d706cda3805a5e8969f200b415659fcc9",
+    "vocoder ls-ocpp-f": "5a168e3e675aa9f806b8c400f71c02f6368d767c72e2ba1f5d824b8c5a75f556",
+    "vocoder ls-ocpp-d": "8daff49df8ba85b126e5c5a6684a24ed2db44c3adee52c08df8254e753d03000",
+    "vocoder fu-ocpp-f": "fffdefd7a697587d6be6aa7afcb3fa9a5fc2c6cbe71ea191a2a1a33a66949323",
+    "vocoder fu-ocpp-d": "c84a4b2762f306ee35e5a49b89eb430e09b6208983acf0c3195d9b60e6a13117",
+    "vocoder fumodel-ocpp-f": "762e4f32376f98a09c9816d114affbdf28bb67309b53185039fe835be7061b2c",
+    "vocoder fumodel-ocpp-d": "b9ae065b87842a882e31c57dc9af6cefab4929b8b27977003b1cb2ab72338e36",
+    "vocoder cut-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder cut-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder ss8-ocpp-f": "adc096cd7eabf9a4fe625c68efe812401ad34dd82107febb5504b6e68a8a9bd6",
+    "vocoder ss8-ocpp-d": "ac04ecb63d6cb21d83fe2442620716780f6f02058f7903ec5d1f9cf62f75bc29",
+    "vocoder ss9-ocpp-f": "f5e7d023a8723bf35b0ae5448266866c58fc22f3e883177b55a7cdb5580998e5",
+    "vocoder ss9-ocpp-d": "18a9d8c94d34f9cf95de100da7a110ceac6f53104334535b9956a701b093364f",
+    "vocoder ss11-ocpp-f": "fd6d8f2d660f9da6902d34805ae1ffbe887a21b8f24707e4940939cfc4a2112b",
+    "vocoder ss11-ocpp-d": "4f65d8aac07ffe7583c0721186758ff788f4bc279cff71f7c88b0cdedf24558f",
+    "vocoder ss12-ocpp-f": "7447c2f4e21c3b3ae381ad6fb83719342e62744622244464d33da1cbe0beeee1",
+    "vocoder ss12-ocpp-d": "d7ff44bb183439b4c3d5825cc8c8c18b6017e9979662b666f9d4f97c258927b5",
+    "vocoder lsum-ocpp-f": "96f05fa1762b25973cffe5976a8c0cf2410b926c51070268b2bdee4c837c2834",
+    "vocoder lsum-ocpp-d": "747d2ec447a118a80fa6903697354133b53e0dcda06166ad967269c2abee0b7d",
+    "vocoder lsummxr-ocpp-f": "96f05fa1762b25973cffe5976a8c0cf2410b926c51070268b2bdee4c837c2834",
+    "vocoder lsummxr-ocpp-d": "747d2ec447a118a80fa6903697354133b53e0dcda06166ad967269c2abee0b7d",
+    "oneSourceToStereo R-d": "7ff8c94b4aa0405eddef2b02d91f33aa450b6ccbcc8d3514f36b4bf8d0353615",
+    "oneSourceToStereo md-ocpp-d": "423a7fad94fb6877f6fa40b8e7c7a10927c117b7668347f5dc1729877c6815c9",
+    "oneSourceToStereo R-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo md-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo def-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo def-ocpp-d": "423a7fad94fb6877f6fa40b8e7c7a10927c117b7668347f5dc1729877c6815c9",
+    "oneSourceToStereo nofam-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo nofam-ocpp-d": "423a7fad94fb6877f6fa40b8e7c7a10927c117b7668347f5dc1729877c6815c9",
+    "oneSourceToStereo ls-ocpp-f": "755b569c12432da7e3f6bef9b27eae1c10b74b25c6bf4cb5b0ed7809cd1cdc4a",
+    "oneSourceToStereo ls-ocpp-d": "e4d26f261286727e7929990d7bf6f7c62dce577b3636ad98bba34aa4ccfce920",
+    "oneSourceToStereo fu-ocpp-f": "d25825611662907bd57f03290172eb6d38592a99f09177dae343770e5a559b8d",
+    "oneSourceToStereo fu-ocpp-d": "22a11ce487e248f5cabf9b618e835b2ded8cb7fcc1baf651b2beda2cd3391ea4",
+    "oneSourceToStereo fumodel-ocpp-f": "f8691e1e28457190c90b1773135451fc684b0673dd3ef32612d36d05dbf212b3",
+    "oneSourceToStereo fumodel-ocpp-d": "c2fe11c8243f3ee9ef25bd01b84053458edf211b7c73f6bc17187e9e50104a87",
+    "oneSourceToStereo cut-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo cut-ocpp-d": "423a7fad94fb6877f6fa40b8e7c7a10927c117b7668347f5dc1729877c6815c9",
+    "oneSourceToStereo ss8-ocpp-f": "fb0808aa18b7972877bff77ee94dee4a6068d7fbd20dab70e61e8ba2e2f36490",
+    "oneSourceToStereo ss8-ocpp-d": "a072921d8c11b21116cbaee80e8e4f64ad71ceaf6e423774a8ac64b8931a981c",
+    "oneSourceToStereo ss9-ocpp-f": "b014c983615ad33f46134a94316fc233c260bb16ac8c67ee3b88a49ccd00a2d2",
+    "oneSourceToStereo ss9-ocpp-d": "b9b82abed2b92a549652947c9a8699e2452891db1474e51778e0abaee7acec55",
+    "oneSourceToStereo ss11-ocpp-f": "cca61a6b96d74b3f26b33bff01da51c4e94b18764d02c02cf831fb2c41d9cfba",
+    "oneSourceToStereo ss11-ocpp-d": "7c0e9a5d55ed5137cd416a8c818a1ed43594e6b6e18f57c08357d7e17b56a337",
+    "oneSourceToStereo ss12-ocpp-f": "2b22b7c4d2f65d3791c056743934bc944921afa49982f13ab357ba859dd7a48b",
+    "oneSourceToStereo ss12-ocpp-d": "fba4b36357119186e68db939688d1d50a6a837d6d15cd6ce882fdd81e0638aa2",
+    "oneSourceToStereo lsum-ocpp-f": "1d7fd317e7f56763fe43f834161732828bbbbaaaad23dab08f6e6fa8665f70d1",
+    "oneSourceToStereo lsum-ocpp-d": "28aaff0b66a8ff705f63304204b96bec52745bc1a91b0e8f444a9d8786e8aabf",
+    "oneSourceToStereo lsummxr-ocpp-f": "1d7fd317e7f56763fe43f834161732828bbbbaaaad23dab08f6e6fa8665f70d1",
+    "oneSourceToStereo lsummxr-ocpp-d": "28aaff0b66a8ff705f63304204b96bec52745bc1a91b0e8f444a9d8786e8aabf",
+    "karplus32 R-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 md-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "karplus32 R-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 md-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 def-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 def-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "karplus32 nofam-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 nofam-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "karplus32 ls-ocpp-f": "65fbc60bad9c4b349a5c62ca3b93e4427be26c3b8b55c0c8f045d84375e7fd05",
+    "karplus32 ls-ocpp-d": "4699cb84468cf095a7190e38f5084bd722891a43fb654d4b8a551b9d993eb476",
+    "karplus32 fu-ocpp-f": "2933cb3457469a18423f658cbad223fec780f7f0c18f806d54b9335667f91d33",
+    "karplus32 fu-ocpp-d": "9c861e2f588d5bea51d95ce91b6640f8341730a04eea84d029e23b3ee9464692",
+    "karplus32 fumodel-ocpp-f": "1dc7b23237c1f5e21104046ee8f21bcabcef77f0018b3ac6b66df448731d1729",
+    "karplus32 fumodel-ocpp-d": "bba6affb067c530a24621d05e80d46889950e6ad6a99feba713fc83bb1bc3ce6",
+    "karplus32 cut-ocpp-f": "cc6abc9eff9ad0fd53b0ea4be083290b37ce59c85c27366c5bd432301c72adb1",
+    "karplus32 cut-ocpp-d": "17294ccbbf289d0e0cfbcf2683dae5a8d11626adf21f012490b1f7ca027ade3d",
+    "karplus32 ss8-ocpp-f": "614a691a95cb1d8390cf352655faf4a94690ecbe20c0ffbecf04adcf80e40a9f",
+    "karplus32 ss8-ocpp-d": "bbf5330b2cc8967f653017218c766f13019ef7bdc95762d58e7b3156ff340cce",
+    "karplus32 ss9-ocpp-f": "4970c1daaad5f21f65cd9fb45841ffe703b1b2ab2f19d79c46d5666a44b6d07a",
+    "karplus32 ss9-ocpp-d": "48024e6cd1dadde7755e63b63e38452507e87f644ccdfe8e574e8b0c768e27ff",
+    "karplus32 ss11-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 ss11-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "karplus32 ss12-ocpp-f": "b7c22a1a96934a1d61c1f4825177b8c721965c440457b9934102825a6ab767f9",
+    "karplus32 ss12-ocpp-d": "c285a8ac03c5be592c3e47d1653a2072e5b196bf5888c5442b37bec1729bb4e5",
+    "karplus32 lsum-ocpp-f": "894e9efb3c52097afd5401b53e47eff5418d3640f8b22d0741cffd408be4da7e",
+    "karplus32 lsum-ocpp-d": "7630eb6990368cf9b4120de2752e068512a44d30de15f3ed50194de8b4ddb516",
+    "karplus32 lsummxr-ocpp-f": "894e9efb3c52097afd5401b53e47eff5418d3640f8b22d0741cffd408be4da7e",
+    "karplus32 lsummxr-ocpp-d": "7630eb6990368cf9b4120de2752e068512a44d30de15f3ed50194de8b4ddb516",
+    "zitaRev R-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev md-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev R-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev md-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev def-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev def-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev nofam-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev nofam-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev ls-ocpp-f": "9af4c079ab6f89acaef262311eb1a6646ac59a1e44addafdf0551d017e21ffc0",
+    "zitaRev ls-ocpp-d": "f435ef180baebd187209f4311c2670ad04396617e42ff82b82ff90af59b1242e",
+    "zitaRev fu-ocpp-f": "9af4c079ab6f89acaef262311eb1a6646ac59a1e44addafdf0551d017e21ffc0",
+    "zitaRev fu-ocpp-d": "f435ef180baebd187209f4311c2670ad04396617e42ff82b82ff90af59b1242e",
+    "zitaRev fumodel-ocpp-f": "9af4c079ab6f89acaef262311eb1a6646ac59a1e44addafdf0551d017e21ffc0",
+    "zitaRev fumodel-ocpp-d": "f435ef180baebd187209f4311c2670ad04396617e42ff82b82ff90af59b1242e",
+    "zitaRev cut-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev cut-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev ss8-ocpp-f": "a378eba87616f006fe5614b60d6ba2361d944e599ca902b4dddd589753a9060c",
+    "zitaRev ss8-ocpp-d": "77a575b8ee3b7db05a0f690fe1848fac27f732273b0b0d8e38868af2c4b1e403",
+    "zitaRev ss9-ocpp-f": "fb0c5263aa4fbe4af3c86791d00d6fe2deddd4db002e7517f00206688a3ea1b2",
+    "zitaRev ss9-ocpp-d": "da7cb5dbd3263b1d7a5c3931f5b1eae2c8c31f232584967bbe9e41910724d7ad",
+    "zitaRev ss11-ocpp-f": "984f62b09c9cf2d40fe4afc558300237bca87cacd52c7d4330f85e6214c8f659",
+    "zitaRev ss11-ocpp-d": "0deceac5762fb82b1f2a8c3b2609309ce13cbfca81a68c2cecc2b1ddd0d297ec",
+    "zitaRev ss12-ocpp-f": "d871f2a476e3a5ea89c3ca45b96870bbec56e3e9f7b569c7651d0463e822428b",
+    "zitaRev ss12-ocpp-d": "6223a44d9d70912e0d1b18e89b5e2e6ffb3e907b5f3e810af29cf14e2e1533e0",
+    "zitaRev lsum-ocpp-f": "f05d9182a37aae8405b09d29b4035fd4a31e09787fb161f15d61a52ec06a9ea6",
+    "zitaRev lsum-ocpp-d": "cbedbb018d678a510d4ce65fdfa6bb3ef31849f5816d50d0182a96c809f30cfc",
+    "zitaRev lsummxr-ocpp-f": "f05d9182a37aae8405b09d29b4035fd4a31e09787fb161f15d61a52ec06a9ea6",
+    "zitaRev lsummxr-ocpp-d": "cbedbb018d678a510d4ce65fdfa6bb3ef31849f5816d50d0182a96c809f30cfc",
+    "virtualAnalog R-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog md-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog R-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog md-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog def-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog def-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog nofam-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog nofam-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog ls-ocpp-f": "e56b0b20a212a80b02b1cfa72929ec1ab7a4d63654fe9db2be7c93dd4811dc43",
+    "virtualAnalog ls-ocpp-d": "cc7df6b308165eb8ba5266447a77115fdea1e11301fedc67d05404fc0392086c",
+    "virtualAnalog fu-ocpp-f": "d053bdb8c59f864d0b8c0c3a3b1fd606a907555475a7c92077cbc84fafe31d16",
+    "virtualAnalog fu-ocpp-d": "4bdd2bf73b2304fb0fa0f83ec9637da622a48a6a161ba6d375a22118354640ef",
+    "virtualAnalog fumodel-ocpp-f": "5f38e670760c669f8882bcaa3ee17c9c0fe4eed8e2ce13154205c8d00e443bdb",
+    "virtualAnalog fumodel-ocpp-d": "813627e40117f1852bb1ef0b0aa77c6a498f2a091bc38f4102d12627aa249453",
+    "virtualAnalog cut-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog cut-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog ss8-ocpp-f": "b22d42a71b191d7e5e57cd8d169243202b0924782317131faf31fd44eec8c833",
+    "virtualAnalog ss8-ocpp-d": "1abbf43f30f983b37a382322140744b88dcaa43e5bcdb3f03f849e20042e2912",
+    "virtualAnalog ss9-ocpp-f": "6b6e7b1db9a8faf17448c6bd1806395bce2dd54ca459d3b60abbf4864614f98f",
+    "virtualAnalog ss9-ocpp-d": "1a53aeebaf15b32ab0262ca1021012f1a7c15da7ccf1f186f7cfc45dff5cd092",
+    "virtualAnalog ss11-ocpp-f": "6e8027cbdb512e8d1a6cd1676628a7ba1478b528906ba585a2950622dcbb40f6",
+    "virtualAnalog ss11-ocpp-d": "b8bfa5814470560127ab7466cdcb5cc7a9f3bddc0835b9a2e934fb4058438255",
+    "virtualAnalog ss12-ocpp-f": "de6ea45bbc3ddcd1c7cec5f55e27c188590587bfd849da783b63e5ad53958479",
+    "virtualAnalog ss12-ocpp-d": "5766840656f819a3e3ec9355c2b0b567c51ee1654eb7e6bfe91065033f383506",
+    "virtualAnalog lsum-ocpp-f": "24d68f2bb4bb281a06b284eea64f7a0a2f66c8d2971aaecc43520c1479927218",
+    "virtualAnalog lsum-ocpp-d": "a41b475b92f533792e3094f8a72c0d4f078da64026c6faa3a8c3a9b73a66499a",
+    "virtualAnalog lsummxr-ocpp-f": "24d68f2bb4bb281a06b284eea64f7a0a2f66c8d2971aaecc43520c1479927218",
+    "virtualAnalog lsummxr-ocpp-d": "a41b475b92f533792e3094f8a72c0d4f078da64026c6faa3a8c3a9b73a66499a",
+    "multibandfilter R-d": "0862813e8880d36240e442ec3f453cd48d47efec19924dfce925279d19f6d160",
+    "multibandfilter md-ocpp-d": "9223be46b088d4bac7eab46ff04cb954ca68f94dbda1ad90fbf1dc03e4db3262",
+    "multibandfilter R-f": "cd6e56b816678d2401096f3ee5d88fce9bdb2e885c4b8b6dc6ccfd6dfeb54105",
+    "multibandfilter md-ocpp-f": "d731ff34afb96bbd2d9ecf658d31f0d54407d9c6cacb0719ecd5fc22a166a7f9",
+    "multibandfilter def-ocpp-f": "d731ff34afb96bbd2d9ecf658d31f0d54407d9c6cacb0719ecd5fc22a166a7f9",
+    "multibandfilter def-ocpp-d": "9223be46b088d4bac7eab46ff04cb954ca68f94dbda1ad90fbf1dc03e4db3262",
+    "multibandfilter nofam-ocpp-f": "d731ff34afb96bbd2d9ecf658d31f0d54407d9c6cacb0719ecd5fc22a166a7f9",
+    "multibandfilter nofam-ocpp-d": "9223be46b088d4bac7eab46ff04cb954ca68f94dbda1ad90fbf1dc03e4db3262",
+    "multibandfilter ls-ocpp-f": "e69252ffe24735c39db21058d923f97267de37dd6b26829065c6c9cee60cc991",
+    "multibandfilter ls-ocpp-d": "7ce846822325275173834608a610ad2241dbc7fe76d2c1b63393c2f75da1f330",
+    "multibandfilter fu-ocpp-f": "af28a33893b5152ae4a1689346325c646c5c3c65c30f701cccddc3b6d67c373b",
+    "multibandfilter fu-ocpp-d": "b6d81c1fdc6646a3abb654aa2ee4eb107d5d256a940aeeccc29fa43d985787d2",
+    "multibandfilter fumodel-ocpp-f": "cd9c536630ca80bda5c62cd30cc4e0b7c85fb237534aa1732ab495d245bc49e9",
+    "multibandfilter fumodel-ocpp-d": "bd4821d12e6f14db85b76c8c7d3778e98d86233aef2db09ac6d438cd0f3e527a",
+    "multibandfilter cut-ocpp-f": "d731ff34afb96bbd2d9ecf658d31f0d54407d9c6cacb0719ecd5fc22a166a7f9",
+    "multibandfilter cut-ocpp-d": "9223be46b088d4bac7eab46ff04cb954ca68f94dbda1ad90fbf1dc03e4db3262",
+    "multibandfilter ss8-ocpp-f": "fb0949249df3bafafe60fd0ffe489d514e56801cf2fde316b40ba82252140ac3",
+    "multibandfilter ss8-ocpp-d": "b1b92f1d9f79f845d0d20955a171e24ad0e171db933f0a8b46061f2c509e8e64",
+    "multibandfilter ss9-ocpp-f": "aac3b7013e4e30f018036e3f95ef402c431630f1c12440a519d50b9bc474fec4",
+    "multibandfilter ss9-ocpp-d": "e518e78b7c17966c5bc7f8ed70df5f2c1bb15b78f4d32e6a57bc752578dbede7",
+    "multibandfilter ss11-ocpp-f": "2f2ecfe54c0a2504e8d3362d34f62f26c8cb3483e1085b896c92f97e388a678f",
+    "multibandfilter ss11-ocpp-d": "a400e472356fdb4a35f4d6a39cfae6124f9903e7de2f677913942b5ed4781682",
+    "multibandfilter ss12-ocpp-f": "b605832cd19bdd572fd14dfeb242bacd1d79c04700649075aa8e6d0afba65fed",
+    "multibandfilter ss12-ocpp-d": "75f7bba2f7ff4cc23311814b01dbd787c0e6bc4e123bdb2bf2d474f16f7a0707",
+    "multibandfilter lsum-ocpp-f": "f3a8b44b2e724cc52c2a320e4672c877764b667f6c5bd1caf66875056d9e0cc1",
+    "multibandfilter lsum-ocpp-d": "6595a2a8641275bfc53c8a8adbcb8c9e00f27ab345734eb87039dcc751d02be0",
+    "multibandfilter lsummxr-ocpp-f": "f3a8b44b2e724cc52c2a320e4672c877764b667f6c5bd1caf66875056d9e0cc1",
+    "multibandfilter lsummxr-ocpp-d": "6595a2a8641275bfc53c8a8adbcb8c9e00f27ab345734eb87039dcc751d02be0",
+    "parametric_eq R-d": "5a3c9157ada455176b982ef10c8722c619d36d8813a85ababe76a91c78a92d6a",
+    "parametric_eq md-ocpp-d": "6b63965b843e625cfa59d1cbfe446330286ca7d7ae847efa1e4284a3bd3aa9fc",
+    "parametric_eq R-f": "a53656d38a2819591fb8c1158b63b808f5649543f168332821620051169debf4",
+    "parametric_eq md-ocpp-f": "44b35d6bd20a6803013c36f6d29bf31c8ac3a5ac4495b226d6c54e8c53ef99ca",
+    "parametric_eq def-ocpp-f": "44b35d6bd20a6803013c36f6d29bf31c8ac3a5ac4495b226d6c54e8c53ef99ca",
+    "parametric_eq def-ocpp-d": "6b63965b843e625cfa59d1cbfe446330286ca7d7ae847efa1e4284a3bd3aa9fc",
+    "parametric_eq nofam-ocpp-f": "44b35d6bd20a6803013c36f6d29bf31c8ac3a5ac4495b226d6c54e8c53ef99ca",
+    "parametric_eq nofam-ocpp-d": "6b63965b843e625cfa59d1cbfe446330286ca7d7ae847efa1e4284a3bd3aa9fc",
+    "parametric_eq ls-ocpp-f": "06dab3188493071a519d50e63d55ae7d9231476aa3acb4f9ce0325ec7e74f33c",
+    "parametric_eq ls-ocpp-d": "9f81e730e8061920a55bf0402c422d6679f9115620586f6b58f77e334e8ef1d6",
+    "parametric_eq fu-ocpp-f": "088a073f46361b8cfd8096cd472d2ec26507bd09d806788a35f2a9b3cadbb8fc",
+    "parametric_eq fu-ocpp-d": "a4148f94955829cd37dd6ca2a535f77dbe07691ef064f43fa36ecc7f017bd929",
+    "parametric_eq fumodel-ocpp-f": "18c02d3f611077b31087ed4e0075fc72caa91d1a6245d05f7e38092c3faacaf0",
+    "parametric_eq fumodel-ocpp-d": "9a2500335f13324f6b0aa4f0b272593fb5a12b965c445fa18a88fd9b62333402",
+    "parametric_eq cut-ocpp-f": "4756a7f301055f8e109568d8be65f9f23eae6244de65f0d784bf320d0ee8d3d8",
+    "parametric_eq cut-ocpp-d": "cf8a58f5c9b2a7b4d02624384a5f2295ec3ebeefd9814745b07918df462fdcb1",
+    "parametric_eq ss8-ocpp-f": "9e3d5f68c0fa8d581ef4f76e4ff3deb213a95b768c92a867ce057822942b4969",
+    "parametric_eq ss8-ocpp-d": "390cbddf934f10617211fe369bcabaea86eee65564e7509578bfe2e4aea91ae6",
+    "parametric_eq ss9-ocpp-f": "51d8a57f48645b0325c76b73d597f8bbd69689f1e5555036937294559513d00c",
+    "parametric_eq ss9-ocpp-d": "327c41e1cf6f90cdac447d31b19c3351dc999d15d43f134bfaacbbb15abd4946",
+    "parametric_eq ss11-ocpp-f": "c6513ff5a0eed08b26cea9ceccea45d8b4d14acc4d0a277d44d339887511f269",
+    "parametric_eq ss11-ocpp-d": "114c8d167d8e4df767671b27424f27e35a330012e984069787de4569f2fc7e55",
+    "parametric_eq ss12-ocpp-f": "5d61d13f624263905cf4ecaa6b0194507f4b3c01d4e071a0eb57c7b327e885bf",
+    "parametric_eq ss12-ocpp-d": "c1acca271aab92f7833e7b44dd7cb03c03e2318cee0871f4c0fdd564fa64255e",
+    "parametric_eq lsum-ocpp-f": "d5ea7d0a947c8ce7157584999fc0314bf5375422248d1325375db5029d7af4c2",
+    "parametric_eq lsum-ocpp-d": "f214139777cada25eaec5a82307ca65a9f46a79170870dfe7aa29f5af8d5b45c",
+    "parametric_eq lsummxr-ocpp-f": "d5ea7d0a947c8ce7157584999fc0314bf5375422248d1325375db5029d7af4c2",
+    "parametric_eq lsummxr-ocpp-d": "f214139777cada25eaec5a82307ca65a9f46a79170870dfe7aa29f5af8d5b45c"
+   }
+  }
+ },
+ "variants": {
+  "R-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/build/bin/faust",
+   "cpp",
+   "d",
+   "ref"
+  ],
+  "md-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/build/bin/faust",
+   "ocpp",
+   "d",
+   "ref"
+  ],
+  "R-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/build/bin/faust",
+   "cpp",
+   "f",
+   "ref"
+  ],
+  "md-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-md-bbf/build/bin/faust",
+   "ocpp",
+   "f",
+   "ref"
+  ],
+  "def-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "def-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "nofam-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "nofam-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "ls-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "ls-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "fu-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "fu-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "fumodel-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "fumodel-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "cut-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "cut-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "ss8-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "ss8-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "ss9-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "ss9-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "ss11-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "ss11-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "ss12-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "ss12-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "lsum-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "lsum-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "lsummxr-ocpp-f": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "lsummxr-ocpp-d": [
+   "/Users/yannorlarey/Documents/Install/fm-contributeur/faust-cut-bc69/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ]
+ },
+ "same": {
+  "2dKirchhoffThinPlate nofam-ocpp-f": true,
+  "2dKirchhoffThinPlate ls-ocpp-f": false,
+  "2dKirchhoffThinPlate fu-ocpp-f": false,
+  "2dKirchhoffThinPlate fumodel-ocpp-f": false,
+  "2dKirchhoffThinPlate cut-ocpp-f": false,
+  "2dKirchhoffThinPlate ss8-ocpp-f": false,
+  "2dKirchhoffThinPlate ss9-ocpp-f": false,
+  "2dKirchhoffThinPlate ss11-ocpp-f": false,
+  "2dKirchhoffThinPlate ss12-ocpp-f": false,
+  "2dKirchhoffThinPlate lsum-ocpp-f": false,
+  "2dKirchhoffThinPlate lsummxr-ocpp-f": true,
+  "2dKirchhoffThinPlate nofam-ocpp-d": true,
+  "2dKirchhoffThinPlate ls-ocpp-d": false,
+  "2dKirchhoffThinPlate fu-ocpp-d": false,
+  "2dKirchhoffThinPlate fumodel-ocpp-d": false,
+  "2dKirchhoffThinPlate cut-ocpp-d": false,
+  "2dKirchhoffThinPlate ss8-ocpp-d": false,
+  "2dKirchhoffThinPlate ss9-ocpp-d": false,
+  "2dKirchhoffThinPlate ss11-ocpp-d": false,
+  "2dKirchhoffThinPlate ss12-ocpp-d": false,
+  "2dKirchhoffThinPlate lsum-ocpp-d": false,
+  "2dKirchhoffThinPlate lsummxr-ocpp-d": true,
+  "StiffString nofam-ocpp-f": false,
+  "StiffString ls-ocpp-f": false,
+  "StiffString fu-ocpp-f": false,
+  "StiffString fumodel-ocpp-f": false,
+  "StiffString cut-ocpp-f": false,
+  "StiffString ss8-ocpp-f": false,
+  "StiffString ss9-ocpp-f": false,
+  "StiffString ss11-ocpp-f": false,
+  "StiffString ss12-ocpp-f": false,
+  "StiffString lsum-ocpp-f": false,
+  "StiffString lsummxr-ocpp-f": true,
+  "StiffString nofam-ocpp-d": false,
+  "StiffString ls-ocpp-d": false,
+  "StiffString fu-ocpp-d": false,
+  "StiffString fumodel-ocpp-d": false,
+  "StiffString cut-ocpp-d": false,
+  "StiffString ss8-ocpp-d": false,
+  "StiffString ss9-ocpp-d": false,
+  "StiffString ss11-ocpp-d": false,
+  "StiffString ss12-ocpp-d": false,
+  "StiffString lsum-ocpp-d": false,
+  "StiffString lsummxr-ocpp-d": true,
+  "dx7 nofam-ocpp-f": true,
+  "dx7 ls-ocpp-f": false,
+  "dx7 fu-ocpp-f": false,
+  "dx7 fumodel-ocpp-f": false,
+  "dx7 cut-ocpp-f": false,
+  "dx7 ss8-ocpp-f": false,
+  "dx7 ss9-ocpp-f": false,
+  "dx7 ss11-ocpp-f": false,
+  "dx7 ss12-ocpp-f": false,
+  "dx7 lsum-ocpp-f": false,
+  "dx7 lsummxr-ocpp-f": true,
+  "dx7 nofam-ocpp-d": true,
+  "dx7 ls-ocpp-d": false,
+  "dx7 fu-ocpp-d": false,
+  "dx7 fumodel-ocpp-d": false,
+  "dx7 cut-ocpp-d": false,
+  "dx7 ss8-ocpp-d": false,
+  "dx7 ss9-ocpp-d": false,
+  "dx7 ss11-ocpp-d": false,
+  "dx7 ss12-ocpp-d": false,
+  "dx7 lsum-ocpp-d": false,
+  "dx7 lsummxr-ocpp-d": true,
+  "FFT nofam-ocpp-f": true,
+  "FFT ls-ocpp-f": false,
+  "FFT fu-ocpp-f": false,
+  "FFT fumodel-ocpp-f": false,
+  "FFT cut-ocpp-f": false,
+  "FFT ss8-ocpp-f": false,
+  "FFT ss9-ocpp-f": false,
+  "FFT ss11-ocpp-f": false,
+  "FFT ss12-ocpp-f": false,
+  "FFT lsum-ocpp-f": false,
+  "FFT lsummxr-ocpp-f": true,
+  "FFT nofam-ocpp-d": true,
+  "FFT ls-ocpp-d": false,
+  "FFT fu-ocpp-d": false,
+  "FFT fumodel-ocpp-d": false,
+  "FFT cut-ocpp-d": false,
+  "FFT ss8-ocpp-d": false,
+  "FFT ss9-ocpp-d": false,
+  "FFT ss11-ocpp-d": false,
+  "FFT ss12-ocpp-d": false,
+  "FFT lsum-ocpp-d": false,
+  "FFT lsummxr-ocpp-d": true,
+  "englishBell nofam-ocpp-f": false,
+  "englishBell ls-ocpp-f": false,
+  "englishBell fu-ocpp-f": false,
+  "englishBell fumodel-ocpp-f": false,
+  "englishBell cut-ocpp-f": false,
+  "englishBell ss8-ocpp-f": false,
+  "englishBell ss9-ocpp-f": false,
+  "englishBell ss11-ocpp-f": false,
+  "englishBell ss12-ocpp-f": false,
+  "englishBell lsum-ocpp-f": false,
+  "englishBell lsummxr-ocpp-f": true,
+  "englishBell nofam-ocpp-d": false,
+  "englishBell ls-ocpp-d": false,
+  "englishBell fu-ocpp-d": false,
+  "englishBell fumodel-ocpp-d": false,
+  "englishBell cut-ocpp-d": false,
+  "englishBell ss8-ocpp-d": false,
+  "englishBell ss9-ocpp-d": false,
+  "englishBell ss11-ocpp-d": false,
+  "englishBell ss12-ocpp-d": false,
+  "englishBell lsum-ocpp-d": false,
+  "englishBell lsummxr-ocpp-d": true,
+  "vocoder nofam-ocpp-f": false,
+  "vocoder ls-ocpp-f": false,
+  "vocoder fu-ocpp-f": false,
+  "vocoder fumodel-ocpp-f": false,
+  "vocoder cut-ocpp-f": false,
+  "vocoder ss8-ocpp-f": false,
+  "vocoder ss9-ocpp-f": false,
+  "vocoder ss11-ocpp-f": false,
+  "vocoder ss12-ocpp-f": false,
+  "vocoder lsum-ocpp-f": false,
+  "vocoder lsummxr-ocpp-f": true,
+  "vocoder nofam-ocpp-d": false,
+  "vocoder ls-ocpp-d": false,
+  "vocoder fu-ocpp-d": false,
+  "vocoder fumodel-ocpp-d": false,
+  "vocoder cut-ocpp-d": false,
+  "vocoder ss8-ocpp-d": false,
+  "vocoder ss9-ocpp-d": false,
+  "vocoder ss11-ocpp-d": false,
+  "vocoder ss12-ocpp-d": false,
+  "vocoder lsum-ocpp-d": false,
+  "vocoder lsummxr-ocpp-d": true,
+  "oneSourceToStereo nofam-ocpp-f": true,
+  "oneSourceToStereo ls-ocpp-f": false,
+  "oneSourceToStereo fu-ocpp-f": false,
+  "oneSourceToStereo fumodel-ocpp-f": false,
+  "oneSourceToStereo cut-ocpp-f": false,
+  "oneSourceToStereo ss8-ocpp-f": false,
+  "oneSourceToStereo ss9-ocpp-f": false,
+  "oneSourceToStereo ss11-ocpp-f": false,
+  "oneSourceToStereo ss12-ocpp-f": false,
+  "oneSourceToStereo lsum-ocpp-f": false,
+  "oneSourceToStereo lsummxr-ocpp-f": true,
+  "oneSourceToStereo nofam-ocpp-d": true,
+  "oneSourceToStereo ls-ocpp-d": false,
+  "oneSourceToStereo fu-ocpp-d": false,
+  "oneSourceToStereo fumodel-ocpp-d": false,
+  "oneSourceToStereo cut-ocpp-d": false,
+  "oneSourceToStereo ss8-ocpp-d": false,
+  "oneSourceToStereo ss9-ocpp-d": false,
+  "oneSourceToStereo ss11-ocpp-d": false,
+  "oneSourceToStereo ss12-ocpp-d": false,
+  "oneSourceToStereo lsum-ocpp-d": false,
+  "oneSourceToStereo lsummxr-ocpp-d": true,
+  "karplus32 nofam-ocpp-f": true,
+  "karplus32 ls-ocpp-f": false,
+  "karplus32 fu-ocpp-f": false,
+  "karplus32 fumodel-ocpp-f": false,
+  "karplus32 cut-ocpp-f": false,
+  "karplus32 ss8-ocpp-f": false,
+  "karplus32 ss9-ocpp-f": false,
+  "karplus32 ss11-ocpp-f": false,
+  "karplus32 ss12-ocpp-f": false,
+  "karplus32 lsum-ocpp-f": false,
+  "karplus32 lsummxr-ocpp-f": true,
+  "karplus32 nofam-ocpp-d": true,
+  "karplus32 ls-ocpp-d": false,
+  "karplus32 fu-ocpp-d": false,
+  "karplus32 fumodel-ocpp-d": false,
+  "karplus32 cut-ocpp-d": false,
+  "karplus32 ss8-ocpp-d": false,
+  "karplus32 ss9-ocpp-d": false,
+  "karplus32 ss11-ocpp-d": false,
+  "karplus32 ss12-ocpp-d": false,
+  "karplus32 lsum-ocpp-d": false,
+  "karplus32 lsummxr-ocpp-d": true,
+  "zitaRev nofam-ocpp-f": true,
+  "zitaRev ls-ocpp-f": false,
+  "zitaRev fu-ocpp-f": true,
+  "zitaRev fumodel-ocpp-f": true,
+  "zitaRev cut-ocpp-f": false,
+  "zitaRev ss8-ocpp-f": false,
+  "zitaRev ss9-ocpp-f": false,
+  "zitaRev ss11-ocpp-f": false,
+  "zitaRev ss12-ocpp-f": false,
+  "zitaRev lsum-ocpp-f": false,
+  "zitaRev lsummxr-ocpp-f": true,
+  "zitaRev nofam-ocpp-d": true,
+  "zitaRev ls-ocpp-d": false,
+  "zitaRev fu-ocpp-d": true,
+  "zitaRev fumodel-ocpp-d": true,
+  "zitaRev cut-ocpp-d": false,
+  "zitaRev ss8-ocpp-d": false,
+  "zitaRev ss9-ocpp-d": false,
+  "zitaRev ss11-ocpp-d": false,
+  "zitaRev ss12-ocpp-d": false,
+  "zitaRev lsum-ocpp-d": false,
+  "zitaRev lsummxr-ocpp-d": true,
+  "virtualAnalog nofam-ocpp-f": true,
+  "virtualAnalog ls-ocpp-f": false,
+  "virtualAnalog fu-ocpp-f": false,
+  "virtualAnalog fumodel-ocpp-f": false,
+  "virtualAnalog cut-ocpp-f": false,
+  "virtualAnalog ss8-ocpp-f": false,
+  "virtualAnalog ss9-ocpp-f": false,
+  "virtualAnalog ss11-ocpp-f": false,
+  "virtualAnalog ss12-ocpp-f": false,
+  "virtualAnalog lsum-ocpp-f": false,
+  "virtualAnalog lsummxr-ocpp-f": true,
+  "virtualAnalog nofam-ocpp-d": true,
+  "virtualAnalog ls-ocpp-d": false,
+  "virtualAnalog fu-ocpp-d": false,
+  "virtualAnalog fumodel-ocpp-d": false,
+  "virtualAnalog cut-ocpp-d": false,
+  "virtualAnalog ss8-ocpp-d": false,
+  "virtualAnalog ss9-ocpp-d": false,
+  "virtualAnalog ss11-ocpp-d": false,
+  "virtualAnalog ss12-ocpp-d": false,
+  "virtualAnalog lsum-ocpp-d": false,
+  "virtualAnalog lsummxr-ocpp-d": true,
+  "multibandfilter nofam-ocpp-f": true,
+  "multibandfilter ls-ocpp-f": false,
+  "multibandfilter fu-ocpp-f": false,
+  "multibandfilter fumodel-ocpp-f": false,
+  "multibandfilter cut-ocpp-f": false,
+  "multibandfilter ss8-ocpp-f": false,
+  "multibandfilter ss9-ocpp-f": false,
+  "multibandfilter ss11-ocpp-f": false,
+  "multibandfilter ss12-ocpp-f": false,
+  "multibandfilter lsum-ocpp-f": false,
+  "multibandfilter lsummxr-ocpp-f": true,
+  "multibandfilter nofam-ocpp-d": true,
+  "multibandfilter ls-ocpp-d": false,
+  "multibandfilter fu-ocpp-d": false,
+  "multibandfilter fumodel-ocpp-d": false,
+  "multibandfilter cut-ocpp-d": false,
+  "multibandfilter ss8-ocpp-d": false,
+  "multibandfilter ss9-ocpp-d": false,
+  "multibandfilter ss11-ocpp-d": false,
+  "multibandfilter ss12-ocpp-d": false,
+  "multibandfilter lsum-ocpp-d": false,
+  "multibandfilter lsummxr-ocpp-d": true,
+  "parametric_eq nofam-ocpp-f": true,
+  "parametric_eq ls-ocpp-f": false,
+  "parametric_eq fu-ocpp-f": false,
+  "parametric_eq fumodel-ocpp-f": false,
+  "parametric_eq cut-ocpp-f": false,
+  "parametric_eq ss8-ocpp-f": false,
+  "parametric_eq ss9-ocpp-f": false,
+  "parametric_eq ss11-ocpp-f": false,
+  "parametric_eq ss12-ocpp-f": false,
+  "parametric_eq lsum-ocpp-f": false,
+  "parametric_eq lsummxr-ocpp-f": true,
+  "parametric_eq nofam-ocpp-d": true,
+  "parametric_eq ls-ocpp-d": false,
+  "parametric_eq fu-ocpp-d": false,
+  "parametric_eq fumodel-ocpp-d": false,
+  "parametric_eq cut-ocpp-d": false,
+  "parametric_eq ss8-ocpp-d": false,
+  "parametric_eq ss9-ocpp-d": false,
+  "parametric_eq ss11-ocpp-d": false,
+  "parametric_eq ss12-ocpp-d": false,
+  "parametric_eq lsum-ocpp-d": false,
+  "parametric_eq lsummxr-ocpp-d": true
+ },
+ "times": {
+  "2dKirchhoffThinPlate": {
+   "R-d": [
+    380.793,
+    380.593,
+    380.931,
+    380.793,
+    380.683,
+    380.5,
+    380.71,
+    380.652,
+    380.501
+   ],
+   "md-ocpp-d": [
+    306.853,
+    306.713,
+    306.957,
+    306.772,
+    306.884,
+    306.653,
+    306.792,
+    306.915,
+    306.87
+   ],
+   "R-f": [
+    356.4,
+    356.213,
+    356.904,
+    356.21,
+    356.559,
+    356.303,
+    356.401,
+    356.321,
+    356.309
+   ],
+   "md-ocpp-f": [
+    311.628,
+    311.628,
+    311.54,
+    311.611,
+    311.452,
+    311.401,
+    311.695,
+    311.595,
+    311.559
+   ],
+   "def-ocpp-f": [
+    311.683,
+    311.55,
+    311.533,
+    311.541,
+    311.512,
+    311.355,
+    311.618,
+    311.608,
+    311.487
+   ],
+   "def-ocpp-d": [
+    306.905,
+    306.9,
+    306.77,
+    306.876,
+    306.917,
+    306.884,
+    306.792,
+    306.98,
+    306.777
+   ],
+   "nofam-ocpp-f": [
+    311.635,
+    311.519,
+    311.572,
+    311.534,
+    311.535,
+    311.603,
+    311.445,
+    311.556,
+    311.363
+   ],
+   "nofam-ocpp-d": [
+    307.026,
+    306.924,
+    306.858,
+    306.882,
+    306.93,
+    306.797,
+    306.634,
+    306.859,
+    306.838
+   ],
+   "ls-ocpp-f": [
+    402.189,
+    402.162,
+    402.101,
+    402.202,
+    402.216,
+    402.114,
+    401.696,
+    402.201,
+    402.219
+   ],
+   "ls-ocpp-d": [
+    373.243,
+    373.132,
+    373.724,
+    373.155,
+    373.51,
+    373.466,
+    373.014,
+    373.232,
+    373.289
+   ],
+   "fu-ocpp-f": [
+    400.229,
+    400.175,
+    400.235,
+    400.24,
+    400.131,
+    400.221,
+    399.901,
+    400.082,
+    399.928
+   ],
+   "fu-ocpp-d": [
+    371.211,
+    371.147,
+    375.378,
+    371.188,
+    371.151,
+    371.158,
+    370.96,
+    371.123,
+    371.119
+   ],
+   "fumodel-ocpp-f": [
+    405.659,
+    405.726,
+    405.505,
+    405.721,
+    405.728,
+    405.89,
+    405.506,
+    405.692,
+    405.584
+   ],
+   "fumodel-ocpp-d": [
+    394.155,
+    393.892,
+    393.866,
+    393.969,
+    393.748,
+    393.884,
+    393.606,
+    393.836,
+    393.872
+   ],
+   "cut-ocpp-f": [
+    311.612,
+    311.565,
+    311.541,
+    311.529,
+    311.687,
+    311.611,
+    311.449,
+    311.448,
+    311.637
+   ],
+   "cut-ocpp-d": [
+    306.792,
+    306.849,
+    306.812,
+    306.893,
+    306.809,
+    306.8,
+    306.7,
+    306.912,
+    306.725
+   ],
+   "ss8-ocpp-f": [
+    335.9,
+    336.0,
+    336.008,
+    336.02,
+    335.955,
+    336.018,
+    335.763,
+    336.042,
+    335.736
+   ],
+   "ss8-ocpp-d": [
+    311.281,
+    311.213,
+    311.253,
+    311.134,
+    311.117,
+    311.251,
+    311.1,
+    311.267,
+    311.094
+   ],
+   "ss9-ocpp-f": [
+    355.436,
+    355.389,
+    355.389,
+    355.288,
+    355.349,
+    355.348,
+    355.283,
+    355.35,
+    355.507
+   ],
+   "ss9-ocpp-d": [
+    318.859,
+    318.903,
+    318.809,
+    318.824,
+    318.836,
+    319.105,
+    318.68,
+    318.721,
+    318.876
+   ],
+   "ss11-ocpp-f": [
+    319.648,
+    319.845,
+    319.722,
+    319.493,
+    319.458,
+    319.482,
+    319.394,
+    319.656,
+    319.576
+   ],
+   "ss11-ocpp-d": [
+    316.688,
+    316.629,
+    316.571,
+    316.649,
+    316.539,
+    316.503,
+    316.496,
+    316.6,
+    316.62
+   ],
+   "ss12-ocpp-f": [
+    312.638,
+    312.43,
+    312.542,
+    312.572,
+    312.487,
+    312.264,
+    312.32,
+    312.417,
+    312.332
+   ],
+   "ss12-ocpp-d": [
+    310.623,
+    310.49,
+    310.801,
+    310.857,
+    310.747,
+    310.551,
+    310.503,
+    310.724,
+    310.566
+   ],
+   "lsum-ocpp-f": [
+    540.951,
+    540.959,
+    541.071,
+    540.741,
+    541.17,
+    540.5,
+    540.762,
+    541.014,
+    541.018
+   ],
+   "lsum-ocpp-d": [
+    545.841,
+    545.75,
+    545.937,
+    545.928,
+    546.115,
+    545.644,
+    545.927,
+    545.831,
+    545.799
+   ],
+   "lsummxr-ocpp-f": [
+    541.246,
+    540.894,
+    540.862,
+    540.811,
+    540.802,
+    540.552,
+    540.754,
+    540.965,
+    540.763
+   ],
+   "lsummxr-ocpp-d": [
+    545.917,
+    545.692,
+    546.17,
+    545.983,
+    545.885,
+    545.709,
+    545.823,
+    546.061,
+    545.88
+   ]
+  },
+  "StiffString": {
+   "R-d": [
+    110.554,
+    111.611,
+    114.846,
+    110.801,
+    110.557,
+    110.667,
+    110.601,
+    110.54,
+    110.645
+   ],
+   "md-ocpp-d": [
+    112.12,
+    112.174,
+    112.402,
+    112.242,
+    112.189,
+    112.216,
+    112.128,
+    112.167,
+    112.257
+   ],
+   "R-f": [
+    109.204,
+    109.283,
+    109.224,
+    109.294,
+    109.23,
+    109.212,
+    109.25,
+    109.215,
+    109.236
+   ],
+   "md-ocpp-f": [
+    66.274,
+    66.263,
+    66.286,
+    66.419,
+    66.283,
+    66.322,
+    66.283,
+    66.287,
+    66.288
+   ],
+   "def-ocpp-f": [
+    66.267,
+    66.282,
+    66.263,
+    66.364,
+    66.314,
+    66.322,
+    66.287,
+    66.306,
+    66.29
+   ],
+   "def-ocpp-d": [
+    112.114,
+    112.097,
+    112.143,
+    112.323,
+    112.283,
+    112.176,
+    112.162,
+    112.148,
+    112.122
+   ],
+   "nofam-ocpp-f": [
+    151.242,
+    151.278,
+    151.414,
+    151.59,
+    151.313,
+    151.35,
+    151.289,
+    151.101,
+    151.171
+   ],
+   "nofam-ocpp-d": [
+    106.571,
+    106.654,
+    106.65,
+    106.814,
+    106.612,
+    106.575,
+    106.607,
+    106.552,
+    106.608
+   ],
+   "ls-ocpp-f": [
+    151.967,
+    152.112,
+    151.864,
+    152.195,
+    152.055,
+    151.912,
+    151.941,
+    151.997,
+    152.019
+   ],
+   "ls-ocpp-d": [
+    154.968,
+    155.044,
+    154.958,
+    155.344,
+    155.153,
+    155.004,
+    154.98,
+    154.963,
+    155.051
+   ],
+   "fu-ocpp-f": [
+    108.88,
+    108.848,
+    110.929,
+    109.189,
+    108.969,
+    108.966,
+    108.88,
+    108.907,
+    108.903
+   ],
+   "fu-ocpp-d": [
+    130.879,
+    130.887,
+    132.355,
+    131.224,
+    130.875,
+    130.937,
+    130.863,
+    130.876,
+    130.876
+   ],
+   "fumodel-ocpp-f": [
+    103.868,
+    103.813,
+    103.848,
+    104.043,
+    103.878,
+    103.859,
+    103.849,
+    103.797,
+    103.889
+   ],
+   "fumodel-ocpp-d": [
+    125.698,
+    125.662,
+    126.39,
+    125.856,
+    125.701,
+    125.717,
+    125.695,
+    125.822,
+    125.691
+   ],
+   "cut-ocpp-f": [
+    66.287,
+    66.369,
+    68.794,
+    66.393,
+    66.284,
+    66.263,
+    66.261,
+    66.263,
+    66.263
+   ],
+   "cut-ocpp-d": [
+    112.197,
+    112.128,
+    149.055,
+    112.291,
+    112.196,
+    112.17,
+    112.168,
+    112.188,
+    112.173
+   ],
+   "ss8-ocpp-f": [
+    66.037,
+    66.018,
+    68.808,
+    66.298,
+    66.029,
+    66.034,
+    66.036,
+    66.027,
+    66.038
+   ],
+   "ss8-ocpp-d": [
+    110.478,
+    110.516,
+    112.95,
+    111.008,
+    110.436,
+    110.445,
+    110.432,
+    110.5,
+    110.573
+   ],
+   "ss9-ocpp-f": [
+    65.992,
+    65.986,
+    67.935,
+    66.355,
+    65.989,
+    65.991,
+    65.998,
+    66.024,
+    65.998
+   ],
+   "ss9-ocpp-d": [
+    110.555,
+    110.476,
+    112.745,
+    111.235,
+    110.526,
+    110.545,
+    110.538,
+    110.5,
+    110.498
+   ],
+   "ss11-ocpp-f": [
+    66.036,
+    66.074,
+    66.683,
+    66.62,
+    66.036,
+    66.035,
+    66.036,
+    66.031,
+    66.036
+   ],
+   "ss11-ocpp-d": [
+    112.222,
+    112.189,
+    115.603,
+    112.524,
+    112.19,
+    112.232,
+    112.268,
+    112.276,
+    112.222
+   ],
+   "ss12-ocpp-f": [
+    66.316,
+    66.314,
+    67.244,
+    66.864,
+    66.319,
+    66.313,
+    66.316,
+    66.318,
+    66.316
+   ],
+   "ss12-ocpp-d": [
+    110.67,
+    110.725,
+    111.558,
+    110.94,
+    110.658,
+    110.743,
+    110.667,
+    110.708,
+    110.648
+   ],
+   "lsum-ocpp-f": [
+    144.536,
+    144.764,
+    145.43,
+    145.326,
+    144.592,
+    144.768,
+    144.621,
+    144.597,
+    144.6
+   ],
+   "lsum-ocpp-d": [
+    168.596,
+    171.42,
+    176.519,
+    169.799,
+    169.597,
+    169.729,
+    169.536,
+    169.545,
+    169.595
+   ],
+   "lsummxr-ocpp-f": [
+    142.065,
+    146.568,
+    147.205,
+    144.775,
+    144.645,
+    144.682,
+    144.583,
+    144.57,
+    142.941
+   ],
+   "lsummxr-ocpp-d": [
+    169.548,
+    169.904,
+    170.13,
+    169.89,
+    169.648,
+    169.719,
+    170.9,
+    169.606,
+    169.66
+   ]
+  },
+  "dx7": {
+   "R-d": [
+    183.091,
+    182.5,
+    182.276,
+    182.969,
+    183.188,
+    183.134,
+    182.397,
+    183.288,
+    183.003
+   ],
+   "md-ocpp-d": [
+    185.866,
+    183.057,
+    184.25,
+    185.753,
+    185.806,
+    184.733,
+    185.75,
+    183.831,
+    185.778
+   ],
+   "R-f": [
+    134.147,
+    133.91,
+    134.043,
+    134.013,
+    134.086,
+    134.063,
+    134.16,
+    134.036,
+    133.385
+   ],
+   "md-ocpp-f": [
+    138.747,
+    136.795,
+    138.744,
+    138.69,
+    138.754,
+    138.844,
+    137.755,
+    138.68,
+    137.499
+   ],
+   "def-ocpp-f": [
+    138.806,
+    137.873,
+    138.646,
+    138.397,
+    138.678,
+    138.673,
+    138.741,
+    138.731,
+    136.907
+   ],
+   "def-ocpp-d": [
+    185.715,
+    185.839,
+    183.868,
+    185.126,
+    185.643,
+    185.717,
+    185.153,
+    185.766,
+    185.732
+   ],
+   "nofam-ocpp-f": [
+    138.033,
+    138.798,
+    136.51,
+    138.643,
+    138.706,
+    138.816,
+    138.792,
+    138.074,
+    137.319
+   ],
+   "nofam-ocpp-d": [
+    185.848,
+    184.403,
+    185.722,
+    185.666,
+    185.699,
+    185.809,
+    185.846,
+    185.762,
+    184.382
+   ],
+   "ls-ocpp-f": [
+    282.591,
+    280.083,
+    278.11,
+    280.411,
+    283.143,
+    283.105,
+    280.581,
+    279.695,
+    278.467
+   ],
+   "ls-ocpp-d": [
+    340.581,
+    336.706,
+    339.86,
+    337.95,
+    342.09,
+    342.649,
+    337.783,
+    338.197,
+    336.687
+   ],
+   "fu-ocpp-f": [
+    298.587,
+    298.129,
+    301.459,
+    301.3,
+    302.846,
+    301.436,
+    297.356,
+    297.97,
+    297.996
+   ],
+   "fu-ocpp-d": [
+    363.648,
+    360.53,
+    360.52,
+    365.166,
+    366.27,
+    363.272,
+    363.573,
+    360.619,
+    360.718
+   ],
+   "fumodel-ocpp-f": [
+    283.441,
+    283.639,
+    286.805,
+    284.986,
+    288.237,
+    286.3,
+    283.879,
+    288.839,
+    283.355
+   ],
+   "fumodel-ocpp-d": [
+    325.408,
+    322.893,
+    321.007,
+    325.546,
+    326.691,
+    326.95,
+    322.882,
+    324.331,
+    322.97
+   ],
+   "cut-ocpp-f": [
+    138.666,
+    138.664,
+    136.744,
+    138.579,
+    138.554,
+    138.699,
+    138.693,
+    138.728,
+    137.565
+   ],
+   "cut-ocpp-d": [
+    184.233,
+    184.211,
+    185.527,
+    185.623,
+    185.691,
+    185.672,
+    184.998,
+    184.633,
+    185.252
+   ],
+   "ss8-ocpp-f": [
+    131.372,
+    131.75,
+    131.519,
+    131.636,
+    131.593,
+    131.63,
+    131.668,
+    131.766,
+    131.787
+   ],
+   "ss8-ocpp-d": [
+    183.4,
+    184.362,
+    183.507,
+    184.76,
+    184.848,
+    184.941,
+    184.7,
+    184.894,
+    183.497
+   ],
+   "ss9-ocpp-f": [
+    123.954,
+    123.896,
+    123.912,
+    123.892,
+    123.866,
+    123.965,
+    123.888,
+    123.64,
+    123.91
+   ],
+   "ss9-ocpp-d": [
+    175.65,
+    175.588,
+    175.532,
+    176.323,
+    176.139,
+    176.21,
+    176.289,
+    176.289,
+    175.726
+   ],
+   "ss11-ocpp-f": [
+    140.052,
+    141.464,
+    141.429,
+    141.452,
+    141.436,
+    141.546,
+    141.478,
+    141.541,
+    141.478
+   ],
+   "ss11-ocpp-d": [
+    190.559,
+    191.283,
+    191.472,
+    191.944,
+    191.855,
+    192.007,
+    192.05,
+    191.163,
+    191.96
+   ],
+   "ss12-ocpp-f": [
+    141.195,
+    142.041,
+    141.987,
+    141.994,
+    141.959,
+    142.091,
+    142.229,
+    141.94,
+    141.082
+   ],
+   "ss12-ocpp-d": [
+    187.045,
+    189.449,
+    187.1,
+    189.328,
+    189.376,
+    189.503,
+    188.901,
+    188.09,
+    189.545
+   ],
+   "lsum-ocpp-f": [
+    137.811,
+    137.768,
+    136.558,
+    137.73,
+    137.661,
+    137.791,
+    137.739,
+    137.622,
+    137.271
+   ],
+   "lsum-ocpp-d": [
+    185.646,
+    185.855,
+    186.476,
+    186.412,
+    186.508,
+    186.617,
+    185.6,
+    186.492,
+    186.477
+   ],
+   "lsummxr-ocpp-f": [
+    137.732,
+    137.441,
+    137.812,
+    137.685,
+    137.79,
+    137.715,
+    137.757,
+    137.727,
+    137.854
+   ],
+   "lsummxr-ocpp-d": [
+    185.175,
+    183.231,
+    183.423,
+    186.414,
+    186.557,
+    186.496,
+    186.457,
+    185.771,
+    186.521
+   ]
+  },
+  "FFT": {
+   "R-d": [
+    96.458,
+    94.721,
+    94.716,
+    94.701,
+    94.694,
+    94.843,
+    94.815,
+    94.708,
+    94.723
+   ],
+   "md-ocpp-d": [
+    85.321,
+    85.265,
+    85.363,
+    85.305,
+    85.234,
+    85.319,
+    85.284,
+    85.32,
+    85.308
+   ],
+   "R-f": [
+    74.725,
+    73.368,
+    73.377,
+    73.342,
+    73.353,
+    73.385,
+    73.327,
+    73.347,
+    73.377
+   ],
+   "md-ocpp-f": [
+    72.444,
+    71.499,
+    72.419,
+    72.408,
+    72.42,
+    72.431,
+    72.461,
+    72.433,
+    72.441
+   ],
+   "def-ocpp-f": [
+    72.413,
+    72.426,
+    72.454,
+    72.423,
+    72.42,
+    72.428,
+    72.424,
+    72.451,
+    72.432
+   ],
+   "def-ocpp-d": [
+    85.306,
+    85.154,
+    85.269,
+    85.286,
+    85.266,
+    85.288,
+    85.341,
+    85.29,
+    85.281
+   ],
+   "nofam-ocpp-f": [
+    72.45,
+    72.407,
+    73.992,
+    72.448,
+    72.439,
+    72.413,
+    72.459,
+    72.458,
+    72.487
+   ],
+   "nofam-ocpp-d": [
+    85.283,
+    85.306,
+    87.201,
+    85.365,
+    85.275,
+    85.244,
+    92.24,
+    85.286,
+    85.256
+   ],
+   "ls-ocpp-f": [
+    74.41,
+    74.378,
+    76.618,
+    74.377,
+    74.395,
+    74.491,
+    74.403,
+    74.482,
+    74.406
+   ],
+   "ls-ocpp-d": [
+    98.394,
+    98.407,
+    99.995,
+    98.399,
+    98.465,
+    98.435,
+    98.42,
+    98.421,
+    98.419
+   ],
+   "fu-ocpp-f": [
+    99.164,
+    99.35,
+    100.837,
+    99.312,
+    99.307,
+    99.312,
+    99.298,
+    99.296,
+    99.312
+   ],
+   "fu-ocpp-d": [
+    115.791,
+    116.24,
+    115.916,
+    116.108,
+    115.965,
+    116.302,
+    116.366,
+    115.821,
+    116.082
+   ],
+   "fumodel-ocpp-f": [
+    77.286,
+    77.27,
+    77.285,
+    77.354,
+    77.283,
+    77.296,
+    77.27,
+    77.337,
+    77.292
+   ],
+   "fumodel-ocpp-d": [
+    91.49,
+    91.468,
+    91.51,
+    91.489,
+    91.488,
+    91.468,
+    91.5,
+    91.483,
+    91.512
+   ],
+   "cut-ocpp-f": [
+    72.279,
+    72.264,
+    72.276,
+    72.273,
+    72.292,
+    72.258,
+    72.283,
+    72.316,
+    72.276
+   ],
+   "cut-ocpp-d": [
+    85.113,
+    85.101,
+    85.133,
+    85.158,
+    85.155,
+    85.165,
+    85.136,
+    85.153,
+    85.105
+   ],
+   "ss8-ocpp-f": [
+    58.657,
+    58.674,
+    58.68,
+    58.712,
+    60.341,
+    58.683,
+    58.705,
+    58.676,
+    58.683
+   ],
+   "ss8-ocpp-d": [
+    79.112,
+    79.066,
+    79.142,
+    79.101,
+    79.121,
+    79.141,
+    79.126,
+    79.119,
+    79.078
+   ],
+   "ss9-ocpp-f": [
+    58.915,
+    58.919,
+    58.938,
+    58.934,
+    58.943,
+    58.914,
+    58.934,
+    58.944,
+    58.912
+   ],
+   "ss9-ocpp-d": [
+    79.199,
+    79.266,
+    79.296,
+    79.442,
+    79.235,
+    79.245,
+    79.228,
+    79.271,
+    79.263
+   ],
+   "ss11-ocpp-f": [
+    64.267,
+    64.226,
+    64.281,
+    64.22,
+    64.25,
+    64.224,
+    64.277,
+    64.09,
+    63.816
+   ],
+   "ss11-ocpp-d": [
+    83.427,
+    83.752,
+    83.861,
+    83.802,
+    83.762,
+    83.729,
+    83.772,
+    83.833,
+    83.802
+   ],
+   "ss12-ocpp-f": [
+    61.008,
+    61.001,
+    61.012,
+    61.004,
+    61.008,
+    60.994,
+    60.986,
+    61.047,
+    60.983
+   ],
+   "ss12-ocpp-d": [
+    80.512,
+    80.507,
+    80.566,
+    80.517,
+    80.513,
+    80.497,
+    80.582,
+    80.616,
+    80.49
+   ],
+   "lsum-ocpp-f": [
+    71.998,
+    72.117,
+    71.994,
+    71.983,
+    72.027,
+    72.008,
+    72.0,
+    72.009,
+    72.006
+   ],
+   "lsum-ocpp-d": [
+    85.337,
+    85.247,
+    85.29,
+    85.304,
+    85.296,
+    85.301,
+    85.241,
+    85.337,
+    85.294
+   ],
+   "lsummxr-ocpp-f": [
+    71.391,
+    71.98,
+    71.985,
+    71.978,
+    71.987,
+    71.982,
+    71.98,
+    71.984,
+    71.979
+   ],
+   "lsummxr-ocpp-d": [
+    85.307,
+    85.268,
+    85.32,
+    85.268,
+    85.317,
+    85.243,
+    85.27,
+    85.305,
+    85.287
+   ]
+  },
+  "englishBell": {
+   "R-d": [
+    64.998,
+    64.178,
+    64.006,
+    65.007,
+    64.817,
+    65.018,
+    65.022,
+    64.116,
+    63.84
+   ],
+   "md-ocpp-d": [
+    26.45,
+    26.263,
+    26.451,
+    26.423,
+    26.471,
+    26.448,
+    26.461,
+    26.459,
+    26.457
+   ],
+   "R-f": [
+    54.969,
+    54.73,
+    55.698,
+    55.697,
+    55.741,
+    55.516,
+    55.462,
+    55.037,
+    55.116
+   ],
+   "md-ocpp-f": [
+    14.048,
+    13.777,
+    14.102,
+    14.043,
+    14.052,
+    13.824,
+    14.033,
+    13.77,
+    13.937
+   ],
+   "def-ocpp-f": [
+    14.091,
+    14.095,
+    14.432,
+    14.089,
+    13.829,
+    13.973,
+    14.067,
+    14.013,
+    14.071
+   ],
+   "def-ocpp-d": [
+    26.627,
+    26.641,
+    26.62,
+    26.617,
+    26.629,
+    26.617,
+    26.617,
+    26.634,
+    26.622
+   ],
+   "nofam-ocpp-f": [
+    22.167,
+    22.133,
+    22.146,
+    22.165,
+    21.962,
+    22.164,
+    21.977,
+    21.801,
+    21.743
+   ],
+   "nofam-ocpp-d": [
+    24.104,
+    24.096,
+    24.102,
+    24.099,
+    24.104,
+    24.101,
+    24.093,
+    24.106,
+    24.137
+   ],
+   "ls-ocpp-f": [
+    100.258,
+    100.242,
+    100.378,
+    100.298,
+    101.998,
+    100.245,
+    100.218,
+    100.273,
+    100.42
+   ],
+   "ls-ocpp-d": [
+    104.428,
+    102.638,
+    102.615,
+    102.477,
+    102.987,
+    102.47,
+    103.889,
+    102.522,
+    102.478
+   ],
+   "fu-ocpp-f": [
+    50.254,
+    50.287,
+    50.282,
+    50.259,
+    50.239,
+    50.306,
+    50.246,
+    50.255,
+    49.375
+   ],
+   "fu-ocpp-d": [
+    49.843,
+    49.837,
+    49.862,
+    49.816,
+    48.999,
+    49.816,
+    49.797,
+    49.814,
+    49.786
+   ],
+   "fumodel-ocpp-f": [
+    50.536,
+    50.088,
+    50.081,
+    50.535,
+    50.548,
+    50.535,
+    49.619,
+    50.492,
+    49.669
+   ],
+   "fumodel-ocpp-d": [
+    51.36,
+    51.358,
+    51.322,
+    50.815,
+    51.331,
+    51.324,
+    51.351,
+    51.341,
+    50.653
+   ],
+   "cut-ocpp-f": [
+    13.892,
+    13.789,
+    14.052,
+    14.054,
+    13.977,
+    13.903,
+    13.8,
+    14.036,
+    13.922
+   ],
+   "cut-ocpp-d": [
+    26.296,
+    26.298,
+    26.299,
+    26.322,
+    26.307,
+    26.3,
+    26.319,
+    26.32,
+    26.26
+   ],
+   "ss8-ocpp-f": [
+    13.722,
+    13.961,
+    13.977,
+    13.953,
+    13.774,
+    13.979,
+    13.745,
+    13.978,
+    13.833
+   ],
+   "ss8-ocpp-d": [
+    22.376,
+    22.399,
+    22.374,
+    22.374,
+    22.373,
+    22.378,
+    22.374,
+    22.374,
+    22.382
+   ],
+   "ss9-ocpp-f": [
+    14.055,
+    14.028,
+    14.2,
+    14.202,
+    14.199,
+    14.198,
+    14.028,
+    14.008,
+    14.2
+   ],
+   "ss9-ocpp-d": [
+    26.756,
+    26.753,
+    26.761,
+    26.767,
+    26.761,
+    26.756,
+    26.782,
+    26.66,
+    26.781
+   ],
+   "ss11-ocpp-f": [
+    13.835,
+    13.808,
+    13.999,
+    13.85,
+    14.023,
+    13.875,
+    14.019,
+    13.999,
+    13.867
+   ],
+   "ss11-ocpp-d": [
+    26.612,
+    26.61,
+    26.608,
+    26.611,
+    26.612,
+    26.611,
+    26.139,
+    26.611,
+    26.613
+   ],
+   "ss12-ocpp-f": [
+    13.883,
+    13.659,
+    13.918,
+    13.917,
+    13.793,
+    13.938,
+    13.685,
+    13.938,
+    13.938
+   ],
+   "ss12-ocpp-d": [
+    22.491,
+    22.499,
+    22.492,
+    22.491,
+    22.493,
+    22.515,
+    22.492,
+    22.49,
+    22.508
+   ],
+   "lsum-ocpp-f": [
+    44.108,
+    43.497,
+    43.521,
+    44.296,
+    43.642,
+    43.567,
+    43.472,
+    43.472,
+    43.492
+   ],
+   "lsum-ocpp-d": [
+    43.986,
+    43.953,
+    44.878,
+    43.954,
+    44.009,
+    44.201,
+    44.134,
+    44.166,
+    44.792
+   ],
+   "lsummxr-ocpp-f": [
+    43.563,
+    43.496,
+    68.743,
+    43.465,
+    43.624,
+    43.513,
+    43.56,
+    43.489,
+    43.764
+   ],
+   "lsummxr-ocpp-d": [
+    44.144,
+    44.148,
+    43.986,
+    43.966,
+    44.277,
+    43.949,
+    44.007,
+    43.958,
+    43.96
+   ]
+  },
+  "vocoder": {
+   "R-d": [
+    121.482,
+    121.447,
+    121.683,
+    121.553,
+    121.451,
+    121.536,
+    121.565,
+    121.57,
+    121.524
+   ],
+   "md-ocpp-d": [
+    39.163,
+    39.164,
+    39.165,
+    39.161,
+    39.163,
+    39.164,
+    39.162,
+    39.187,
+    39.212
+   ],
+   "R-f": [
+    113.642,
+    114.874,
+    115.191,
+    115.247,
+    115.238,
+    115.303,
+    115.304,
+    115.258,
+    115.278
+   ],
+   "md-ocpp-f": [
+    20.591,
+    20.6,
+    20.591,
+    20.588,
+    20.591,
+    20.592,
+    20.592,
+    20.594,
+    20.603
+   ],
+   "def-ocpp-f": [
+    20.468,
+    20.468,
+    20.592,
+    20.461,
+    20.456,
+    20.462,
+    20.594,
+    20.461,
+    20.594
+   ],
+   "def-ocpp-d": [
+    38.903,
+    38.904,
+    38.878,
+    38.878,
+    38.88,
+    38.878,
+    39.501,
+    38.905,
+    38.882
+   ],
+   "nofam-ocpp-f": [
+    40.491,
+    40.482,
+    40.479,
+    40.48,
+    40.479,
+    40.476,
+    40.482,
+    40.485,
+    40.524
+   ],
+   "nofam-ocpp-d": [
+    56.486,
+    56.484,
+    56.446,
+    56.46,
+    56.458,
+    56.472,
+    56.484,
+    56.81,
+    56.462
+   ],
+   "ls-ocpp-f": [
+    285.684,
+    285.782,
+    285.332,
+    285.555,
+    287.359,
+    287.998,
+    286.305,
+    285.774,
+    286.459
+   ],
+   "ls-ocpp-d": [
+    295.718,
+    295.772,
+    295.628,
+    295.636,
+    295.86,
+    299.07,
+    297.156,
+    296.573,
+    296.707
+   ],
+   "fu-ocpp-f": [
+    97.415,
+    98.679,
+    98.505,
+    98.632,
+    98.633,
+    98.636,
+    98.737,
+    98.651,
+    98.699
+   ],
+   "fu-ocpp-d": [
+    101.849,
+    102.413,
+    102.338,
+    102.343,
+    102.325,
+    102.324,
+    102.389,
+    102.365,
+    102.358
+   ],
+   "fumodel-ocpp-f": [
+    94.087,
+    94.47,
+    94.436,
+    94.434,
+    94.441,
+    94.437,
+    94.498,
+    94.424,
+    94.491
+   ],
+   "fumodel-ocpp-d": [
+    106.64,
+    106.14,
+    106.612,
+    106.621,
+    106.615,
+    106.613,
+    106.658,
+    106.647,
+    106.671
+   ],
+   "cut-ocpp-f": [
+    20.087,
+    20.099,
+    20.068,
+    20.085,
+    20.085,
+    20.069,
+    20.084,
+    20.072,
+    20.098
+   ],
+   "cut-ocpp-d": [
+    38.617,
+    39.475,
+    39.142,
+    39.141,
+    39.142,
+    39.143,
+    39.25,
+    39.143,
+    39.471
+   ],
+   "ss8-ocpp-f": [
+    20.024,
+    20.023,
+    20.024,
+    20.024,
+    20.024,
+    20.025,
+    20.025,
+    20.025,
+    20.025
+   ],
+   "ss8-ocpp-d": [
+    36.932,
+    36.904,
+    36.911,
+    36.909,
+    36.897,
+    36.912,
+    36.901,
+    36.931,
+    36.91
+   ],
+   "ss9-ocpp-f": [
+    20.655,
+    20.075,
+    20.072,
+    20.832,
+    20.072,
+    20.074,
+    20.838,
+    20.077,
+    20.079
+   ],
+   "ss9-ocpp-d": [
+    36.899,
+    36.901,
+    36.899,
+    36.897,
+    36.899,
+    36.895,
+    36.9,
+    36.906,
+    36.899
+   ],
+   "ss11-ocpp-f": [
+    20.594,
+    20.61,
+    20.463,
+    20.459,
+    20.461,
+    20.594,
+    20.457,
+    20.59,
+    20.459
+   ],
+   "ss11-ocpp-d": [
+    36.89,
+    36.885,
+    36.888,
+    36.886,
+    36.899,
+    36.886,
+    36.89,
+    36.898,
+    36.903
+   ],
+   "ss12-ocpp-f": [
+    20.557,
+    20.549,
+    20.549,
+    20.549,
+    20.549,
+    20.55,
+    20.553,
+    20.551,
+    20.549
+   ],
+   "ss12-ocpp-d": [
+    36.92,
+    36.916,
+    36.918,
+    36.919,
+    36.917,
+    36.921,
+    36.919,
+    36.92,
+    36.922
+   ],
+   "lsum-ocpp-f": [
+    44.81,
+    44.795,
+    44.803,
+    73.411,
+    44.808,
+    44.833,
+    44.81,
+    44.742,
+    44.712
+   ],
+   "lsum-ocpp-d": [
+    43.255,
+    43.243,
+    43.242,
+    43.241,
+    43.242,
+    43.245,
+    43.287,
+    43.244,
+    43.241
+   ],
+   "lsummxr-ocpp-f": [
+    44.753,
+    44.744,
+    44.76,
+    44.731,
+    44.738,
+    44.756,
+    44.753,
+    44.765,
+    44.74
+   ],
+   "lsummxr-ocpp-d": [
+    43.243,
+    43.242,
+    43.291,
+    43.239,
+    43.243,
+    43.245,
+    43.252,
+    43.241,
+    43.246
+   ]
+  },
+  "oneSourceToStereo": {
+   "R-d": [
+    0.364,
+    0.363,
+    0.364,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363
+   ],
+   "md-ocpp-d": [
+    0.39,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363
+   ],
+   "R-f": [
+    0.167,
+    0.168,
+    0.168,
+    0.168,
+    0.168,
+    0.167,
+    0.168,
+    0.168,
+    0.171
+   ],
+   "md-ocpp-f": [
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16
+   ],
+   "def-ocpp-f": [
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.159,
+    0.16,
+    0.16,
+    0.16,
+    0.16
+   ],
+   "def-ocpp-d": [
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363
+   ],
+   "nofam-ocpp-f": [
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.171,
+    0.16,
+    0.171,
+    0.16,
+    0.16
+   ],
+   "nofam-ocpp-d": [
+    0.363,
+    0.363,
+    0.363,
+    0.39,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363
+   ],
+   "ls-ocpp-f": [
+    28.417,
+    27.913,
+    27.911,
+    27.917,
+    27.882,
+    28.417,
+    28.416,
+    27.916,
+    28.415
+   ],
+   "ls-ocpp-d": [
+    33.728,
+    33.742,
+    33.736,
+    33.923,
+    33.704,
+    33.726,
+    33.338,
+    33.178,
+    33.236
+   ],
+   "fu-ocpp-f": [
+    14.458,
+    14.188,
+    14.264,
+    14.196,
+    14.189,
+    14.188,
+    14.468,
+    14.214,
+    14.317
+   ],
+   "fu-ocpp-d": [
+    13.434,
+    13.472,
+    13.406,
+    13.409,
+    13.408,
+    13.407,
+    13.406,
+    13.407,
+    13.406
+   ],
+   "fumodel-ocpp-f": [
+    15.08,
+    14.962,
+    14.797,
+    14.824,
+    14.799,
+    15.079,
+    14.799,
+    14.797,
+    14.798
+   ],
+   "fumodel-ocpp-d": [
+    15.643,
+    15.791,
+    15.785,
+    15.543,
+    15.513,
+    15.49,
+    15.491,
+    15.517,
+    15.489
+   ],
+   "cut-ocpp-f": [
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16,
+    0.16
+   ],
+   "cut-ocpp-d": [
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363
+   ],
+   "ss8-ocpp-f": [
+    0.158,
+    0.158,
+    0.158,
+    0.158,
+    0.158,
+    0.158,
+    0.158,
+    0.158,
+    0.158
+   ],
+   "ss8-ocpp-d": [
+    0.362,
+    0.362,
+    0.362,
+    0.362,
+    0.362,
+    0.362,
+    0.363,
+    0.361,
+    0.362
+   ],
+   "ss9-ocpp-f": [
+    0.162,
+    0.162,
+    0.162,
+    0.163,
+    0.162,
+    0.162,
+    0.163,
+    0.163,
+    0.162
+   ],
+   "ss9-ocpp-d": [
+    0.367,
+    0.367,
+    0.367,
+    0.367,
+    0.367,
+    0.367,
+    0.367,
+    0.367,
+    0.367
+   ],
+   "ss11-ocpp-f": [
+    0.162,
+    0.161,
+    0.161,
+    0.161,
+    0.161,
+    0.161,
+    0.162,
+    0.161,
+    0.161
+   ],
+   "ss11-ocpp-d": [
+    0.371,
+    0.363,
+    0.364,
+    0.376,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.364
+   ],
+   "ss12-ocpp-f": [
+    0.163,
+    0.163,
+    0.163,
+    0.163,
+    0.163,
+    0.163,
+    0.163,
+    0.163,
+    0.163
+   ],
+   "ss12-ocpp-d": [
+    0.363,
+    0.363,
+    0.364,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363,
+    0.363
+   ],
+   "lsum-ocpp-f": [
+    0.198,
+    0.198,
+    0.198,
+    0.198,
+    0.198,
+    0.198,
+    0.199,
+    0.199,
+    0.199
+   ],
+   "lsum-ocpp-d": [
+    0.528,
+    0.527,
+    0.528,
+    0.527,
+    0.528,
+    0.528,
+    0.528,
+    0.527,
+    0.527
+   ],
+   "lsummxr-ocpp-f": [
+    0.199,
+    0.198,
+    0.199,
+    0.199,
+    0.198,
+    0.198,
+    0.199,
+    0.198,
+    0.198
+   ],
+   "lsummxr-ocpp-d": [
+    0.528,
+    0.528,
+    0.527,
+    0.527,
+    0.528,
+    0.527,
+    0.527,
+    0.527,
+    0.528
+   ]
+  },
+  "karplus32": {
+   "R-d": [
+    28.738,
+    28.693,
+    29.288,
+    28.729,
+    29.211,
+    28.987,
+    28.695,
+    29.272,
+    28.776
+   ],
+   "md-ocpp-d": [
+    29.756,
+    29.528,
+    30.055,
+    29.468,
+    30.068,
+    29.465,
+    29.512,
+    30.053,
+    29.572
+   ],
+   "R-f": [
+    31.356,
+    31.93,
+    31.364,
+    31.975,
+    31.352,
+    31.339,
+    31.954,
+    31.43,
+    31.971
+   ],
+   "md-ocpp-f": [
+    28.457,
+    28.383,
+    28.415,
+    28.401,
+    28.378,
+    28.922,
+    28.379,
+    28.38,
+    28.382
+   ],
+   "def-ocpp-f": [
+    28.61,
+    28.35,
+    28.914,
+    28.406,
+    28.444,
+    28.982,
+    28.916,
+    28.916,
+    28.952
+   ],
+   "def-ocpp-d": [
+    29.503,
+    29.59,
+    30.093,
+    29.502,
+    29.504,
+    29.651,
+    29.575,
+    29.545,
+    29.847
+   ],
+   "nofam-ocpp-f": [
+    28.374,
+    28.407,
+    28.386,
+    28.349,
+    28.892,
+    28.393,
+    28.919,
+    28.375,
+    28.407
+   ],
+   "nofam-ocpp-d": [
+    29.425,
+    29.491,
+    30.031,
+    29.524,
+    29.466,
+    30.049,
+    29.642,
+    29.542,
+    29.522
+   ],
+   "ls-ocpp-f": [
+    24.307,
+    24.354,
+    24.316,
+    24.307,
+    24.687,
+    24.307,
+    24.333,
+    24.314,
+    24.331
+   ],
+   "ls-ocpp-d": [
+    26.414,
+    26.484,
+    26.333,
+    26.336,
+    26.843,
+    26.835,
+    26.854,
+    26.356,
+    26.836
+   ],
+   "fu-ocpp-f": [
+    19.573,
+    19.555,
+    19.724,
+    19.588,
+    19.574,
+    19.561,
+    19.742,
+    19.591,
+    19.564
+   ],
+   "fu-ocpp-d": [
+    21.903,
+    21.934,
+    22.341,
+    21.94,
+    21.926,
+    22.318,
+    21.898,
+    22.142,
+    21.988
+   ],
+   "fumodel-ocpp-f": [
+    19.835,
+    19.785,
+    19.818,
+    19.814,
+    19.855,
+    19.796,
+    19.79,
+    19.801,
+    19.794
+   ],
+   "fumodel-ocpp-d": [
+    22.047,
+    22.05,
+    22.442,
+    22.443,
+    22.094,
+    22.024,
+    22.444,
+    22.468,
+    22.031
+   ],
+   "cut-ocpp-f": [
+    20.064,
+    20.479,
+    20.417,
+    20.102,
+    20.442,
+    20.062,
+    20.097,
+    20.067,
+    20.06
+   ],
+   "cut-ocpp-d": [
+    21.491,
+    21.926,
+    21.565,
+    21.532,
+    21.534,
+    21.493,
+    21.889,
+    21.874,
+    21.495
+   ],
+   "ss8-ocpp-f": [
+    27.946,
+    27.653,
+    27.899,
+    27.374,
+    27.381,
+    27.372,
+    27.375,
+    27.879,
+    27.596
+   ],
+   "ss8-ocpp-d": [
+    28.934,
+    28.495,
+    28.67,
+    28.628,
+    28.975,
+    28.976,
+    28.54,
+    28.478,
+    28.677
+   ],
+   "ss9-ocpp-f": [
+    27.33,
+    27.23,
+    27.727,
+    27.804,
+    27.277,
+    27.318,
+    27.232,
+    27.365,
+    27.225
+   ],
+   "ss9-ocpp-d": [
+    29.403,
+    29.359,
+    29.432,
+    29.931,
+    29.964,
+    29.438,
+    29.567,
+    29.417,
+    29.435
+   ],
+   "ss11-ocpp-f": [
+    28.927,
+    28.385,
+    28.375,
+    28.412,
+    28.386,
+    28.913,
+    28.363,
+    28.904,
+    28.914
+   ],
+   "ss11-ocpp-d": [
+    30.032,
+    29.44,
+    29.55,
+    30.002,
+    30.057,
+    29.989,
+    29.575,
+    30.029,
+    29.995
+   ],
+   "ss12-ocpp-f": [
+    27.371,
+    27.891,
+    27.397,
+    27.432,
+    27.893,
+    27.483,
+    27.397,
+    27.403,
+    27.432
+   ],
+   "ss12-ocpp-d": [
+    29.28,
+    29.282,
+    29.381,
+    29.782,
+    29.627,
+    29.583,
+    29.332,
+    29.308,
+    29.507
+   ],
+   "lsum-ocpp-f": [
+    38.049,
+    38.039,
+    38.75,
+    38.765,
+    38.081,
+    38.149,
+    38.084,
+    38.76,
+    38.757
+   ],
+   "lsum-ocpp-d": [
+    33.92,
+    34.624,
+    34.409,
+    33.917,
+    34.537,
+    34.276,
+    34.596,
+    33.993,
+    34.095
+   ],
+   "lsummxr-ocpp-f": [
+    38.084,
+    38.745,
+    38.04,
+    38.04,
+    38.079,
+    38.04,
+    38.038,
+    38.525,
+    38.732
+   ],
+   "lsummxr-ocpp-d": [
+    33.912,
+    33.916,
+    33.972,
+    34.629,
+    34.222,
+    33.986,
+    34.13,
+    33.955,
+    33.927
+   ]
+  },
+  "zitaRev": {
+   "R-d": [
+    24.074,
+    24.071,
+    23.706,
+    24.096,
+    23.698,
+    24.058,
+    24.118,
+    24.065,
+    24.066
+   ],
+   "md-ocpp-d": [
+    23.643,
+    23.194,
+    23.258,
+    23.342,
+    23.319,
+    23.602,
+    23.229,
+    23.629,
+    23.544
+   ],
+   "R-f": [
+    38.821,
+    38.789,
+    39.493,
+    39.514,
+    38.774,
+    38.923,
+    38.808,
+    38.877,
+    39.488
+   ],
+   "md-ocpp-f": [
+    22.689,
+    22.763,
+    23.143,
+    23.131,
+    22.759,
+    22.818,
+    22.716,
+    22.784,
+    22.714
+   ],
+   "def-ocpp-f": [
+    22.715,
+    22.694,
+    23.097,
+    23.138,
+    22.741,
+    23.151,
+    22.695,
+    22.733,
+    23.725
+   ],
+   "def-ocpp-d": [
+    23.183,
+    23.205,
+    23.632,
+    23.358,
+    23.605,
+    23.23,
+    23.155,
+    23.504,
+    23.61
+   ],
+   "nofam-ocpp-f": [
+    23.191,
+    22.742,
+    23.142,
+    22.726,
+    22.708,
+    22.748,
+    22.761,
+    22.725,
+    22.811
+   ],
+   "nofam-ocpp-d": [
+    23.188,
+    23.247,
+    23.326,
+    23.611,
+    23.166,
+    23.616,
+    23.605,
+    23.419,
+    23.619
+   ],
+   "ls-ocpp-f": [
+    26.748,
+    26.845,
+    26.948,
+    27.239,
+    27.23,
+    26.737,
+    27.168,
+    27.245,
+    26.846
+   ],
+   "ls-ocpp-d": [
+    26.015,
+    25.605,
+    25.498,
+    25.775,
+    25.787,
+    27.191,
+    26.003,
+    25.496,
+    25.979
+   ],
+   "fu-ocpp-f": [
+    26.809,
+    26.874,
+    27.236,
+    27.234,
+    27.26,
+    27.236,
+    26.83,
+    27.257,
+    26.75
+   ],
+   "fu-ocpp-d": [
+    26.006,
+    25.958,
+    26.034,
+    25.567,
+    25.981,
+    26.001,
+    25.49,
+    26.001,
+    25.985
+   ],
+   "fumodel-ocpp-f": [
+    26.717,
+    26.853,
+    27.261,
+    27.241,
+    27.059,
+    27.228,
+    27.257,
+    26.737,
+    27.251
+   ],
+   "fumodel-ocpp-d": [
+    26.001,
+    25.684,
+    26.012,
+    25.514,
+    25.601,
+    25.517,
+    25.996,
+    25.784,
+    26.006
+   ],
+   "cut-ocpp-f": [
+    23.109,
+    23.558,
+    22.786,
+    23.121,
+    22.755,
+    23.139,
+    22.848,
+    22.767,
+    22.789
+   ],
+   "cut-ocpp-d": [
+    23.308,
+    23.85,
+    23.422,
+    23.619,
+    23.604,
+    23.385,
+    23.612,
+    23.656,
+    23.612
+   ],
+   "ss8-ocpp-f": [
+    18.534,
+    18.844,
+    18.431,
+    18.45,
+    18.372,
+    18.404,
+    18.724,
+    18.385,
+    18.72
+   ],
+   "ss8-ocpp-d": [
+    23.82,
+    24.091,
+    23.77,
+    23.326,
+    23.794,
+    23.763,
+    23.796,
+    23.493,
+    23.378
+   ],
+   "ss9-ocpp-f": [
+    18.99,
+    19.307,
+    19.009,
+    19.005,
+    19.029,
+    19.076,
+    19.301,
+    19.101,
+    19.336
+   ],
+   "ss9-ocpp-d": [
+    26.729,
+    26.437,
+    26.248,
+    26.447,
+    26.272,
+    26.35,
+    26.738,
+    26.744,
+    26.248
+   ],
+   "ss11-ocpp-f": [
+    23.146,
+    23.158,
+    22.925,
+    22.711,
+    22.745,
+    22.85,
+    23.172,
+    23.152,
+    23.147
+   ],
+   "ss11-ocpp-d": [
+    23.822,
+    23.378,
+    23.868,
+    23.795,
+    23.399,
+    23.55,
+    23.733,
+    23.638,
+    23.456
+   ],
+   "ss12-ocpp-f": [
+    23.414,
+    23.522,
+    23.834,
+    23.382,
+    23.492,
+    23.799,
+    23.429,
+    23.417,
+    23.593
+   ],
+   "ss12-ocpp-d": [
+    24.413,
+    24.434,
+    24.616,
+    24.533,
+    24.372,
+    24.307,
+    24.151,
+    24.148,
+    24.59
+   ],
+   "lsum-ocpp-f": [
+    23.699,
+    23.752,
+    24.494,
+    24.143,
+    24.159,
+    24.092,
+    23.736,
+    23.7,
+    23.676
+   ],
+   "lsum-ocpp-d": [
+    24.779,
+    24.896,
+    25.02,
+    24.817,
+    25.118,
+    25.262,
+    25.13,
+    25.225,
+    25.216
+   ],
+   "lsummxr-ocpp-f": [
+    23.69,
+    24.179,
+    23.746,
+    23.73,
+    24.145,
+    23.707,
+    24.182,
+    23.752,
+    23.789
+   ],
+   "lsummxr-ocpp-d": [
+    25.227,
+    25.507,
+    24.989,
+    24.767,
+    24.922,
+    25.249,
+    25.206,
+    25.086,
+    25.158
+   ]
+  },
+  "virtualAnalog": {
+   "R-d": [
+    22.127,
+    22.189,
+    22.185,
+    21.862,
+    22.029,
+    21.842,
+    21.913,
+    22.269,
+    21.893
+   ],
+   "md-ocpp-d": [
+    18.597,
+    18.747,
+    18.911,
+    18.659,
+    18.572,
+    18.902,
+    18.607,
+    18.923,
+    18.558
+   ],
+   "R-f": [
+    35.417,
+    36.071,
+    35.457,
+    36.09,
+    35.42,
+    35.981,
+    35.485,
+    35.415,
+    35.439
+   ],
+   "md-ocpp-f": [
+    31.313,
+    31.342,
+    31.22,
+    31.84,
+    31.297,
+    31.228,
+    31.227,
+    31.228,
+    31.815
+   ],
+   "def-ocpp-f": [
+    31.203,
+    31.374,
+    31.8,
+    31.335,
+    31.794,
+    31.525,
+    31.222,
+    31.227,
+    31.224
+   ],
+   "def-ocpp-d": [
+    18.791,
+    18.548,
+    18.545,
+    18.586,
+    18.584,
+    18.583,
+    18.905,
+    18.898,
+    18.844
+   ],
+   "nofam-ocpp-f": [
+    31.242,
+    31.798,
+    31.222,
+    31.801,
+    31.458,
+    31.557,
+    31.248,
+    31.77,
+    31.805
+   ],
+   "nofam-ocpp-d": [
+    18.587,
+    18.974,
+    18.899,
+    18.584,
+    18.9,
+    18.646,
+    18.905,
+    18.598,
+    18.901
+   ],
+   "ls-ocpp-f": [
+    85.118,
+    83.563,
+    84.646,
+    85.114,
+    85.171,
+    83.977,
+    85.187,
+    83.999,
+    84.52
+   ],
+   "ls-ocpp-d": [
+    56.779,
+    56.78,
+    56.78,
+    56.764,
+    57.851,
+    56.801,
+    56.92,
+    57.241,
+    56.877
+   ],
+   "fu-ocpp-f": [
+    111.71,
+    110.377,
+    111.355,
+    112.531,
+    110.798,
+    110.451,
+    110.881,
+    110.616,
+    110.767
+   ],
+   "fu-ocpp-d": [
+    33.243,
+    33.04,
+    33.146,
+    33.642,
+    33.652,
+    33.208,
+    33.656,
+    33.689,
+    33.664
+   ],
+   "fumodel-ocpp-f": [
+    110.267,
+    108.173,
+    108.51,
+    108.637,
+    110.364,
+    108.812,
+    108.572,
+    110.247,
+    108.942
+   ],
+   "fumodel-ocpp-d": [
+    34.362,
+    33.765,
+    34.362,
+    34.358,
+    34.368,
+    34.382,
+    33.743,
+    33.868,
+    34.363
+   ],
+   "cut-ocpp-f": [
+    31.625,
+    31.796,
+    31.225,
+    31.471,
+    31.815,
+    31.267,
+    31.23,
+    31.837,
+    31.453
+   ],
+   "cut-ocpp-d": [
+    18.551,
+    18.577,
+    18.594,
+    18.898,
+    18.831,
+    18.652,
+    18.848,
+    18.9,
+    18.695
+   ],
+   "ss8-ocpp-f": [
+    28.59,
+    28.8,
+    29.13,
+    28.776,
+    29.172,
+    29.117,
+    28.595,
+    29.025,
+    29.119
+   ],
+   "ss8-ocpp-d": [
+    18.394,
+    18.717,
+    18.387,
+    18.719,
+    18.719,
+    18.718,
+    18.724,
+    18.756,
+    18.722
+   ],
+   "ss9-ocpp-f": [
+    30.577,
+    30.287,
+    30.058,
+    30.059,
+    30.072,
+    30.573,
+    30.269,
+    30.574,
+    30.573
+   ],
+   "ss9-ocpp-d": [
+    18.655,
+    18.331,
+    18.376,
+    18.656,
+    18.656,
+    18.332,
+    18.657,
+    18.331,
+    18.432
+   ],
+   "ss11-ocpp-f": [
+    32.083,
+    31.489,
+    31.58,
+    32.083,
+    31.912,
+    31.829,
+    31.488,
+    31.908,
+    32.079
+   ],
+   "ss11-ocpp-d": [
+    19.567,
+    19.576,
+    19.576,
+    19.241,
+    19.567,
+    19.347,
+    19.263,
+    19.578,
+    19.364
+   ],
+   "ss12-ocpp-f": [
+    32.059,
+    32.045,
+    32.081,
+    32.04,
+    32.242,
+    32.624,
+    32.668,
+    32.629,
+    32.666
+   ],
+   "ss12-ocpp-d": [
+    18.217,
+    18.294,
+    18.349,
+    18.228,
+    18.203,
+    18.296,
+    18.254,
+    18.226,
+    18.377
+   ],
+   "lsum-ocpp-f": [
+    34.278,
+    33.873,
+    33.846,
+    33.875,
+    33.96,
+    33.949,
+    34.51,
+    33.919,
+    33.871
+   ],
+   "lsum-ocpp-d": [
+    19.641,
+    19.64,
+    19.998,
+    19.986,
+    19.638,
+    19.987,
+    19.804,
+    19.697,
+    19.987
+   ],
+   "lsummxr-ocpp-f": [
+    33.845,
+    33.866,
+    34.506,
+    34.135,
+    33.912,
+    33.868,
+    33.862,
+    33.959,
+    33.914
+   ],
+   "lsummxr-ocpp-d": [
+    19.737,
+    19.989,
+    19.614,
+    20.012,
+    19.986,
+    19.637,
+    19.987,
+    19.612,
+    19.641
+   ]
+  },
+  "multibandfilter": {
+   "R-d": [
+    5.902,
+    5.899,
+    5.904,
+    5.898,
+    5.894,
+    5.898,
+    5.903,
+    5.893,
+    5.903
+   ],
+   "md-ocpp-d": [
+    5.975,
+    5.984,
+    5.981,
+    5.979,
+    5.98,
+    5.975,
+    5.982,
+    5.973,
+    5.98
+   ],
+   "R-f": [
+    8.844,
+    9.016,
+    8.87,
+    8.865,
+    8.839,
+    8.959,
+    8.84,
+    8.84,
+    8.84
+   ],
+   "md-ocpp-f": [
+    7.842,
+    7.842,
+    7.86,
+    7.854,
+    7.841,
+    7.924,
+    7.841,
+    7.841,
+    7.853
+   ],
+   "def-ocpp-f": [
+    7.841,
+    7.853,
+    7.856,
+    7.84,
+    7.841,
+    7.841,
+    7.84,
+    7.841,
+    7.845
+   ],
+   "def-ocpp-d": [
+    5.973,
+    5.974,
+    5.995,
+    5.973,
+    5.98,
+    5.974,
+    5.981,
+    5.973,
+    5.981
+   ],
+   "nofam-ocpp-f": [
+    7.841,
+    8.225,
+    7.852,
+    7.853,
+    7.939,
+    7.86,
+    7.841,
+    7.854,
+    7.839
+   ],
+   "nofam-ocpp-d": [
+    5.974,
+    5.997,
+    6.012,
+    5.972,
+    5.973,
+    5.974,
+    5.973,
+    6.028,
+    5.973
+   ],
+   "ls-ocpp-f": [
+    29.65,
+    29.642,
+    29.896,
+    29.655,
+    29.547,
+    29.65,
+    29.66,
+    29.618,
+    29.685
+   ],
+   "ls-ocpp-d": [
+    30.719,
+    30.713,
+    30.913,
+    30.615,
+    30.658,
+    30.649,
+    30.752,
+    30.642,
+    30.706
+   ],
+   "fu-ocpp-f": [
+    7.106,
+    7.101,
+    7.118,
+    7.101,
+    7.104,
+    7.102,
+    7.1,
+    7.101,
+    7.129
+   ],
+   "fu-ocpp-d": [
+    5.916,
+    6.025,
+    5.986,
+    5.915,
+    5.915,
+    5.915,
+    5.915,
+    5.913,
+    5.915
+   ],
+   "fumodel-ocpp-f": [
+    7.108,
+    7.355,
+    7.136,
+    7.242,
+    7.198,
+    7.246,
+    7.108,
+    7.107,
+    7.105
+   ],
+   "fumodel-ocpp-d": [
+    5.935,
+    5.935,
+    5.973,
+    5.933,
+    5.937,
+    5.936,
+    5.935,
+    5.935,
+    5.934
+   ],
+   "cut-ocpp-f": [
+    7.841,
+    7.842,
+    7.933,
+    7.841,
+    7.855,
+    7.841,
+    7.84,
+    7.854,
+    7.841
+   ],
+   "cut-ocpp-d": [
+    5.973,
+    5.982,
+    5.975,
+    5.973,
+    5.973,
+    6.093,
+    5.972,
+    5.973,
+    5.98
+   ],
+   "ss8-ocpp-f": [
+    7.303,
+    7.303,
+    7.319,
+    7.301,
+    7.302,
+    7.301,
+    7.301,
+    7.303,
+    7.302
+   ],
+   "ss8-ocpp-d": [
+    6.06,
+    6.046,
+    6.065,
+    6.045,
+    6.051,
+    6.044,
+    6.045,
+    6.045,
+    6.044
+   ],
+   "ss9-ocpp-f": [
+    7.297,
+    7.307,
+    7.312,
+    7.293,
+    7.299,
+    7.296,
+    7.552,
+    7.294,
+    7.296
+   ],
+   "ss9-ocpp-d": [
+    6.056,
+    6.055,
+    6.072,
+    6.045,
+    6.046,
+    6.056,
+    6.047,
+    6.045,
+    6.046
+   ],
+   "ss11-ocpp-f": [
+    7.743,
+    7.89,
+    7.759,
+    7.741,
+    7.744,
+    7.744,
+    7.742,
+    7.742,
+    7.741
+   ],
+   "ss11-ocpp-d": [
+    6.064,
+    6.051,
+    6.084,
+    6.059,
+    6.053,
+    6.175,
+    6.051,
+    6.05,
+    6.059
+   ],
+   "ss12-ocpp-f": [
+    7.174,
+    7.178,
+    7.194,
+    7.178,
+    7.175,
+    7.257,
+    7.174,
+    7.175,
+    7.176
+   ],
+   "ss12-ocpp-d": [
+    6.07,
+    6.077,
+    6.115,
+    6.076,
+    6.067,
+    6.069,
+    6.076,
+    6.068,
+    6.069
+   ],
+   "lsum-ocpp-f": [
+    7.84,
+    7.841,
+    7.841,
+    7.84,
+    7.854,
+    7.841,
+    7.84,
+    7.854,
+    7.854
+   ],
+   "lsum-ocpp-d": [
+    6.09,
+    5.979,
+    6.184,
+    5.98,
+    5.973,
+    5.981,
+    5.98,
+    5.972,
+    6.092
+   ],
+   "lsummxr-ocpp-f": [
+    7.841,
+    7.855,
+    7.844,
+    7.854,
+    7.854,
+    7.855,
+    7.841,
+    7.839,
+    7.84
+   ],
+   "lsummxr-ocpp-d": [
+    5.975,
+    5.977,
+    5.981,
+    5.973,
+    5.975,
+    5.974,
+    5.972,
+    5.971,
+    5.984
+   ]
+  },
+  "parametric_eq": {
+   "R-d": [
+    284.06,
+    284.611,
+    281.694,
+    282.153,
+    281.938,
+    282.633,
+    282.459,
+    282.759,
+    284.858
+   ],
+   "md-ocpp-d": [
+    250.106,
+    249.881,
+    249.696,
+    252.598,
+    252.032,
+    253.957,
+    251.169,
+    251.493,
+    250.914
+   ],
+   "R-f": [
+    246.662,
+    243.377,
+    244.73,
+    247.267,
+    243.997,
+    245.92,
+    245.295,
+    244.498,
+    246.74
+   ],
+   "md-ocpp-f": [
+    214.503,
+    214.241,
+    214.456,
+    214.5,
+    214.292,
+    214.432,
+    217.354,
+    214.686,
+    215.497
+   ],
+   "def-ocpp-f": [
+    217.049,
+    214.506,
+    214.598,
+    214.612,
+    215.85,
+    214.734,
+    215.997,
+    214.575,
+    216.239
+   ],
+   "def-ocpp-d": [
+    249.874,
+    254.017,
+    250.104,
+    251.111,
+    251.072,
+    250.811,
+    253.87,
+    250.876,
+    251.859
+   ],
+   "nofam-ocpp-f": [
+    214.589,
+    215.402,
+    215.415,
+    214.855,
+    214.594,
+    214.458,
+    214.773,
+    214.594,
+    214.746
+   ],
+   "nofam-ocpp-d": [
+    249.941,
+    251.927,
+    253.312,
+    251.375,
+    252.362,
+    253.524,
+    252.618,
+    252.36,
+    251.146
+   ],
+   "ls-ocpp-f": [
+    351.621,
+    351.496,
+    351.214,
+    351.392,
+    351.386,
+    351.464,
+    351.049,
+    351.383,
+    351.399
+   ],
+   "ls-ocpp-d": [
+    360.31,
+    360.469,
+    359.989,
+    359.956,
+    360.529,
+    360.391,
+    359.983,
+    360.426,
+    360.717
+   ],
+   "fu-ocpp-f": [
+    137.891,
+    136.075,
+    136.649,
+    135.914,
+    136.486,
+    136.873,
+    137.406,
+    137.909,
+    136.85
+   ],
+   "fu-ocpp-d": [
+    140.909,
+    140.976,
+    140.767,
+    140.962,
+    140.902,
+    140.859,
+    140.858,
+    140.913,
+    140.907
+   ],
+   "fumodel-ocpp-f": [
+    167.521,
+    168.404,
+    168.383,
+    169.322,
+    169.375,
+    167.778,
+    169.336,
+    169.331,
+    169.297
+   ],
+   "fumodel-ocpp-d": [
+    171.243,
+    171.487,
+    171.514,
+    171.493,
+    171.531,
+    171.092,
+    171.544,
+    171.503,
+    171.464
+   ],
+   "cut-ocpp-f": [
+    145.377,
+    145.767,
+    143.496,
+    144.377,
+    145.087,
+    145.769,
+    144.876,
+    145.73,
+    143.844
+   ],
+   "cut-ocpp-d": [
+    156.625,
+    157.152,
+    157.654,
+    158.478,
+    157.986,
+    157.734,
+    158.466,
+    158.196,
+    157.931
+   ],
+   "ss8-ocpp-f": [
+    187.158,
+    186.617,
+    186.688,
+    186.362,
+    186.82,
+    186.13,
+    187.615,
+    187.752,
+    186.575
+   ],
+   "ss8-ocpp-d": [
+    200.113,
+    199.372,
+    201.202,
+    200.561,
+    200.402,
+    200.97,
+    201.042,
+    201.505,
+    201.494
+   ],
+   "ss9-ocpp-f": [
+    181.047,
+    180.95,
+    181.91,
+    181.112,
+    184.155,
+    182.93,
+    182.931,
+    183.2,
+    182.735
+   ],
+   "ss9-ocpp-d": [
+    199.579,
+    199.541,
+    199.49,
+    201.012,
+    201.716,
+    201.893,
+    201.955,
+    199.379,
+    201.948
+   ],
+   "ss11-ocpp-f": [
+    214.627,
+    214.742,
+    214.792,
+    215.684,
+    217.496,
+    215.447,
+    215.846,
+    214.723,
+    215.184
+   ],
+   "ss11-ocpp-d": [
+    244.867,
+    246.393,
+    245.969,
+    245.982,
+    248.902,
+    244.971,
+    249.2,
+    246.093,
+    246.418
+   ],
+   "ss12-ocpp-f": [
+    182.736,
+    184.002,
+    184.021,
+    183.277,
+    184.087,
+    183.283,
+    182.902,
+    183.616,
+    182.821
+   ],
+   "ss12-ocpp-d": [
+    193.324,
+    194.816,
+    194.01,
+    193.563,
+    194.378,
+    195.144,
+    195.464,
+    193.942,
+    196.721
+   ],
+   "lsum-ocpp-f": [
+    216.102,
+    215.815,
+    218.298,
+    216.108,
+    215.729,
+    216.546,
+    215.703,
+    215.782,
+    216.08
+   ],
+   "lsum-ocpp-d": [
+    248.773,
+    249.236,
+    250.131,
+    248.938,
+    250.157,
+    250.522,
+    250.01,
+    251.116,
+    251.171
+   ],
+   "lsummxr-ocpp-f": [
+    215.893,
+    216.796,
+    218.516,
+    217.548,
+    215.431,
+    216.211,
+    216.412,
+    215.604,
+    215.597
+   ],
+   "lsummxr-ocpp-d": [
+    247.969,
+    250.628,
+    249.03,
+    251.442,
+    248.608,
+    250.044,
+    250.007,
+    249.638,
+    253.174
+   ]
+  }
+ },
+ "nonfinite": {},
+ "cxx_times": {},
+ "check": {
+  "2dKirchhoffThinPlate md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate def-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate nofam-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ls-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate fu-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate fumodel-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ss8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ss9-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ss11-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ss12-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -100.8,
+   "peak": 1.0,
+   "onset": null
+  },
+  "2dKirchhoffThinPlate lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -100.8,
+   "peak": 1.0,
+   "onset": null
+  },
+  "2dKirchhoffThinPlate lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString md-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString md-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString def-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString def-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString nofam-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -26.9,
+   "peak": 0.8783004283905029,
+   "onset": 931,
+   "vs_double_db": -22.5,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString ls-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -26.9,
+   "peak": 0.8783004283905029,
+   "onset": 931,
+   "vs_double_db": -22.5,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString fu-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -26.9,
+   "peak": 0.8783004283905029,
+   "onset": 931,
+   "vs_double_db": -22.5,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString fumodel-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -26.9,
+   "peak": 0.8783004283905029,
+   "onset": 931,
+   "vs_double_db": -22.5,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString fumodel-ocpp-d": {
+   "verdict": "close",
+   "err_db": -173.5,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString cut-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString cut-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString ss8-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString ss8-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString ss9-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString ss9-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString ss11-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString ss11-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString ss12-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString ss12-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString lsum-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString lsum-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString lsummxr-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString lsummxr-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "dx7 md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 def-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 nofam-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 ls-ocpp-f": {
+   "verdict": "close",
+   "err_db": -126.4,
+   "peak": 1.00003182888031,
+   "onset": null
+  },
+  "dx7 ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 fu-ocpp-f": {
+   "verdict": "close",
+   "err_db": -126.4,
+   "peak": 1.00003182888031,
+   "onset": null
+  },
+  "dx7 fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 fumodel-ocpp-f": {
+   "verdict": "close",
+   "err_db": -126.4,
+   "peak": 1.00003182888031,
+   "onset": null
+  },
+  "dx7 fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 ss8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 ss9-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 ss11-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 ss12-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -144.5,
+   "peak": 1.00003182888031,
+   "onset": null
+  },
+  "dx7 lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -144.5,
+   "peak": 1.00003182888031,
+   "onset": null
+  },
+  "dx7 lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT def-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT nofam-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT ls-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT fu-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT fumodel-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT ss8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT ss9-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT ss11-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT ss12-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT lsum-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT lsummxr-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell def-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell nofam-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell ls-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell fu-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell fumodel-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell ss8-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell ss9-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell ss11-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell ss12-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -115.5,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -115.5,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder def-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder nofam-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder ls-ocpp-f": {
+   "verdict": "close",
+   "err_db": -89.8,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder fu-ocpp-f": {
+   "verdict": "close",
+   "err_db": -89.8,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder fumodel-ocpp-f": {
+   "verdict": "close",
+   "err_db": -89.8,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder ss8-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder ss9-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder ss11-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder ss12-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -135.6,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -135.6,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo def-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo nofam-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo ls-ocpp-f": {
+   "verdict": "close",
+   "err_db": -92.0,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo fu-ocpp-f": {
+   "verdict": "close",
+   "err_db": -92.0,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo fumodel-ocpp-f": {
+   "verdict": "close",
+   "err_db": -92.0,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo ss8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo ss9-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo ss11-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo ss12-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -131.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -131.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 def-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 nofam-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 ls-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 fu-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 fumodel-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 ss8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 ss9-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 ss11-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 ss12-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 lsum-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 lsummxr-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev def-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev nofam-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev ls-ocpp-f": {
+   "verdict": "close",
+   "err_db": -87.8,
+   "peak": 0.14805321395397186,
+   "onset": null
+  },
+  "zitaRev ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev fu-ocpp-f": {
+   "verdict": "close",
+   "err_db": -87.8,
+   "peak": 0.14805321395397186,
+   "onset": null
+  },
+  "zitaRev fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev fumodel-ocpp-f": {
+   "verdict": "close",
+   "err_db": -87.8,
+   "peak": 0.14805321395397186,
+   "onset": null
+  },
+  "zitaRev fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev ss8-ocpp-f": {
+   "verdict": "close",
+   "err_db": -138.5,
+   "peak": 0.14805321395397186,
+   "onset": null
+  },
+  "zitaRev ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev ss9-ocpp-f": {
+   "verdict": "close",
+   "err_db": -136.8,
+   "peak": 0.14805321395397186,
+   "onset": null
+  },
+  "zitaRev ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev ss11-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev ss12-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -133.9,
+   "peak": 0.14805321395397186,
+   "onset": null
+  },
+  "zitaRev lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -133.9,
+   "peak": 0.14805321395397186,
+   "onset": null
+  },
+  "zitaRev lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog def-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog nofam-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ls-ocpp-f": {
+   "verdict": "close",
+   "err_db": -11.0,
+   "peak": 0.09497442841529846,
+   "onset": 1034,
+   "vs_double_db": -15.5,
+   "ref_vs_double_db": -18.7,
+   "why": "-15.5 dB from R in double, R in single -18.7 dB"
+  },
+  "virtualAnalog ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog fu-ocpp-f": {
+   "verdict": "close",
+   "err_db": -11.0,
+   "peak": 0.09497442841529846,
+   "onset": 1034,
+   "vs_double_db": -15.5,
+   "ref_vs_double_db": -18.7,
+   "why": "-15.5 dB from R in double, R in single -18.7 dB"
+  },
+  "virtualAnalog fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog fumodel-ocpp-f": {
+   "verdict": "close",
+   "err_db": -11.0,
+   "peak": 0.09497442841529846,
+   "onset": 1034,
+   "vs_double_db": -15.5,
+   "ref_vs_double_db": -18.7,
+   "why": "-15.5 dB from R in double, R in single -18.7 dB"
+  },
+  "virtualAnalog fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ss8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ss9-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ss11-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ss12-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -142.1,
+   "peak": 0.09497442841529846,
+   "onset": null
+  },
+  "virtualAnalog lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -142.1,
+   "peak": 0.09497442841529846,
+   "onset": null
+  },
+  "virtualAnalog lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -112.5,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter def-ocpp-f": {
+   "verdict": "close",
+   "err_db": -112.5,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter def-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter nofam-ocpp-f": {
+   "verdict": "close",
+   "err_db": -112.5,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter nofam-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter ls-ocpp-f": {
+   "verdict": "close",
+   "err_db": -84.0,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter fu-ocpp-f": {
+   "verdict": "close",
+   "err_db": -114.4,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter fumodel-ocpp-f": {
+   "verdict": "close",
+   "err_db": -114.4,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -112.5,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter ss8-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter ss8-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter ss9-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter ss9-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter ss11-ocpp-f": {
+   "verdict": "close",
+   "err_db": -112.5,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter ss11-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter ss12-ocpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter ss12-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -112.5,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter lsum-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -112.5,
+   "peak": 1.000011682510376,
+   "onset": null
+  },
+  "multibandfilter lsummxr-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq md-ocpp-d": {
+   "verdict": "close",
+   "err_db": -178.8,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -83.5,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq def-ocpp-f": {
+   "verdict": "close",
+   "err_db": -83.5,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq def-ocpp-d": {
+   "verdict": "close",
+   "err_db": -178.8,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq nofam-ocpp-f": {
+   "verdict": "close",
+   "err_db": -83.5,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq nofam-ocpp-d": {
+   "verdict": "close",
+   "err_db": -178.8,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq ls-ocpp-f": {
+   "verdict": "close",
+   "err_db": -89.1,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq ls-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq fu-ocpp-f": {
+   "verdict": "close",
+   "err_db": -136.7,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq fu-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq fumodel-ocpp-f": {
+   "verdict": "close",
+   "err_db": -136.7,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq fumodel-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -83.5,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq cut-ocpp-d": {
+   "verdict": "close",
+   "err_db": -178.8,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq ss8-ocpp-f": {
+   "verdict": "close",
+   "err_db": -83.5,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq ss8-ocpp-d": {
+   "verdict": "close",
+   "err_db": -178.8,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq ss9-ocpp-f": {
+   "verdict": "close",
+   "err_db": -83.5,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq ss9-ocpp-d": {
+   "verdict": "close",
+   "err_db": -178.8,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq ss11-ocpp-f": {
+   "verdict": "close",
+   "err_db": -83.5,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq ss11-ocpp-d": {
+   "verdict": "close",
+   "err_db": -178.8,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq ss12-ocpp-f": {
+   "verdict": "close",
+   "err_db": -83.5,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq ss12-ocpp-d": {
+   "verdict": "close",
+   "err_db": -178.8,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq lsum-ocpp-f": {
+   "verdict": "close",
+   "err_db": -79.8,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq lsum-ocpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq lsummxr-ocpp-f": {
+   "verdict": "close",
+   "err_db": -79.8,
+   "peak": 0.20359615981578827,
+   "onset": null
+  },
+  "parametric_eq lsummxr-ocpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  }
+ }
+}

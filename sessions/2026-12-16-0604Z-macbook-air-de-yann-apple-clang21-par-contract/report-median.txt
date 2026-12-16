@@ -1,0 +1,71 @@
+2026-12-16T06:04:26+00:00 - Apple M1, 8 cpus - Apple clang version 21.0.0 (clang-2100.1.1.101)
+reference R : FAUST Version 2.97.0 ; Source commit: bbf112ac0 - cpp - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+def : FAUST Version 2.96.1 ; Source commit: bc69842be - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+nofam : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -nofam - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+ls : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -ls - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+fu : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -ls-fuse - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+fumodel : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -ls-fuse -ls-sched model - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+cut : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -cut - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+ss8 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -ss 8 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+ss9 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -ss 9 -ls-R 32 -ls-U 4 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+ss11 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -ss 11 -ls-R 32 -ls-U 4 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+ss12 : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -ss 12 -ls-R 32 -ls-U 8 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+lsum : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -lsum - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+lsummxr : FAUST Version 2.96.1 ; Source commit: bc69842be - faust -lsum -mxr - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+9 rounds, the median ; every time / R of its precision
+
+== ocpp-f   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp          def        nofam           ls           fu      fumodel          cut          ss8          ss9         ss11         ss12         lsum      lsummxr
+2dKirchhoffThinPlate           0.89         0.89     0.89 (=)         1.16         1.15         1.16         0.89         0.96         1.01         0.91         0.89         1.54     1.54 (=)
+StiffString                  0.62 !       0.62 !       1.01 !       1.54 !       1.14 !       1.41 !       0.62 !       0.62 !       0.62 !       0.62 !       0.62 !       1.32 !   1.32 (=) !
+dx7                            1.06         1.06     1.06 (=)         2.00         2.15         2.05         1.06         0.99         0.93         1.09         1.06         1.05     1.05 (=)
+FFT                            0.98         0.98     0.98 (=)         1.02         1.38         1.05         0.98         0.82         0.83         0.91         0.84         0.98     0.98 (=)
+englishBell                    0.24         0.24         0.40         1.76         0.86         0.85         0.24         0.24         0.25         0.24         0.24         0.76     0.76 (=)
+vocoder                      0.17 ?       0.17 ?         0.33         2.49         0.85         0.85       0.17 ?       0.17 ?       0.17 ?       0.17 ?       0.18 ?         0.38     0.38 (=)
+oneSourceToStereo              0.95         0.95     0.95 (=)     164.24 ?      89.11 ?      93.29 ?         0.95         0.93         0.96         0.96         0.96         1.18     1.18 (=)
+karplus32                      0.89         0.89     0.89 (=)         0.73         0.59         0.59         0.63         0.86         0.86         0.89         0.86         1.18     1.18 (=)
+zitaRev                        0.60         0.59     0.59 (=)         0.66     0.66 (=)     0.66 (=)         0.60         0.52         0.56         0.60         0.61         0.62     0.62 (=)
+virtualAnalog                  0.87         0.87     0.87 (=)         2.36         3.07         3.04         0.87         0.81         0.79         0.86         0.90         0.94     0.94 (=)
+multibandfilter                0.65         0.65     0.65 (=)         3.36         0.78         0.67         0.65         0.65         0.65         0.81         0.81         0.65     0.65 (=)
+parametric_eq                  0.87         0.87     0.87 (=)         1.58         0.60         0.75         0.62         0.77         0.86         0.88         0.75         0.87     0.87 (=)
+geometric mean                 0.65         0.65         0.75         2.24         1.51         1.51         0.62         0.62         0.64         0.66         0.65         0.90         0.90
+
+== ocpp-d   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp          def        nofam           ls           fu      fumodel          cut          ss8          ss9         ss11         ss12         lsum      lsummxr
+2dKirchhoffThinPlate           0.80         0.80     0.80 (=)         0.99         0.98         1.04         0.80         0.81         0.83         0.83         0.81         1.43     1.43 (=)
+StiffString                    1.01         1.01         0.96         1.55         1.31         1.30         1.01         1.01         1.01         1.01         1.01         1.56     1.56 (=)
+dx7                            1.04         1.04     1.04 (=)         1.77         1.91         1.71         1.04         1.02         0.97         1.07         1.05         1.04     1.04 (=)
+FFT                            0.90         0.90     0.90 (=)         1.06         1.22         0.98         0.90         0.85         0.85         0.89         0.85         0.91     0.91 (=)
+englishBell                    0.42         0.42         0.37         1.59         0.78         0.78         0.42         0.34         0.42         0.41         0.35         0.66     0.66 (=)
+vocoder                        0.32         0.32         0.32         2.44         0.87         0.87         0.32         0.30         0.30         0.30         0.30         0.32     0.32 (=)
+oneSourceToStereo              1.00         1.00     1.00 (=)      91.91 ?      42.10 ?      44.92 ?         1.00         1.01         1.01         1.00         1.00         1.46     1.46 (=)
+karplus32                      1.03         1.04     1.04 (=)         0.88         0.76         0.74         0.73         1.01         1.03         1.04         1.02         1.18     1.18 (=)
+zitaRev                        0.97         0.97     0.97 (=)         1.10     1.10 (=)     1.10 (=)         0.97         1.03         1.02         0.98         1.02         1.06     1.06 (=)
+virtualAnalog                  0.86         0.86     0.86 (=)         2.88         1.65         1.71         0.86         0.85         0.83         0.89         0.85         0.88     0.88 (=)
+multibandfilter                0.99         0.99     0.99 (=)       5.16 ?         1.00         1.00         1.00         0.99         0.99         0.99         1.01         0.99     0.99 (=)
+parametric_eq                  0.89         0.88     0.88 (=)         1.27         0.54         0.66         0.56         0.71         0.72         0.87         0.70         0.88     0.88 (=)
+geometric mean                 0.81         0.81         0.80         2.27         1.42         1.41         0.76         0.77         0.78         0.81         0.78         0.96         0.96
+
+above 1.05 : 2dKirchhoffThinPlate fu-ocpp-f 1.15, 2dKirchhoffThinPlate fumodel-ocpp-f 1.16, 2dKirchhoffThinPlate ls-ocpp-f 1.16, 2dKirchhoffThinPlate lsum-ocpp-d 1.43, 2dKirchhoffThinPlate lsum-ocpp-f 1.54, 2dKirchhoffThinPlate lsummxr-ocpp-d 1.43, 2dKirchhoffThinPlate lsummxr-ocpp-f 1.54, FFT fu-ocpp-d 1.22, FFT fu-ocpp-f 1.38, FFT ls-ocpp-d 1.06, StiffString fu-ocpp-d 1.31, StiffString fu-ocpp-f 1.14, StiffString fumodel-ocpp-d 1.30, StiffString fumodel-ocpp-f 1.41, StiffString ls-ocpp-d 1.55, StiffString ls-ocpp-f 1.54, StiffString lsum-ocpp-d 1.56, StiffString lsum-ocpp-f 1.32, StiffString lsummxr-ocpp-d 1.56, StiffString lsummxr-ocpp-f 1.32, dx7 cut-ocpp-f 1.06, dx7 def-ocpp-f 1.06, dx7 fu-ocpp-d 1.91, dx7 fu-ocpp-f 2.15, dx7 fumodel-ocpp-d 1.71, dx7 fumodel-ocpp-f 2.05, dx7 ls-ocpp-d 1.77, dx7 ls-ocpp-f 2.00, dx7 nofam-ocpp-f 1.06, dx7 ss11-ocpp-d 1.07, dx7 ss11-ocpp-f 1.09, dx7 ss12-ocpp-d 1.05, dx7 ss12-ocpp-f 1.06, englishBell ls-ocpp-d 1.59, englishBell ls-ocpp-f 1.76, karplus32 lsum-ocpp-d 1.18, karplus32 lsum-ocpp-f 1.18, karplus32 lsummxr-ocpp-d 1.18, karplus32 lsummxr-ocpp-f 1.18, multibandfilter ls-ocpp-d 5.16, multibandfilter ls-ocpp-f 3.36, oneSourceToStereo fu-ocpp-d 42.10, oneSourceToStereo fu-ocpp-f 89.11, oneSourceToStereo fumodel-ocpp-d 44.92, oneSourceToStereo fumodel-ocpp-f 93.29, oneSourceToStereo ls-ocpp-d 91.91, oneSourceToStereo ls-ocpp-f 164.24, oneSourceToStereo lsum-ocpp-d 1.46, oneSourceToStereo lsum-ocpp-f 1.18, oneSourceToStereo lsummxr-ocpp-d 1.46, oneSourceToStereo lsummxr-ocpp-f 1.18, parametric_eq ls-ocpp-d 1.27, parametric_eq ls-ocpp-f 1.58, virtualAnalog fu-ocpp-d 1.65, virtualAnalog fu-ocpp-f 3.07, virtualAnalog fumodel-ocpp-d 1.71, virtualAnalog fumodel-ocpp-f 3.04, virtualAnalog ls-ocpp-d 2.88, virtualAnalog ls-ocpp-f 2.36, vocoder ls-ocpp-d 2.44, vocoder ls-ocpp-f 2.49, zitaRev fu-ocpp-d 1.10, zitaRev fumodel-ocpp-d 1.10, zitaRev ls-ocpp-d 1.10, zitaRev lsum-ocpp-d 1.06, zitaRev lsummxr-ocpp-d 1.06
+noise, the gap between the two best rounds : median 0.0 %, 90th percentile 0.6 %
+suspect times (below 1/5 or above 5 times R) : multibandfilter ls-ocpp-d 5.16, oneSourceToStereo fu-ocpp-d 42.10, oneSourceToStereo fu-ocpp-f 89.11, oneSourceToStereo fumodel-ocpp-d 44.92, oneSourceToStereo fumodel-ocpp-f 93.29, oneSourceToStereo ls-ocpp-d 91.91, oneSourceToStereo ls-ocpp-f 164.24, vocoder cut-ocpp-f 0.17, vocoder def-ocpp-f 0.17, vocoder md-ocpp-f 0.17, vocoder ss11-ocpp-f 0.17, vocoder ss12-ocpp-f 0.18, vocoder ss8-ocpp-f 0.17, vocoder ss9-ocpp-f 0.17
+
+check : 48000 frames of every variant against R of its precision, close at most -60 dB under the peak of R : 105 close, 13 divergent, 194 identical
+  the largest error of a close variant in double precision : -149.4 dB (StiffString ss9-ocpp-d)
+  the largest error of a close variant in single precision : -79.8 dB (parametric_eq lsummxr-ocpp-f)
+  virtualAnalog fu-ocpp-f : close by the double precision, -11 dB from R in single precision from frame 1034, -15.5 dB from R in double, R in single -18.7 dB
+  virtualAnalog fumodel-ocpp-f : close by the double precision, -11 dB from R in single precision from frame 1034, -15.5 dB from R in double, R in single -18.7 dB
+  virtualAnalog ls-ocpp-f : close by the double precision, -11 dB from R in single precision from frame 1034, -15.5 dB from R in double, R in single -18.7 dB
+  StiffString cut-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString def-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString fu-ocpp-f : divergent, -26.9 dB, from frame 931
+  StiffString fumodel-ocpp-f : divergent, -26.9 dB, from frame 931
+  StiffString ls-ocpp-f : divergent, -26.9 dB, from frame 931
+  StiffString lsum-ocpp-f : divergent, -20.6 dB, from frame 616
+  StiffString lsummxr-ocpp-f : divergent, -20.6 dB, from frame 616
+  StiffString md-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString nofam-ocpp-f : divergent, -26.9 dB, from frame 931
+  StiffString ss11-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString ss12-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString ss8-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString ss9-ocpp-f : divergent, -20.6 dB, from frame 615
