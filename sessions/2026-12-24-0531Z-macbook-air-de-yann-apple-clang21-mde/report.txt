@@ -1,0 +1,82 @@
+2026-12-24T05:31:26+00:00 - Apple M1, 8 cpus - Apple clang version 21.0.0 (clang-2100.1.1.101)
+reference R : FAUST Version 2.97.0 ; Source commit: bbf112ac0 - cpp - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+mde : FAUST Version 2.97.0 ; Source commit: 39f04f465 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+cut : FAUST Version 2.97.0 ; Source commit: 39f04f465 - faust -cut - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+spectral : FAUST Version 2.97.0 ; Source commit: 4bba8981f - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+9 rounds, the minimum ; every time / R of its precision
+
+== cpp-f
+program                         mde          cut     spectral
+2dKirchhoffThinPlate           0.99     0.99 (=)     0.99 (=)
+StiffString                    1.00     1.00 (=)     1.00 (=)
+dx7                            1.00     1.00 (=)     1.00 (=)
+FFT                            1.00     1.00 (=)     1.00 (=)
+englishBell                    1.00     1.00 (=)     1.00 (=)
+vocoder                        1.00     1.00 (=)     1.00 (=)
+oneSourceToStereo              1.00     1.00 (=)     1.00 (=)
+karplus32                      1.00     1.00 (=)     1.00 (=)
+zitaRev                        1.00     1.00 (=)     1.00 (=)
+virtualAnalog                  0.99     0.99 (=)     0.99 (=)
+multibandfilter                1.00     1.00 (=)     1.00 (=)
+parametric_eq                  1.00     1.00 (=)     1.00 (=)
+geometric mean                 1.00         1.00         1.00
+
+== cpp-d
+program                         mde          cut     spectral
+2dKirchhoffThinPlate           1.00     1.00 (=)     1.00 (=)
+StiffString                    1.00     1.00 (=)     1.00 (=)
+dx7                            1.00     1.00 (=)     1.00 (=)
+FFT                            1.00     1.00 (=)     1.00 (=)
+englishBell                    1.00     1.00 (=)     1.00 (=)
+vocoder                        1.00     1.00 (=)     1.00 (=)
+oneSourceToStereo              1.00     1.00 (=)     1.00 (=)
+karplus32                      1.00     1.00 (=)     1.00 (=)
+zitaRev                        1.00     1.00 (=)     1.00 (=)
+virtualAnalog                  0.99     0.99 (=)     0.99 (=)
+multibandfilter                0.99     0.99 (=)     0.99 (=)
+parametric_eq                  1.00     1.00 (=)     1.00 (=)
+geometric mean                 1.00         1.00         1.00
+
+== ocpp-f   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp          mde          cut     spectral
+2dKirchhoffThinPlate           0.88         0.88     0.88 (=)     0.88 (=)
+StiffString                  0.62 !       0.62 !   0.62 (=) !   0.62 (=) !
+dx7                            1.06         1.06         1.06         1.06
+FFT                            0.98         0.99         0.98         0.99
+englishBell                    0.24         0.24         0.24         0.24
+vocoder                      0.17 ?       0.17 ?   0.17 (=) ?   0.17 (=) ?
+oneSourceToStereo              0.95         0.95     0.95 (=)     0.95 (=)
+karplus32                      0.91         0.91         0.63         0.91
+zitaRev                        0.59         0.59     0.59 (=)     0.59 (=)
+virtualAnalog                  0.87         0.87     0.87 (=)     0.87 (=)
+multibandfilter                0.65         0.65     0.65 (=)     0.65 (=)
+parametric_eq                  0.88         0.88         0.60         0.88
+geometric mean                 0.65         0.66         0.61         0.66
+
+== ocpp-d   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp          mde          cut     spectral
+2dKirchhoffThinPlate           0.80         0.80     0.80 (=)     0.80 (=)
+StiffString                    1.01         1.01     1.01 (=)     1.01 (=)
+dx7                            1.04         1.04         1.04         1.04
+FFT                            0.91         0.90         0.90         0.90
+englishBell                    0.42         0.42         0.42         0.42
+vocoder                        0.33         0.32     0.32 (=)     0.32 (=)
+oneSourceToStereo              1.00         1.00     1.00 (=)     1.00 (=)
+karplus32                      1.03         1.03         0.72         1.03
+zitaRev                        0.97         0.97     0.97 (=)     0.97 (=)
+virtualAnalog                  0.86         0.86     0.86 (=)     0.86 (=)
+multibandfilter                0.99         0.99     0.99 (=)     0.99 (=)
+parametric_eq                  0.89         0.89         0.55         0.89
+geometric mean                 0.81         0.81         0.75         0.81
+
+above 1.05 : dx7 cut-ocpp-f 1.06, dx7 mde-ocpp-f 1.06, dx7 spectral-ocpp-f 1.06
+noise, the gap between the two best rounds : median 0.0 %, 90th percentile 0.1 %
+suspect times (below 1/5 or above 5 times R) : vocoder cut-ocpp-f 0.17, vocoder md-ocpp-f 0.17, vocoder mde-ocpp-f 0.17, vocoder spectral-ocpp-f 0.17
+
+check : 48000 frames of every variant against R of its precision, close at most -60 dB under the peak of R : 34 close, 4 divergent, 130 identical
+  the largest error of a close variant in double precision : -149.4 dB (StiffString spectral-ocpp-d)
+  the largest error of a close variant in single precision : -80.1 dB (parametric_eq spectral-ocpp-f)
+  StiffString cut-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString md-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString mde-ocpp-f : divergent, -20.6 dB, from frame 615
+  StiffString spectral-ocpp-f : divergent, -20.6 dB, from frame 615

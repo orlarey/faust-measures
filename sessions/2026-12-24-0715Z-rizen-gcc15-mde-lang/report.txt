@@ -1,0 +1,181 @@
+2026-12-24T07:15:26+00:00 - AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 cpus - g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+reference R : FAUST Version 2.97.0 ; Source commit: bbf112ac0 - cpp - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+mde : FAUST Version 2.97.0 ; Source commit: 39f04f465 - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+cut : FAUST Version 2.97.0 ; Source commit: 39f04f465 - faust -cut - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+spectral : FAUST Version 2.97.0 ; Source commit: 4bba8981f - -O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h
+9 rounds, the minimum ; every time / R of its precision
+
+== cpp-f
+program                         mde          cut     spectral
+sine                           1.00     1.00 (=)     1.00 (=)
+fm_pad                         1.00     1.00 (=)     1.00 (=)
+additive64                     1.00     1.00 (=)     1.00 (=)
+noise                          1.00     1.00 (=)     1.00 (=)
+tanh_drive                     1.00     1.00 (=)     1.00 (=)
+biquad8                        1.00     1.00 (=)     1.00 (=)
+peq10                          1.00     1.00 (=)     1.00 (=)
+svf_mod                        1.00     1.00 (=)     1.00 (=)
+fir32c                         1.00     1.00 (=)     1.00 (=)
+hoa_decoder_x                  1.00     1.00 (=)     1.00 (=)
+mixer16_x                      1.00     1.00 (=)     1.00 (=)
+freeverb                       1.00     1.00 (=)     1.00 (=)
+fdn8                           1.00     1.00 (=)     1.00 (=)
+diffuser32                     1.00     1.00 (=)     1.00 (=)
+zita_rev                       1.00     1.00 (=)     1.00 (=)
+clarinet                       1.00     1.00 (=)     1.00 (=)
+violin                         1.00     1.00 (=)     1.00 (=)
+frenchbell                     1.00     1.00 (=)     1.00 (=)
+crybaby                        1.00     1.00 (=)     1.00 (=)
+moog_vcf                       1.00     1.00 (=)     1.00 (=)
+compressor                     1.00     1.00 (=)     1.00 (=)
+distortion                     1.00     1.00 (=)     1.00 (=)
+phaser                         1.00     1.00 (=)     1.00 (=)
+flanger                        1.00     1.00 (=)     1.00 (=)
+pitch_shifter                  1.00     1.00 (=)     1.00 (=)
+dattorro                       1.00     1.00 (=)     1.00 (=)
+karplus                        1.00     1.00 (=)     1.00 (=)
+bubble                         1.00     1.00 (=)     1.00 (=)
+virtual_analog                 1.00     1.00 (=)     1.00 (=)
+diode_ladder                   1.00     1.00 (=)     1.00 (=)
+filter_bank                    1.00     1.00 (=)     1.00 (=)
+noise_gate                     1.00     1.00 (=)     1.00 (=)
+exciter                        1.00     1.00 (=)     1.00 (=)
+autopan                        1.00     1.00 (=)     1.00 (=)
+greyhole                       1.00     1.00 (=)     1.00 (=)
+tapiir                         1.00     1.00 (=)     1.00 (=)
+hoa_octo                       1.00     1.00 (=)     1.00 (=)
+flute                          1.00     1.00 (=)     1.00 (=)
+geometric mean                 1.00         1.00         1.00
+
+== cpp-d
+program                         mde          cut     spectral
+sine                           1.00     1.00 (=)     1.00 (=)
+fm_pad                         1.00     1.00 (=)     1.00 (=)
+additive64                     1.00     1.00 (=)     1.00 (=)
+noise                          1.00     1.00 (=)     1.00 (=)
+tanh_drive                     1.00     1.00 (=)     1.00 (=)
+biquad8                        0.99     0.99 (=)     0.99 (=)
+peq10                          1.00     1.00 (=)     1.00 (=)
+svf_mod                        1.00     1.00 (=)     1.00 (=)
+fir32c                         1.00     1.00 (=)     1.00 (=)
+hoa_decoder_x                  1.00     1.00 (=)     1.00 (=)
+mixer16_x                      1.00     1.00 (=)     1.00 (=)
+freeverb                       1.00     1.00 (=)     1.00 (=)
+fdn8                           1.00     1.00 (=)     1.00 (=)
+diffuser32                     1.00     1.00 (=)     1.00 (=)
+zita_rev                       1.00     1.00 (=)     1.00 (=)
+clarinet                       1.00     1.00 (=)     1.00 (=)
+violin                         1.00     1.00 (=)     1.00 (=)
+frenchbell                     1.00     1.00 (=)     1.00 (=)
+crybaby                        1.00     1.00 (=)     1.00 (=)
+moog_vcf                       1.00     1.00 (=)     1.00 (=)
+compressor                     1.00     1.00 (=)     1.00 (=)
+distortion                     1.00     1.00 (=)     1.00 (=)
+phaser                         1.00     1.00 (=)     1.00 (=)
+flanger                        1.00     1.00 (=)     1.00 (=)
+pitch_shifter                  1.00     1.00 (=)     1.00 (=)
+dattorro                       1.00     1.00 (=)     1.00 (=)
+karplus                        1.00     1.00 (=)     1.00 (=)
+bubble                         0.98     0.98 (=)     0.98 (=)
+virtual_analog                 1.00     1.00 (=)     1.00 (=)
+diode_ladder                   1.00     1.00 (=)     1.00 (=)
+filter_bank                    0.99     0.99 (=)     0.99 (=)
+noise_gate                     1.00     1.00 (=)     1.00 (=)
+exciter                        1.00     1.00 (=)     1.00 (=)
+autopan                        1.00     1.00 (=)     1.00 (=)
+greyhole                       1.00     1.00 (=)     1.00 (=)
+tapiir                         1.00     1.00 (=)     1.00 (=)
+hoa_octo                       1.00     1.00 (=)     1.00 (=)
+flute                          1.00     1.00 (=)     1.00 (=)
+geometric mean                 1.00         1.00         1.00
+
+== ocpp-f   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp          mde          cut     spectral
+sine                           0.62         0.62     0.62 (=)     0.62 (=)
+fm_pad                         0.99         0.98     0.98 (=)     0.98 (=)
+additive64                     0.24         0.24     0.24 (=)     0.24 (=)
+noise                          0.47         0.47     0.47 (=)     0.47 (=)
+tanh_drive                     1.00         1.00     1.00 (=)     1.00 (=)
+biquad8                        0.78         0.78     0.78 (=)     0.78 (=)
+peq10                          0.68         0.68     0.68 (=)     0.68 (=)
+svf_mod                        0.99         0.99         0.99         0.99
+fir32c                         0.38         0.38         0.32         0.38
+hoa_decoder_x                  1.00         1.00     1.00 (=)     1.00 (=)
+mixer16_x                      1.04         1.04     1.04 (=)     1.04 (=)
+freeverb                       0.46         0.46     0.46 (=)     0.46 (=)
+fdn8                           0.93         0.93     0.93 (=)     0.93 (=)
+diffuser32                     0.90         0.90     0.90 (=)     0.90 (=)
+zita_rev                       0.67         0.67     0.67 (=)     0.67 (=)
+clarinet                       1.11         1.11         1.11         1.11
+violin                         0.88         0.89         0.88         0.89
+frenchbell                     0.26         0.26         0.26         0.26
+crybaby                        0.52         0.52     0.52 (=)     0.52 (=)
+moog_vcf                       0.80         0.80     0.80 (=)     0.80 (=)
+compressor                     1.00         1.00         1.00         1.00
+distortion                     0.79         0.79     0.79 (=)     0.79 (=)
+phaser                         0.95         0.95         0.95         0.95
+flanger                        0.93         0.93     0.93 (=)     0.93 (=)
+pitch_shifter                  0.82         0.81     0.81 (=)     0.81 (=)
+dattorro                       0.51         0.51     0.51 (=)     0.51 (=)
+karplus                        0.72         0.72     0.72 (=)     0.72 (=)
+bubble                         0.82         0.82         0.68         0.82
+virtual_analog                 0.58         0.58     0.58 (=)     0.58 (=)
+diode_ladder                   0.97         0.97     0.97 (=)     0.97 (=)
+filter_bank                    0.75         0.73         0.61         0.73
+noise_gate                     0.64         0.64     0.64 (=)     0.64 (=)
+exciter                        0.99         0.99         1.00         0.99
+autopan                        1.19         1.19         1.19         1.19
+greyhole                       1.03         1.03         1.03         1.03
+tapiir                         0.89         0.89     0.89 (=)     0.89 (=)
+hoa_octo                       1.00         0.99     0.99 (=)     0.99 (=)
+flute                          0.96         0.96         0.96         0.95
+geometric mean                 0.75         0.75         0.74         0.75
+
+== ocpp-d   (md-ocpp : master-dev ocpp, for information)
+program                     md-ocpp          mde          cut     spectral
+sine                           1.00         1.00         1.00         1.00
+fm_pad                         1.01         1.01         1.00         1.01
+additive64                     1.16         1.16         1.16         1.16
+noise                          0.98         0.98     0.98 (=)     0.98 (=)
+tanh_drive                     0.97         0.97         0.97         0.97
+biquad8                        1.00         0.98     0.98 (=)     0.98 (=)
+peq10                          1.01         1.01     1.01 (=)     1.01 (=)
+svf_mod                        1.00         1.00         1.00         1.00
+fir32c                         0.48         0.48         0.42         0.48
+hoa_decoder_x                  1.03         1.03     1.03 (=)     1.03 (=)
+mixer16_x                      0.97         0.97     0.97 (=)     0.97 (=)
+freeverb                       1.00         1.00     1.00 (=)     1.00 (=)
+fdn8                           1.08         1.08     1.08 (=)     1.08 (=)
+diffuser32                     0.89         0.89         0.71         0.89
+zita_rev                       0.94         0.94     0.94 (=)     0.94 (=)
+clarinet                       0.99         0.99         0.99         0.99
+violin                         0.89         0.89         0.88         0.89
+frenchbell                     0.36         0.36         0.36         0.36
+crybaby                        0.99         0.99     0.99 (=)     0.99 (=)
+moog_vcf                       1.00         1.00     1.00 (=)     1.00 (=)
+compressor                     1.00         1.00         1.00         1.00
+distortion                     1.00         1.00     1.00 (=)     1.00 (=)
+phaser                         0.99         0.99         0.99         0.99
+flanger                        1.48         1.48     1.48 (=)     1.48 (=)
+pitch_shifter                  0.91         0.91     0.91 (=)     0.91 (=)
+dattorro                       0.89         0.89     0.89 (=)     0.89 (=)
+karplus                        0.98         0.98     0.98 (=)     0.98 (=)
+bubble                         1.02         1.04         0.74         1.02
+virtual_analog                 0.92         0.92     0.92 (=)     0.92 (=)
+diode_ladder                   1.05         1.05     1.05 (=)     1.05 (=)
+filter_bank                    0.87         0.90     0.90 (=)     0.90 (=)
+noise_gate                     1.00         0.99     0.99 (=)     0.99 (=)
+exciter                        0.93         0.93         0.99         0.93
+autopan                        1.00         1.00         1.00         1.01
+greyhole                       1.07         1.07         1.07         1.07
+tapiir                         1.00         1.00     1.00 (=)     1.00 (=)
+hoa_octo                       1.00         1.00     1.00 (=)     1.00 (=)
+flute                          1.04         1.04         1.04         1.04
+geometric mean                 0.95         0.95         0.94         0.95
+
+above 1.05 : additive64 cut-ocpp-d 1.16, additive64 mde-ocpp-d 1.16, additive64 spectral-ocpp-d 1.16, autopan cut-ocpp-f 1.19, autopan mde-ocpp-f 1.19, autopan spectral-ocpp-f 1.19, clarinet cut-ocpp-f 1.11, clarinet mde-ocpp-f 1.11, clarinet spectral-ocpp-f 1.11, fdn8 cut-ocpp-d 1.08, fdn8 mde-ocpp-d 1.08, fdn8 spectral-ocpp-d 1.08, flanger cut-ocpp-d 1.48, flanger mde-ocpp-d 1.48, flanger spectral-ocpp-d 1.48, greyhole cut-ocpp-d 1.07, greyhole mde-ocpp-d 1.07, greyhole spectral-ocpp-d 1.07
+noise, the gap between the two best rounds : median 0.0 %, 90th percentile 0.1 %
+
+check : 48000 frames of every variant against R of its precision, close at most -60 dB under the peak of R : 80 close, 452 identical
+  the largest error of a close variant in double precision : -200.7 dB (peq10 spectral-ocpp-d)
+  the largest error of a close variant in single precision : -66.6 dB (peq10 spectral-ocpp-f)

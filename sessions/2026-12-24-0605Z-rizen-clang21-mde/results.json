@@ -1,0 +1,3423 @@
+{
+ "meta": {
+  "date": "2026-12-24T06:05:11+00:00",
+  "machine": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 cpus",
+  "cxx": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+  "ref_name": "master-dev",
+  "flags": {
+   "ref": "-O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h",
+   "branch": "-O3 -march=native -fno-fast-math -ffp-contract=fast -fno-math-errno -fno-trapping-math + ftz.h"
+  },
+  "levers": [],
+  "faust_options": {
+   "cut": "-cut"
+  },
+  "descriptions": {
+   "mde": "master-dev-efficiency at 39f04f465 : clock regions, the longest FIR of ocpp computed by columns, IIRs that read a long FIR, long chains of additions normalized once",
+   "cut": "the same binary with -cut : the scalar loop cut by minimum cuts when the model predicts a gain",
+   "spectral": "unit-weights-2 at 4bba8981f, on 39f04f465 : interleaved and spectral processing, partitioned convolution, the costs of the machine measured"
+  },
+  "arch": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/libraries/arch/cpu_arch.cpp",
+   "1751aa6765af91e47f701c62588f39cf874f97833204ebe4e201fced701c9576"
+  ],
+  "rounds": 9,
+  "configs": [
+   "cpp-f",
+   "cpp-d",
+   "ocpp-f",
+   "ocpp-d"
+  ],
+  "versions": [
+   "mde",
+   "cut",
+   "spectral"
+  ],
+  "binaries": {
+   "ref": [
+    "/home/orlarey/fm-contributeur/faust-md-bbf/build/bin/faust",
+    "FAUST Version 2.97.0 ; Source commit: bbf112ac0"
+   ],
+   "mde": [
+    "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+    "FAUST Version 2.97.0 ; Source commit: 39f04f465"
+   ],
+   "cut": [
+    "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+    "FAUST Version 2.97.0 ; Source commit: 39f04f465"
+   ],
+   "spectral": [
+    "/home/orlarey/lf-fircol/mde3/faust-uw/build/bin/faust",
+    "FAUST Version 2.97.0 ; Source commit: 4bba8981f"
+   ]
+  },
+  "basket": "basket",
+  "entries": [
+   "2dKirchhoffThinPlate",
+   "StiffString",
+   "dx7",
+   "FFT",
+   "englishBell",
+   "vocoder",
+   "oneSourceToStereo",
+   "karplus32",
+   "zitaRev",
+   "virtualAnalog",
+   "multibandfilter",
+   "parametric_eq"
+  ],
+  "failed": {},
+  "check": {
+   "samples": 48000,
+   "threshold_db": -60.0,
+   "arch": [
+    "/home/orlarey/fm-contributeur/faust-measures-mde/tools/check_arch.cpp",
+    "d4502b9b7d371455a34b459da495f4f9528f5ed676b59c3680627718d017791f"
+   ]
+  },
+  "provenance": {
+   "binaries": {
+    "ref": {
+     "path": "/home/orlarey/fm-contributeur/faust-md-bbf/build/bin/faust",
+     "version": "FAUST Version 2.97.0 ; Source commit: bbf112ac0",
+     "sha256": "949511cf71ef803dd3d46a547f2ea185ab24d6c15e5bb4038b633cf3345f2738",
+     "commit": "bbf112ac0",
+     "modified": false,
+     "repo": "/home/orlarey/fm-contributeur/faust-md-bbf",
+     "commit_full": "bbf112ac0969f133802934785e5a712d369ef887",
+     "tree": "7fa98298a272d2f33109f7883c1b42da6694d92b",
+     "subject": "unity Android, chaos-stratus: armv7 keeps -ffast-math, the other ABIs do not",
+     "committed": "2026-12-15T22:55:51+01:00",
+     "head_branch": "HEAD",
+     "branches": [
+      "master-dev-efficiency",
+      "origin",
+      "origin/master-dev"
+     ]
+    },
+    "mde": {
+     "path": "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+     "version": "FAUST Version 2.97.0 ; Source commit: 39f04f465",
+     "sha256": "2b4b0be3cc4b461ee47e3edd0e37fbe55405aaac85ba40d12ed5c453a780d560",
+     "commit": "39f04f465",
+     "modified": false,
+     "repo": "/home/orlarey/lf-fircol/mde3/faust-mde",
+     "commit_full": "39f04f465ed2aa9ffd8bb244102e9023850d7d68",
+     "tree": "021a65f1b5faf402fb51aa418626cd9b9fe81c75",
+     "subject": "The normal form gathers the long chains of additions, and :> writes binary additions again",
+     "committed": "2026-12-24T03:25:55+01:00",
+     "head_branch": "HEAD",
+     "branches": []
+    },
+    "cut": {
+     "path": "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+     "version": "FAUST Version 2.97.0 ; Source commit: 39f04f465",
+     "sha256": "2b4b0be3cc4b461ee47e3edd0e37fbe55405aaac85ba40d12ed5c453a780d560",
+     "commit": "39f04f465",
+     "modified": false,
+     "repo": "/home/orlarey/lf-fircol/mde3/faust-mde",
+     "commit_full": "39f04f465ed2aa9ffd8bb244102e9023850d7d68",
+     "tree": "021a65f1b5faf402fb51aa418626cd9b9fe81c75",
+     "subject": "The normal form gathers the long chains of additions, and :> writes binary additions again",
+     "committed": "2026-12-24T03:25:55+01:00",
+     "head_branch": "HEAD",
+     "branches": []
+    },
+    "spectral": {
+     "path": "/home/orlarey/lf-fircol/mde3/faust-uw/build/bin/faust",
+     "version": "FAUST Version 2.97.0 ; Source commit: 4bba8981f",
+     "sha256": "27a55497c7e4a4bd797114204dd0fe1dcf9ef74374f8a2fed8048e907aef0cfa",
+     "commit": "4bba8981f",
+     "modified": false,
+     "repo": "/home/orlarey/lf-fircol/mde3/faust-uw",
+     "commit_full": "4bba8981fcaf473ec594bbd69ac8c0bd1623b356",
+     "tree": "fcf6159df518ebb8376e0eaf4fe3efcb0d34b731",
+     "subject": "fftfir-check : -fftfir and -fircol in one program",
+     "committed": "2026-12-24T03:26:03+01:00",
+     "head_branch": "HEAD",
+     "branches": []
+    }
+   },
+   "sources": {
+    "path": "/home/orlarey/lf-fircol/mde3/faust-mde",
+    "commit": "39f04f465ed2aa9ffd8bb244102e9023850d7d68",
+    "tree": "021a65f1b5faf402fb51aa418626cd9b9fe81c75",
+    "subject": "The normal form gathers the long chains of additions, and :> writes binary additions again",
+    "branch": "HEAD",
+    "changes": [],
+    "changed": 0
+   },
+   "libraries": {
+    "path": "/home/orlarey/lf-fircol/mde3/faust-mde/libraries",
+    "commit": "d02cd2479fa657bf25e0fe714efb01a26e33d811",
+    "tree": "d96072ec1070c6e20e65d5245c62de944a33d1e4",
+    "subject": "physmodels.lib: the formant filters interpolate the five values of their voice type",
+    "branch": "HEAD",
+    "changes": [],
+    "changed": 0
+   },
+   "tool": {
+    "path": "/home/orlarey/fm-contributeur/faust-measures-mde/tools",
+    "commit": "a39b78409633391cbed68e1e3f717c7122458909",
+    "tree": "e49d233eb24428613ef864984823cf7635f58444",
+    "subject": "Campaign 2026-12-16 : the ways of parallelizing ocpp (bc69842be), the reference master-dev bbf112ac0 under the contract",
+    "branch": "main",
+    "changes": [],
+    "changed": 0
+   },
+   "host": {
+    "hostname": "orlarey-AI-Series",
+    "system": "Linux-7.0.0-44-generic-x86_64-inconnu-with-glibc2.43",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 cpus",
+    "load": [
+     0.62646484375,
+     9.90234375,
+     15.74267578125
+    ],
+    "affinity": [
+     1,
+     2,
+     3
+    ],
+    "governor": "performance",
+    "load_end": [
+     1.046875,
+     1.447265625,
+     6.33642578125
+    ]
+   },
+   "command": [
+    "/home/orlarey/fm-contributeur/faust-measures-mde/tools/mesure.py",
+    "run",
+    "--faust-root",
+    "/home/orlarey/lf-fircol/mde3/faust-mde",
+    "--ref",
+    "/home/orlarey/fm-contributeur/faust-md-bbf/build/bin/faust",
+    "--ref-name",
+    "master-dev",
+    "--version",
+    "mde=/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+    "--version",
+    "cut=/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+    "--version",
+    "spectral=/home/orlarey/lf-fircol/mde3/faust-uw/build/bin/faust",
+    "--faust-options",
+    "cut=-cut",
+    "--describe",
+    "mde=master-dev-efficiency at 39f04f465 : clock regions, the longest FIR of ocpp computed by columns, IIRs that read a long FIR, long chains of additions normalized once",
+    "--describe",
+    "cut=the same binary with -cut : the scalar loop cut by minimum cuts when the model predicts a gain",
+    "--describe",
+    "spectral=unit-weights-2 at 4bba8981f, on 39f04f465 : interleaved and spectral processing, partitioned convolution, the costs of the machine measured",
+    "--contract",
+    "--cxx",
+    "clang++",
+    "--entries",
+    "/home/orlarey/fm-contributeur/faust-measures-mde/basket/entries.txt",
+    "--machine",
+    "rizen",
+    "--out",
+    "runs-mde/basket-clang++",
+    "--archive",
+    "mde"
+   ],
+   "basket": {
+    "name": "basket",
+    "file": "/home/orlarey/fm-contributeur/faust-measures-mde/basket/entries.txt",
+    "sha256": "fcba278c930b9becf6cc5d765d9482528d5d6da644ff63e44731bb737e70a8ea",
+    "programs": {
+     "2dKirchhoffThinPlate": "5a96a4ca227257efb1add52c14d0b4aa723d79fa9cc76a8ebbb362d43dc28be6",
+     "StiffString": "48d9b03911445284bad62118bc4869dae775184e93aade3f56158e0f44398cf0",
+     "dx7": "61cf04b203c2298e57ac10e429fa6a56b620917af01fec7abe4f5de496f550b8",
+     "FFT": "5c577d49d2f384b15b2b7393262309bc5515b992dae97037f96fa0ab9b95521a",
+     "englishBell": "607ac4df2b1fac03d1c9fce2ad544a41d86beb7b4f44401bcce2a3987598306e",
+     "vocoder": "68b36b4d37ab96a7e793498c434f62e0a904cdbfa38897195c1d72be23c88a60",
+     "oneSourceToStereo": "4295ac9ea07befeba5152a82653d79230a578c1bc7f02433e231f025ebe636cc",
+     "karplus32": "521feb3a8b73990d958885fb2eb0f071b0ff86fdb4d8ffef618452752b095489",
+     "zitaRev": "a2b975c9c616c546d47b745853f730d6c1ebb61fb988415be05285604cbe4e9b",
+     "virtualAnalog": "6fac24fbf917d3c43317ac5f181a05bf28fe14fb958605a22e956a3d346d978d",
+     "multibandfilter": "e87df5c15bb669229ebe7dbdd3fcc746f820140e7854fa8414db6fec2beee46a",
+     "parametric_eq": "f0bc3d2a1e04edb0f1897dbe80384e8e3a8d42ded618092d122d8b1ace90d9ba"
+    },
+    "imports": {
+     "2dKirchhoffThinPlate": {},
+     "StiffString": {},
+     "dx7": {},
+     "FFT": {},
+     "englishBell": {},
+     "vocoder": {},
+     "oneSourceToStereo": {},
+     "karplus32": {},
+     "zitaRev": {},
+     "virtualAnalog": {},
+     "multibandfilter": {
+      "effect.lib": "c798a8a7b5f91cdb049f72541f10cfdb4d51ae2745fbd2d689ae7bb26a492aa2",
+      "filter.lib": "2fd2093784b9683930461b93d36e3155f60595a6e6836f2d7e919b39cdd7f844",
+      "math.lib": "3504f0a0a84116cccdc3bc3874f2b92992fdd14d52f8a54e996191368a456132",
+      "maxmsp.lib": "9dbde91e90177544869a8bc0e57ca53b65d6f67d20ea8708dbec5aa392d24f1e",
+      "music.lib": "1e301fdc20b94a90926323df5d5cd74eb8e13364d9a9a3c313f0373abcf4ad73",
+      "oscillator.lib": "2ab5c24e905ccd8acb998a0a1c151e58694c25b79aa5686e17bfcb79bebe2893"
+     },
+     "parametric_eq": {
+      "effect.lib": "c798a8a7b5f91cdb049f72541f10cfdb4d51ae2745fbd2d689ae7bb26a492aa2",
+      "filter.lib": "2fd2093784b9683930461b93d36e3155f60595a6e6836f2d7e919b39cdd7f844",
+      "math.lib": "3504f0a0a84116cccdc3bc3874f2b92992fdd14d52f8a54e996191368a456132",
+      "maxmsp.lib": "9dbde91e90177544869a8bc0e57ca53b65d6f67d20ea8708dbec5aa392d24f1e",
+      "music.lib": "1e301fdc20b94a90926323df5d5cd74eb8e13364d9a9a3c313f0373abcf4ad73",
+      "oscillator.lib": "2ab5c24e905ccd8acb998a0a1c151e58694c25b79aa5686e17bfcb79bebe2893"
+     }
+    }
+   },
+   "allow_modified": false,
+   "code": {
+    "2dKirchhoffThinPlate R-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate md-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate R-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate md-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate mde-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate mde-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate mde-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate mde-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate cut-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate cut-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate cut-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate cut-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "2dKirchhoffThinPlate spectral-cpp-f": "f4e6806639907463ad9aa600c8c1a97a4c0e60bb2855aa430ef63c34571c9cb9",
+    "2dKirchhoffThinPlate spectral-cpp-d": "84eb43d84f8a551da8aeda211babbafc5a6ae2c81d2f891ac0615fdeb4ee7bdd",
+    "2dKirchhoffThinPlate spectral-ocpp-f": "ad4a08fb16da1238e133679c29844ffa77523333e6f7ee5259f26ac62b5fa5ae",
+    "2dKirchhoffThinPlate spectral-ocpp-d": "1a9a8035b15cff49c650ba4c969f2016d7b1861377e9d8b18d8b9f60d406ee30",
+    "StiffString R-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString md-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString R-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString md-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString mde-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString mde-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString mde-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString mde-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString cut-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString cut-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString cut-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString cut-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "StiffString spectral-cpp-f": "1a111a6f5b36bb4b6d43fd7b5f490bc89b257c26f709bacaee28b2340992ded8",
+    "StiffString spectral-cpp-d": "3b29a9c330cf50eb3767e4208d923d59ef8cd1ff23f54f770465ec2132a04e69",
+    "StiffString spectral-ocpp-f": "1542b2cd06820085cc4e465e86323579b9ce99c10945312a309aec7319a95eaf",
+    "StiffString spectral-ocpp-d": "49b3d1eebfd82a331928092d9d970c063476346a31d0b633589e4478968958b0",
+    "dx7 R-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 md-ocpp-d": "f96fda47db141b10e7843e691fe304cc1476026301629377eeb125ee3382ac3a",
+    "dx7 R-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 md-ocpp-f": "787ddba598c5b86c91870d3223a8e332eb1c36abe4349dc20cea999a0307cab9",
+    "dx7 mde-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 mde-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 mde-ocpp-f": "787ddba598c5b86c91870d3223a8e332eb1c36abe4349dc20cea999a0307cab9",
+    "dx7 mde-ocpp-d": "f96fda47db141b10e7843e691fe304cc1476026301629377eeb125ee3382ac3a",
+    "dx7 cut-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 cut-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 cut-ocpp-f": "9f3bd2bf24bd4fb5a6a222192b0219a13f8e4ca00c4b3578ff49748abe73911f",
+    "dx7 cut-ocpp-d": "783c2b5de459e28e5c3e76903b2c9a869e13b455e3e4a974bfe6147c8f6efc04",
+    "dx7 spectral-cpp-f": "97a73dd216ce06442c1bb0fa38e96345301494a3c22d379654a078a1ad149dd5",
+    "dx7 spectral-cpp-d": "18b4fad8c5a8aea5ef6e3e26c6759c5b1e58bf36cf1485253fbc467899ef89fe",
+    "dx7 spectral-ocpp-f": "787ddba598c5b86c91870d3223a8e332eb1c36abe4349dc20cea999a0307cab9",
+    "dx7 spectral-ocpp-d": "f96fda47db141b10e7843e691fe304cc1476026301629377eeb125ee3382ac3a",
+    "FFT R-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT md-ocpp-d": "9e952c1318781a4f481503147909e8416e084cda54ad4315996ae4ccd5c8a743",
+    "FFT R-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT md-ocpp-f": "e7b0f5a77be3e90e05e71e074ac4df82e7ed02d19e56bbeac9483d0e6f4b1fad",
+    "FFT mde-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT mde-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT mde-ocpp-f": "80f791f947d951ed13d5659d54d0a2d533e0aa17c3f0ad48e7882dbb4cabdc60",
+    "FFT mde-ocpp-d": "bf710d2a1e332905f1b88185493fcdf75d35c72b54987097e280a62c7654a87d",
+    "FFT cut-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT cut-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT cut-ocpp-f": "95daf432b9375df87d0c34d6a7736bb232ce8d446a6bdf35c3e968ed38b86b16",
+    "FFT cut-ocpp-d": "9a31fc26eb9ecf21cd0bff91cdbb5b00d2821520012fd47e5f9873780002f364",
+    "FFT spectral-cpp-f": "e034c5f708caaa679144206dcdd7e7b0274c94cd553ba12783ba340ab524696f",
+    "FFT spectral-cpp-d": "83ce5276ec734eb3b5576308922a055e2ae144f7ef919b4f4e96fef3792f76db",
+    "FFT spectral-ocpp-f": "80f791f947d951ed13d5659d54d0a2d533e0aa17c3f0ad48e7882dbb4cabdc60",
+    "FFT spectral-ocpp-d": "bf710d2a1e332905f1b88185493fcdf75d35c72b54987097e280a62c7654a87d",
+    "englishBell R-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell md-ocpp-d": "a56d68039aeee338b1ebc457070e7a032600ebe7ab405b1a93d27cb6bcf4be8a",
+    "englishBell R-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell md-ocpp-f": "463f571e770328e47d7e4bd178f11916d7fe3d8cffeec053d51628f14c911c4c",
+    "englishBell mde-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell mde-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell mde-ocpp-f": "463f571e770328e47d7e4bd178f11916d7fe3d8cffeec053d51628f14c911c4c",
+    "englishBell mde-ocpp-d": "a56d68039aeee338b1ebc457070e7a032600ebe7ab405b1a93d27cb6bcf4be8a",
+    "englishBell cut-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell cut-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell cut-ocpp-f": "4fcd2987df6ec7346c382f518089d5d43326138082fbfc72c28b22e64e40325e",
+    "englishBell cut-ocpp-d": "79015400a3b93d5002230a7ba5b9db2d0b621695579f91480f8007280e9fff8c",
+    "englishBell spectral-cpp-f": "5b7da9042241e031733e8d979c591190f4c63f46915aa744a9d48756c5866cb3",
+    "englishBell spectral-cpp-d": "ed98b2c2995551562c1a496b57f437b230f03795d03d51a20301fc40c57ad03c",
+    "englishBell spectral-ocpp-f": "463f571e770328e47d7e4bd178f11916d7fe3d8cffeec053d51628f14c911c4c",
+    "englishBell spectral-ocpp-d": "a56d68039aeee338b1ebc457070e7a032600ebe7ab405b1a93d27cb6bcf4be8a",
+    "vocoder R-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder md-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder R-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder md-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder mde-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder mde-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder mde-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder mde-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder cut-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder cut-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder cut-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder cut-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "vocoder spectral-cpp-f": "82f291a2572f07a9c27deae054dc072dbc03127e07d0a82d097ff2de193fd45f",
+    "vocoder spectral-cpp-d": "bf9494c375b9bb07b9901003d3c0d327ebd739d4a046dc83ae035bd8dd4d994f",
+    "vocoder spectral-ocpp-f": "1b0db68a02ad87cd2ab3a48cafc0ed488023f1d90dfafcc4c406f7810820a68c",
+    "vocoder spectral-ocpp-d": "1b026e4b8a570474a4cfc004e404f91b22365475acacb5f22fceb09edec55963",
+    "oneSourceToStereo R-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo md-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo R-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo md-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo mde-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo mde-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo mde-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo mde-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo cut-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo cut-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo cut-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo cut-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "oneSourceToStereo spectral-cpp-f": "2246970252f7cb65970732713e4edc087dcac230b1202ef35390a5c7d3fb6f68",
+    "oneSourceToStereo spectral-cpp-d": "4f58bb932fdc750d74e1213f70f3802212a56b597b4b5b8f2f65a23b6097d560",
+    "oneSourceToStereo spectral-ocpp-f": "7c67cfa7b5417c9f0c4283c4763386a7893500b69fbf76ed203d79895f741dd5",
+    "oneSourceToStereo spectral-ocpp-d": "b4a53eabfe8124e6d95f0b606dc3a7da4c317a1f025d702ad379ef1670d62fa1",
+    "karplus32 R-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 md-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "karplus32 R-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 md-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 mde-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 mde-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 mde-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 mde-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "karplus32 cut-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 cut-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 cut-ocpp-f": "cc6abc9eff9ad0fd53b0ea4be083290b37ce59c85c27366c5bd432301c72adb1",
+    "karplus32 cut-ocpp-d": "17294ccbbf289d0e0cfbcf2683dae5a8d11626adf21f012490b1f7ca027ade3d",
+    "karplus32 spectral-cpp-f": "7b0d02963e669cd66236cf78a392a9014f4ec66e2e03c0f886e4d9dd99e57e5a",
+    "karplus32 spectral-cpp-d": "b354ed992a721a3733430dd34d29d6c43583fbbd0bcec9aafb86bde12bdf85d8",
+    "karplus32 spectral-ocpp-f": "def6490e663abeb237dd7039425d692d6b126c08ae5e820608fafc08ce727e71",
+    "karplus32 spectral-ocpp-d": "5a059f973881e56383ad8eb185598b8eee26d0c9ad69a0bfa30c575084aa26c8",
+    "zitaRev R-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev md-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev R-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev md-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev mde-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev mde-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev mde-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev mde-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev cut-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev cut-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev cut-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev cut-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "zitaRev spectral-cpp-f": "78ba5693b575ba18391ed8d007da62658c7550c0d0fe4c0f8a3aa825ed3cf097",
+    "zitaRev spectral-cpp-d": "dde0f60e66dfc0d4b874a3fd9702f1247ccc1041ed7846314963485f219e7542",
+    "zitaRev spectral-ocpp-f": "c8ed31b20803119ba296c322a885928695d918a0d225c3ac86964d8ceb83ecd6",
+    "zitaRev spectral-ocpp-d": "34595f3212394a13d13de447330caa090c7f7203c309d4a17bf6d93f2f8a34fe",
+    "virtualAnalog R-d": "206a103049b248752dcde7c6df4ae86af0d19dd3f85ad53ca29cd5e6e0246fc3",
+    "virtualAnalog md-ocpp-d": "de550b0a81d2119993579d2d478a92a499239f742d9163c0b7e28d2a2acf993a",
+    "virtualAnalog R-f": "613486aa7bc909e7ee23550025492274bdd31a7fde7fb0bcf6b8197382477296",
+    "virtualAnalog md-ocpp-f": "b1ca45b008086eb4bddb851a036f0d23f3d50001a7634a79c774d941b9079206",
+    "virtualAnalog mde-cpp-f": "633d90325e24a31c0501275e63bad6b3042b3b441fc98737cb17b10cd871ff20",
+    "virtualAnalog mde-cpp-d": "217e12c608a16b9b61501a222ea0a58f001d418d95393b3682b1282795f1af82",
+    "virtualAnalog mde-ocpp-f": "22593bdc1cbcf2b897485e35264e91cc155c5049faa6bb34f65d1be9f9bf7d82",
+    "virtualAnalog mde-ocpp-d": "3cd887f13995f42db8e89b50c244d2e9dc4266869d2b20b1793e1ac9237d6ac7",
+    "virtualAnalog cut-cpp-f": "633d90325e24a31c0501275e63bad6b3042b3b441fc98737cb17b10cd871ff20",
+    "virtualAnalog cut-cpp-d": "217e12c608a16b9b61501a222ea0a58f001d418d95393b3682b1282795f1af82",
+    "virtualAnalog cut-ocpp-f": "22593bdc1cbcf2b897485e35264e91cc155c5049faa6bb34f65d1be9f9bf7d82",
+    "virtualAnalog cut-ocpp-d": "3cd887f13995f42db8e89b50c244d2e9dc4266869d2b20b1793e1ac9237d6ac7",
+    "virtualAnalog spectral-cpp-f": "633d90325e24a31c0501275e63bad6b3042b3b441fc98737cb17b10cd871ff20",
+    "virtualAnalog spectral-cpp-d": "217e12c608a16b9b61501a222ea0a58f001d418d95393b3682b1282795f1af82",
+    "virtualAnalog spectral-ocpp-f": "22593bdc1cbcf2b897485e35264e91cc155c5049faa6bb34f65d1be9f9bf7d82",
+    "virtualAnalog spectral-ocpp-d": "3cd887f13995f42db8e89b50c244d2e9dc4266869d2b20b1793e1ac9237d6ac7",
+    "multibandfilter R-d": "cde50ceebdbf107930dd206c8523c001f3aee3b33b12eefe7806c46881e92d9d",
+    "multibandfilter md-ocpp-d": "43342e82290f272eee9233a573a5a994bbd51f44588a9ab992a3f30f518d19aa",
+    "multibandfilter R-f": "ab301498d258fd72c21bfb41d843fb5fcf747ece9ab30324ad57afbd634eacc5",
+    "multibandfilter md-ocpp-f": "3db8a974d7ff753d2fd4863ce59490bf9b365e5d44c24c3cd7fc95b3bc1d9c3b",
+    "multibandfilter mde-cpp-f": "892be54a3c848f371ab409bab86ff03c7528c6cd63845e566d5d3b965a5fb4fa",
+    "multibandfilter mde-cpp-d": "89b7cc4057fb9c37ca6e0e305fe2a0435e0663db9f18f648178b92035fecb9e2",
+    "multibandfilter mde-ocpp-f": "8ce58068e157b8615fb839896cc9bc8b71b7558876c5de2e26504679c0102688",
+    "multibandfilter mde-ocpp-d": "93f7a14ea3344f19b54f1734d0a504e1eeb2437493a82277bceab3d49ad2147c",
+    "multibandfilter cut-cpp-f": "892be54a3c848f371ab409bab86ff03c7528c6cd63845e566d5d3b965a5fb4fa",
+    "multibandfilter cut-cpp-d": "89b7cc4057fb9c37ca6e0e305fe2a0435e0663db9f18f648178b92035fecb9e2",
+    "multibandfilter cut-ocpp-f": "8ce58068e157b8615fb839896cc9bc8b71b7558876c5de2e26504679c0102688",
+    "multibandfilter cut-ocpp-d": "93f7a14ea3344f19b54f1734d0a504e1eeb2437493a82277bceab3d49ad2147c",
+    "multibandfilter spectral-cpp-f": "892be54a3c848f371ab409bab86ff03c7528c6cd63845e566d5d3b965a5fb4fa",
+    "multibandfilter spectral-cpp-d": "89b7cc4057fb9c37ca6e0e305fe2a0435e0663db9f18f648178b92035fecb9e2",
+    "multibandfilter spectral-ocpp-f": "8ce58068e157b8615fb839896cc9bc8b71b7558876c5de2e26504679c0102688",
+    "multibandfilter spectral-ocpp-d": "93f7a14ea3344f19b54f1734d0a504e1eeb2437493a82277bceab3d49ad2147c",
+    "parametric_eq R-d": "8a1c9a845b8ea39a2660849c1fbc3badb6108e32ca14d1a00f2bb461766f953c",
+    "parametric_eq md-ocpp-d": "d6790835202fb99714b92dcb131ac126198cb2fd3ed404d651090d8692babf2d",
+    "parametric_eq R-f": "5bdb19d559eda85e1d5088a0ae035f204ae558c44b6ff378bb0114cd797870e3",
+    "parametric_eq md-ocpp-f": "2247f6210317bcbdfb13a45f28e3c86f512483a4eaa648d6f98662b38f0775a8",
+    "parametric_eq mde-cpp-f": "6cd25784cd3da3221fcb6cec49871c8767cf0d20691ce5d018757887cdaadc4b",
+    "parametric_eq mde-cpp-d": "772d88945b62b9e7949b02ada7977811903e77d2f86f79867345f8322fba3961",
+    "parametric_eq mde-ocpp-f": "84c5670b6016ad7e6d6a99d85b712f6935d156e20b342e8345214d46d2d50d40",
+    "parametric_eq mde-ocpp-d": "dd353e226d2baacb32be7374e0cf5f361cf69f7682eb991fe23324021f368e03",
+    "parametric_eq cut-cpp-f": "6cd25784cd3da3221fcb6cec49871c8767cf0d20691ce5d018757887cdaadc4b",
+    "parametric_eq cut-cpp-d": "772d88945b62b9e7949b02ada7977811903e77d2f86f79867345f8322fba3961",
+    "parametric_eq cut-ocpp-f": "694068ee0d39c3a43a323dc79ca16ff29709ed59eb8a62fc2f7089b3c72bf037",
+    "parametric_eq cut-ocpp-d": "3b028bb43a225e63eadf7faa104112aeb5e1cf504ab88920549c92b22d9bf84d",
+    "parametric_eq spectral-cpp-f": "6cd25784cd3da3221fcb6cec49871c8767cf0d20691ce5d018757887cdaadc4b",
+    "parametric_eq spectral-cpp-d": "772d88945b62b9e7949b02ada7977811903e77d2f86f79867345f8322fba3961",
+    "parametric_eq spectral-ocpp-f": "84c5670b6016ad7e6d6a99d85b712f6935d156e20b342e8345214d46d2d50d40",
+    "parametric_eq spectral-ocpp-d": "dd353e226d2baacb32be7374e0cf5f361cf69f7682eb991fe23324021f368e03"
+   }
+  }
+ },
+ "variants": {
+  "R-d": [
+   "/home/orlarey/fm-contributeur/faust-md-bbf/build/bin/faust",
+   "cpp",
+   "d",
+   "ref"
+  ],
+  "md-ocpp-d": [
+   "/home/orlarey/fm-contributeur/faust-md-bbf/build/bin/faust",
+   "ocpp",
+   "d",
+   "ref"
+  ],
+  "R-f": [
+   "/home/orlarey/fm-contributeur/faust-md-bbf/build/bin/faust",
+   "cpp",
+   "f",
+   "ref"
+  ],
+  "md-ocpp-f": [
+   "/home/orlarey/fm-contributeur/faust-md-bbf/build/bin/faust",
+   "ocpp",
+   "f",
+   "ref"
+  ],
+  "mde-cpp-f": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "mde-cpp-d": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "mde-ocpp-f": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "mde-ocpp-d": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "cut-cpp-f": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "cut-cpp-d": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "cut-ocpp-f": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "cut-ocpp-d": [
+   "/home/orlarey/lf-fircol/mde3/faust-mde/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ],
+  "spectral-cpp-f": [
+   "/home/orlarey/lf-fircol/mde3/faust-uw/build/bin/faust",
+   "cpp",
+   "f",
+   "branch"
+  ],
+  "spectral-cpp-d": [
+   "/home/orlarey/lf-fircol/mde3/faust-uw/build/bin/faust",
+   "cpp",
+   "d",
+   "branch"
+  ],
+  "spectral-ocpp-f": [
+   "/home/orlarey/lf-fircol/mde3/faust-uw/build/bin/faust",
+   "ocpp",
+   "f",
+   "branch"
+  ],
+  "spectral-ocpp-d": [
+   "/home/orlarey/lf-fircol/mde3/faust-uw/build/bin/faust",
+   "ocpp",
+   "d",
+   "branch"
+  ]
+ },
+ "same": {
+  "2dKirchhoffThinPlate cut-cpp-f": true,
+  "2dKirchhoffThinPlate spectral-cpp-f": true,
+  "2dKirchhoffThinPlate cut-cpp-d": true,
+  "2dKirchhoffThinPlate spectral-cpp-d": true,
+  "2dKirchhoffThinPlate cut-ocpp-f": true,
+  "2dKirchhoffThinPlate spectral-ocpp-f": true,
+  "2dKirchhoffThinPlate cut-ocpp-d": true,
+  "2dKirchhoffThinPlate spectral-ocpp-d": true,
+  "StiffString cut-cpp-f": true,
+  "StiffString spectral-cpp-f": true,
+  "StiffString cut-cpp-d": true,
+  "StiffString spectral-cpp-d": true,
+  "StiffString cut-ocpp-f": true,
+  "StiffString spectral-ocpp-f": true,
+  "StiffString cut-ocpp-d": true,
+  "StiffString spectral-ocpp-d": true,
+  "dx7 cut-cpp-f": true,
+  "dx7 spectral-cpp-f": true,
+  "dx7 cut-cpp-d": true,
+  "dx7 spectral-cpp-d": true,
+  "dx7 cut-ocpp-f": false,
+  "dx7 spectral-ocpp-f": false,
+  "dx7 cut-ocpp-d": false,
+  "dx7 spectral-ocpp-d": false,
+  "FFT cut-cpp-f": true,
+  "FFT spectral-cpp-f": true,
+  "FFT cut-cpp-d": true,
+  "FFT spectral-cpp-d": true,
+  "FFT cut-ocpp-f": false,
+  "FFT spectral-ocpp-f": false,
+  "FFT cut-ocpp-d": false,
+  "FFT spectral-ocpp-d": false,
+  "englishBell cut-cpp-f": true,
+  "englishBell spectral-cpp-f": true,
+  "englishBell cut-cpp-d": true,
+  "englishBell spectral-cpp-d": true,
+  "englishBell cut-ocpp-f": false,
+  "englishBell spectral-ocpp-f": false,
+  "englishBell cut-ocpp-d": false,
+  "englishBell spectral-ocpp-d": false,
+  "vocoder cut-cpp-f": true,
+  "vocoder spectral-cpp-f": true,
+  "vocoder cut-cpp-d": true,
+  "vocoder spectral-cpp-d": true,
+  "vocoder cut-ocpp-f": true,
+  "vocoder spectral-ocpp-f": true,
+  "vocoder cut-ocpp-d": true,
+  "vocoder spectral-ocpp-d": true,
+  "oneSourceToStereo cut-cpp-f": true,
+  "oneSourceToStereo spectral-cpp-f": true,
+  "oneSourceToStereo cut-cpp-d": true,
+  "oneSourceToStereo spectral-cpp-d": true,
+  "oneSourceToStereo cut-ocpp-f": true,
+  "oneSourceToStereo spectral-ocpp-f": true,
+  "oneSourceToStereo cut-ocpp-d": true,
+  "oneSourceToStereo spectral-ocpp-d": true,
+  "karplus32 cut-cpp-f": true,
+  "karplus32 spectral-cpp-f": true,
+  "karplus32 cut-cpp-d": true,
+  "karplus32 spectral-cpp-d": true,
+  "karplus32 cut-ocpp-f": false,
+  "karplus32 spectral-ocpp-f": false,
+  "karplus32 cut-ocpp-d": false,
+  "karplus32 spectral-ocpp-d": false,
+  "zitaRev cut-cpp-f": true,
+  "zitaRev spectral-cpp-f": true,
+  "zitaRev cut-cpp-d": true,
+  "zitaRev spectral-cpp-d": true,
+  "zitaRev cut-ocpp-f": true,
+  "zitaRev spectral-ocpp-f": true,
+  "zitaRev cut-ocpp-d": true,
+  "zitaRev spectral-ocpp-d": true,
+  "virtualAnalog cut-cpp-f": true,
+  "virtualAnalog spectral-cpp-f": true,
+  "virtualAnalog cut-cpp-d": true,
+  "virtualAnalog spectral-cpp-d": true,
+  "virtualAnalog cut-ocpp-f": true,
+  "virtualAnalog spectral-ocpp-f": true,
+  "virtualAnalog cut-ocpp-d": true,
+  "virtualAnalog spectral-ocpp-d": true,
+  "multibandfilter cut-cpp-f": true,
+  "multibandfilter spectral-cpp-f": true,
+  "multibandfilter cut-cpp-d": true,
+  "multibandfilter spectral-cpp-d": true,
+  "multibandfilter cut-ocpp-f": true,
+  "multibandfilter spectral-ocpp-f": true,
+  "multibandfilter cut-ocpp-d": true,
+  "multibandfilter spectral-ocpp-d": true,
+  "parametric_eq cut-cpp-f": true,
+  "parametric_eq spectral-cpp-f": true,
+  "parametric_eq cut-cpp-d": true,
+  "parametric_eq spectral-cpp-d": true,
+  "parametric_eq cut-ocpp-f": false,
+  "parametric_eq spectral-ocpp-f": false,
+  "parametric_eq cut-ocpp-d": false,
+  "parametric_eq spectral-ocpp-d": false
+ },
+ "times": {
+  "2dKirchhoffThinPlate": {
+   "R-d": [
+    259.673,
+    259.745,
+    259.631,
+    259.792,
+    259.702,
+    259.666,
+    259.551,
+    259.653,
+    259.749
+   ],
+   "md-ocpp-d": [
+    237.636,
+    236.096,
+    236.908,
+    237.26,
+    238.616,
+    237.918,
+    237.029,
+    237.062,
+    237.333
+   ],
+   "R-f": [
+    392.417,
+    392.826,
+    392.425,
+    392.849,
+    392.974,
+    393.013,
+    392.912,
+    392.758,
+    392.962
+   ],
+   "md-ocpp-f": [
+    253.915,
+    254.0,
+    253.828,
+    254.379,
+    253.758,
+    253.723,
+    253.691,
+    253.536,
+    253.828
+   ],
+   "mde-cpp-f": [
+    392.46,
+    392.902,
+    392.607,
+    392.666,
+    392.902,
+    392.666,
+    392.509,
+    392.764,
+    392.911
+   ],
+   "mde-cpp-d": [
+    259.755,
+    259.767,
+    259.854,
+    260.18,
+    259.861,
+    259.714,
+    259.636,
+    259.538,
+    259.731
+   ],
+   "mde-ocpp-f": [
+    253.782,
+    254.571,
+    254.814,
+    253.72,
+    254.64,
+    253.925,
+    253.591,
+    253.456,
+    253.773
+   ],
+   "mde-ocpp-d": [
+    235.399,
+    236.149,
+    237.674,
+    237.941,
+    236.669,
+    236.962,
+    236.879,
+    235.958,
+    238.079
+   ],
+   "cut-cpp-f": [
+    392.781,
+    392.669,
+    392.704,
+    392.625,
+    392.726,
+    392.756,
+    392.874,
+    392.869,
+    392.599
+   ],
+   "cut-cpp-d": [
+    259.661,
+    259.648,
+    259.537,
+    259.682,
+    260.036,
+    259.838,
+    259.905,
+    259.562,
+    259.509
+   ],
+   "cut-ocpp-f": [
+    254.054,
+    254.234,
+    254.038,
+    253.727,
+    254.68,
+    253.603,
+    254.125,
+    253.649,
+    253.821
+   ],
+   "cut-ocpp-d": [
+    237.238,
+    236.043,
+    237.931,
+    237.257,
+    237.2,
+    236.96,
+    237.367,
+    236.808,
+    236.814
+   ],
+   "spectral-cpp-f": [
+    393.374,
+    393.161,
+    393.127,
+    393.347,
+    393.578,
+    393.52,
+    393.378,
+    393.368,
+    393.654
+   ],
+   "spectral-cpp-d": [
+    259.655,
+    259.826,
+    260.221,
+    259.815,
+    259.708,
+    260.296,
+    259.534,
+    259.755,
+    259.609
+   ],
+   "spectral-ocpp-f": [
+    253.999,
+    254.288,
+    254.077,
+    253.744,
+    254.056,
+    253.98,
+    253.959,
+    254.61,
+    253.751
+   ],
+   "spectral-ocpp-d": [
+    237.377,
+    236.854,
+    237.888,
+    237.323,
+    236.172,
+    237.242,
+    235.073,
+    236.143,
+    238.543
+   ]
+  },
+  "StiffString": {
+   "R-d": [
+    85.984,
+    85.7,
+    85.889,
+    85.727,
+    85.86,
+    85.744,
+    85.965,
+    86.093,
+    85.986
+   ],
+   "md-ocpp-d": [
+    51.978,
+    48.055,
+    47.734,
+    47.382,
+    47.594,
+    48.383,
+    47.772,
+    48.067,
+    48.039
+   ],
+   "R-f": [
+    85.604,
+    85.526,
+    85.583,
+    85.27,
+    85.54,
+    85.471,
+    85.511,
+    85.51,
+    85.465
+   ],
+   "md-ocpp-f": [
+    27.001,
+    25.908,
+    26.374,
+    27.071,
+    27.129,
+    27.117,
+    28.436,
+    26.871,
+    27.227
+   ],
+   "mde-cpp-f": [
+    85.562,
+    85.541,
+    86.888,
+    85.523,
+    85.309,
+    85.918,
+    85.52,
+    85.481,
+    85.532
+   ],
+   "mde-cpp-d": [
+    85.776,
+    85.768,
+    85.863,
+    85.803,
+    86.317,
+    85.867,
+    85.719,
+    85.711,
+    85.717
+   ],
+   "mde-ocpp-f": [
+    26.015,
+    25.96,
+    27.696,
+    28.367,
+    27.698,
+    27.937,
+    27.103,
+    27.07,
+    27.608
+   ],
+   "mde-ocpp-d": [
+    47.122,
+    47.745,
+    47.543,
+    47.585,
+    47.552,
+    47.264,
+    48.039,
+    47.612,
+    47.692
+   ],
+   "cut-cpp-f": [
+    85.532,
+    85.342,
+    85.496,
+    85.538,
+    85.531,
+    85.481,
+    85.51,
+    85.595,
+    85.509
+   ],
+   "cut-cpp-d": [
+    85.734,
+    85.721,
+    85.796,
+    86.112,
+    85.754,
+    85.781,
+    85.768,
+    85.967,
+    85.735
+   ],
+   "cut-ocpp-f": [
+    27.865,
+    27.675,
+    27.029,
+    26.891,
+    25.977,
+    28.089,
+    28.027,
+    26.026,
+    27.107
+   ],
+   "cut-ocpp-d": [
+    47.681,
+    47.453,
+    47.634,
+    47.739,
+    47.694,
+    47.453,
+    47.988,
+    47.9,
+    49.448
+   ],
+   "spectral-cpp-f": [
+    85.476,
+    85.569,
+    85.675,
+    85.533,
+    85.511,
+    85.54,
+    85.544,
+    85.988,
+    85.56
+   ],
+   "spectral-cpp-d": [
+    85.786,
+    85.825,
+    85.735,
+    85.733,
+    85.759,
+    85.738,
+    86.095,
+    86.032,
+    85.756
+   ],
+   "spectral-ocpp-f": [
+    25.92,
+    27.1,
+    25.959,
+    28.305,
+    27.645,
+    27.349,
+    26.823,
+    27.808,
+    26.843
+   ],
+   "spectral-ocpp-d": [
+    47.284,
+    47.472,
+    47.434,
+    49.435,
+    46.95,
+    47.512,
+    47.564,
+    47.561,
+    49.084
+   ]
+  },
+  "dx7": {
+   "R-d": [
+    168.369,
+    167.389,
+    167.505,
+    168.378,
+    167.596,
+    167.487,
+    167.322,
+    167.323,
+    168.663
+   ],
+   "md-ocpp-d": [
+    171.024,
+    170.301,
+    170.312,
+    171.608,
+    170.327,
+    170.665,
+    170.75,
+    170.658,
+    170.406
+   ],
+   "R-f": [
+    163.286,
+    163.127,
+    162.919,
+    163.08,
+    163.006,
+    163.064,
+    162.968,
+    163.001,
+    163.128
+   ],
+   "md-ocpp-f": [
+    167.328,
+    167.314,
+    167.271,
+    167.312,
+    167.333,
+    167.223,
+    167.38,
+    167.36,
+    167.26
+   ],
+   "mde-cpp-f": [
+    163.084,
+    163.133,
+    162.762,
+    163.106,
+    163.231,
+    163.173,
+    162.973,
+    162.955,
+    162.907
+   ],
+   "mde-cpp-d": [
+    167.604,
+    167.441,
+    167.321,
+    167.607,
+    167.411,
+    167.695,
+    167.438,
+    167.373,
+    167.718
+   ],
+   "mde-ocpp-f": [
+    167.675,
+    167.276,
+    167.342,
+    167.26,
+    167.199,
+    167.356,
+    167.321,
+    167.307,
+    167.247
+   ],
+   "mde-ocpp-d": [
+    170.501,
+    170.386,
+    170.338,
+    170.33,
+    170.952,
+    170.374,
+    170.422,
+    170.327,
+    170.422
+   ],
+   "cut-cpp-f": [
+    163.183,
+    163.228,
+    163.006,
+    162.929,
+    162.969,
+    163.129,
+    163.14,
+    163.067,
+    162.838
+   ],
+   "cut-cpp-d": [
+    168.433,
+    167.331,
+    167.432,
+    167.547,
+    167.293,
+    167.521,
+    169.098,
+    167.358,
+    167.52
+   ],
+   "cut-ocpp-f": [
+    160.347,
+    160.359,
+    160.359,
+    160.332,
+    160.324,
+    160.323,
+    160.333,
+    160.359,
+    160.321
+   ],
+   "cut-ocpp-d": [
+    170.189,
+    170.132,
+    170.122,
+    170.133,
+    170.116,
+    170.073,
+    170.15,
+    170.163,
+    170.446
+   ],
+   "spectral-cpp-f": [
+    163.023,
+    163.217,
+    162.966,
+    163.086,
+    163.038,
+    163.12,
+    163.093,
+    163.052,
+    163.028
+   ],
+   "spectral-cpp-d": [
+    167.713,
+    167.499,
+    167.436,
+    168.425,
+    168.573,
+    167.668,
+    167.588,
+    168.874,
+    167.655
+   ],
+   "spectral-ocpp-f": [
+    167.292,
+    167.251,
+    167.232,
+    167.348,
+    167.344,
+    167.219,
+    167.261,
+    167.389,
+    167.28
+   ],
+   "spectral-ocpp-d": [
+    170.329,
+    170.372,
+    170.316,
+    170.341,
+    170.408,
+    170.322,
+    170.406,
+    170.34,
+    170.46
+   ]
+  },
+  "FFT": {
+   "R-d": [
+    101.212,
+    101.234,
+    101.239,
+    101.226,
+    101.227,
+    101.245,
+    101.2,
+    101.545,
+    101.222
+   ],
+   "md-ocpp-d": [
+    96.241,
+    95.312,
+    95.221,
+    95.785,
+    96.109,
+    95.482,
+    95.585,
+    95.65,
+    95.903
+   ],
+   "R-f": [
+    73.841,
+    74.16,
+    73.562,
+    74.951,
+    73.806,
+    73.705,
+    73.571,
+    74.087,
+    74.64
+   ],
+   "md-ocpp-f": [
+    64.266,
+    63.368,
+    64.213,
+    63.239,
+    63.75,
+    63.778,
+    63.648,
+    63.869,
+    63.682
+   ],
+   "mde-cpp-f": [
+    73.836,
+    74.117,
+    73.863,
+    74.381,
+    74.313,
+    73.843,
+    73.742,
+    73.582,
+    74.086
+   ],
+   "mde-cpp-d": [
+    103.172,
+    101.223,
+    101.224,
+    101.388,
+    101.22,
+    101.208,
+    101.281,
+    101.56,
+    101.221
+   ],
+   "mde-ocpp-f": [
+    63.583,
+    63.158,
+    63.264,
+    63.217,
+    63.118,
+    63.383,
+    63.406,
+    62.949,
+    63.144
+   ],
+   "mde-ocpp-d": [
+    94.599,
+    94.509,
+    95.009,
+    94.202,
+    94.66,
+    94.645,
+    94.953,
+    94.596,
+    94.676
+   ],
+   "cut-cpp-f": [
+    73.588,
+    73.568,
+    75.216,
+    73.607,
+    73.57,
+    74.037,
+    73.732,
+    74.494,
+    73.58
+   ],
+   "cut-cpp-d": [
+    102.6,
+    101.435,
+    101.243,
+    101.218,
+    101.22,
+    101.23,
+    101.091,
+    101.219,
+    101.508
+   ],
+   "cut-ocpp-f": [
+    62.74,
+    62.676,
+    62.818,
+    63.063,
+    63.97,
+    62.731,
+    63.382,
+    62.959,
+    62.883
+   ],
+   "cut-ocpp-d": [
+    93.829,
+    93.84,
+    94.226,
+    93.857,
+    94.252,
+    94.18,
+    94.61,
+    98.731,
+    93.854
+   ],
+   "spectral-cpp-f": [
+    74.313,
+    73.636,
+    73.578,
+    74.5,
+    73.701,
+    73.74,
+    73.568,
+    73.988,
+    73.876
+   ],
+   "spectral-cpp-d": [
+    101.076,
+    101.079,
+    101.433,
+    101.372,
+    102.607,
+    101.39,
+    101.236,
+    101.221,
+    101.237
+   ],
+   "spectral-ocpp-f": [
+    62.919,
+    62.899,
+    63.121,
+    62.97,
+    63.249,
+    63.553,
+    63.045,
+    63.492,
+    62.979
+   ],
+   "spectral-ocpp-d": [
+    94.703,
+    94.252,
+    94.683,
+    94.364,
+    97.895,
+    94.615,
+    94.184,
+    95.694,
+    94.159
+   ]
+  },
+  "englishBell": {
+   "R-d": [
+    44.327,
+    44.325,
+    44.303,
+    44.314,
+    44.298,
+    44.314,
+    44.309,
+    44.312,
+    44.306
+   ],
+   "md-ocpp-d": [
+    11.673,
+    11.664,
+    11.675,
+    11.68,
+    11.662,
+    11.669,
+    11.684,
+    11.688,
+    11.67
+   ],
+   "R-f": [
+    44.216,
+    44.217,
+    44.221,
+    44.242,
+    44.231,
+    44.209,
+    44.233,
+    44.224,
+    44.242
+   ],
+   "md-ocpp-f": [
+    11.479,
+    11.482,
+    11.461,
+    11.478,
+    11.459,
+    11.471,
+    11.48,
+    11.467,
+    11.461
+   ],
+   "mde-cpp-f": [
+    44.223,
+    44.23,
+    44.22,
+    44.208,
+    44.228,
+    44.21,
+    44.222,
+    44.231,
+    44.211
+   ],
+   "mde-cpp-d": [
+    44.374,
+    44.307,
+    44.327,
+    44.305,
+    44.308,
+    44.305,
+    44.321,
+    44.311,
+    44.313
+   ],
+   "mde-ocpp-f": [
+    11.465,
+    11.471,
+    11.471,
+    11.467,
+    11.46,
+    11.47,
+    11.463,
+    11.463,
+    11.467
+   ],
+   "mde-ocpp-d": [
+    11.685,
+    11.664,
+    11.673,
+    11.672,
+    11.658,
+    11.671,
+    11.663,
+    11.684,
+    11.681
+   ],
+   "cut-cpp-f": [
+    44.23,
+    44.223,
+    44.222,
+    44.246,
+    44.224,
+    44.215,
+    44.229,
+    44.219,
+    44.221
+   ],
+   "cut-cpp-d": [
+    44.322,
+    44.316,
+    44.314,
+    44.321,
+    44.313,
+    44.306,
+    44.307,
+    44.317,
+    44.316
+   ],
+   "cut-ocpp-f": [
+    11.471,
+    11.462,
+    11.469,
+    11.477,
+    11.467,
+    11.46,
+    11.475,
+    11.464,
+    11.481
+   ],
+   "cut-ocpp-d": [
+    11.679,
+    11.686,
+    11.67,
+    11.679,
+    11.684,
+    11.692,
+    11.663,
+    11.691,
+    11.66
+   ],
+   "spectral-cpp-f": [
+    44.221,
+    44.233,
+    44.225,
+    44.213,
+    44.21,
+    44.224,
+    44.22,
+    44.23,
+    44.222
+   ],
+   "spectral-cpp-d": [
+    44.315,
+    44.311,
+    44.335,
+    44.326,
+    44.306,
+    44.304,
+    44.434,
+    44.317,
+    44.308
+   ],
+   "spectral-ocpp-f": [
+    11.471,
+    11.478,
+    11.478,
+    11.462,
+    11.458,
+    11.46,
+    11.482,
+    11.461,
+    11.478
+   ],
+   "spectral-ocpp-d": [
+    11.669,
+    11.692,
+    11.675,
+    11.66,
+    11.67,
+    11.674,
+    11.691,
+    11.67,
+    11.673
+   ]
+  },
+  "vocoder": {
+   "R-d": [
+    74.246,
+    74.286,
+    74.263,
+    74.314,
+    74.234,
+    74.269,
+    74.21,
+    74.315,
+    74.257
+   ],
+   "md-ocpp-d": [
+    14.764,
+    14.759,
+    14.805,
+    14.828,
+    18.782,
+    14.791,
+    14.779,
+    14.796,
+    14.799
+   ],
+   "R-f": [
+    73.269,
+    73.24,
+    73.517,
+    73.338,
+    73.195,
+    73.266,
+    73.289,
+    73.163,
+    73.356
+   ],
+   "md-ocpp-f": [
+    10.287,
+    10.23,
+    10.231,
+    10.222,
+    10.22,
+    10.225,
+    10.224,
+    10.223,
+    10.22
+   ],
+   "mde-cpp-f": [
+    73.433,
+    73.269,
+    73.639,
+    73.134,
+    73.103,
+    73.266,
+    73.295,
+    73.245,
+    73.152
+   ],
+   "mde-cpp-d": [
+    74.77,
+    74.214,
+    74.226,
+    74.305,
+    74.246,
+    74.181,
+    74.248,
+    74.226,
+    74.256
+   ],
+   "mde-ocpp-f": [
+    10.23,
+    10.221,
+    10.226,
+    10.229,
+    10.224,
+    10.223,
+    10.225,
+    10.222,
+    10.223
+   ],
+   "mde-ocpp-d": [
+    14.79,
+    14.77,
+    14.97,
+    14.815,
+    14.794,
+    14.551,
+    14.78,
+    14.533,
+    14.795
+   ],
+   "cut-cpp-f": [
+    73.318,
+    73.553,
+    73.361,
+    73.135,
+    73.215,
+    73.085,
+    73.29,
+    73.368,
+    73.546
+   ],
+   "cut-cpp-d": [
+    74.239,
+    74.763,
+    74.255,
+    74.518,
+    74.426,
+    74.286,
+    74.166,
+    74.296,
+    74.327
+   ],
+   "cut-ocpp-f": [
+    10.224,
+    10.226,
+    10.229,
+    10.232,
+    10.229,
+    10.225,
+    10.225,
+    10.28,
+    10.225
+   ],
+   "cut-ocpp-d": [
+    15.341,
+    14.793,
+    14.778,
+    14.763,
+    17.047,
+    14.746,
+    14.767,
+    14.535,
+    14.535
+   ],
+   "spectral-cpp-f": [
+    73.351,
+    73.411,
+    73.231,
+    73.438,
+    73.259,
+    73.086,
+    73.24,
+    73.266,
+    73.254
+   ],
+   "spectral-cpp-d": [
+    74.211,
+    74.329,
+    74.271,
+    74.38,
+    74.214,
+    74.241,
+    74.288,
+    74.303,
+    74.144
+   ],
+   "spectral-ocpp-f": [
+    10.227,
+    10.225,
+    10.222,
+    10.225,
+    10.229,
+    10.22,
+    10.223,
+    10.224,
+    10.22
+   ],
+   "spectral-ocpp-d": [
+    14.775,
+    14.756,
+    14.788,
+    14.757,
+    14.542,
+    14.765,
+    14.817,
+    14.792,
+    14.796
+   ]
+  },
+  "oneSourceToStereo": {
+   "R-d": [
+    0.194,
+    0.195,
+    0.195,
+    0.194,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195
+   ],
+   "md-ocpp-d": [
+    0.196,
+    0.196,
+    0.199,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196
+   ],
+   "R-f": [
+    0.124,
+    0.125,
+    0.124,
+    0.124,
+    0.124,
+    0.124,
+    0.125,
+    0.124,
+    0.124
+   ],
+   "md-ocpp-f": [
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088
+   ],
+   "mde-cpp-f": [
+    0.124,
+    0.125,
+    0.124,
+    0.124,
+    0.124,
+    0.124,
+    0.124,
+    0.125,
+    0.126
+   ],
+   "mde-cpp-d": [
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195
+   ],
+   "mde-ocpp-f": [
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088
+   ],
+   "mde-ocpp-d": [
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196
+   ],
+   "cut-cpp-f": [
+    0.124,
+    0.124,
+    0.124,
+    0.124,
+    0.125,
+    0.124,
+    0.124,
+    0.125,
+    0.125
+   ],
+   "cut-cpp-d": [
+    0.195,
+    0.195,
+    0.196,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195
+   ],
+   "cut-ocpp-f": [
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.089,
+    0.088,
+    0.09,
+    0.088
+   ],
+   "cut-ocpp-d": [
+    0.197,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.197
+   ],
+   "spectral-cpp-f": [
+    0.124,
+    0.124,
+    0.124,
+    0.125,
+    0.123,
+    0.125,
+    0.124,
+    0.124,
+    0.124
+   ],
+   "spectral-cpp-d": [
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195,
+    0.195
+   ],
+   "spectral-ocpp-f": [
+    0.088,
+    0.091,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088,
+    0.088
+   ],
+   "spectral-ocpp-d": [
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196,
+    0.196
+   ]
+  },
+  "karplus32": {
+   "R-d": [
+    19.868,
+    19.94,
+    19.891,
+    19.951,
+    19.696,
+    19.766,
+    19.899,
+    19.673,
+    19.744
+   ],
+   "md-ocpp-d": [
+    21.009,
+    21.463,
+    21.232,
+    20.975,
+    20.664,
+    21.546,
+    21.215,
+    21.289,
+    21.237
+   ],
+   "R-f": [
+    22.216,
+    22.238,
+    22.22,
+    22.525,
+    22.331,
+    22.601,
+    22.385,
+    22.216,
+    23.265
+   ],
+   "md-ocpp-f": [
+    20.163,
+    20.238,
+    20.208,
+    20.215,
+    20.402,
+    20.108,
+    20.117,
+    20.141,
+    20.284
+   ],
+   "mde-cpp-f": [
+    22.612,
+    22.202,
+    22.176,
+    22.398,
+    22.303,
+    22.291,
+    22.303,
+    22.187,
+    22.319
+   ],
+   "mde-cpp-d": [
+    19.791,
+    19.77,
+    19.635,
+    19.659,
+    20.016,
+    19.839,
+    20.145,
+    19.743,
+    20.085
+   ],
+   "mde-ocpp-f": [
+    20.224,
+    20.135,
+    20.393,
+    20.185,
+    20.19,
+    20.129,
+    20.139,
+    20.446,
+    20.42
+   ],
+   "mde-ocpp-d": [
+    20.949,
+    21.053,
+    21.223,
+    21.272,
+    21.032,
+    21.071,
+    21.021,
+    21.026,
+    21.134
+   ],
+   "cut-cpp-f": [
+    22.213,
+    22.222,
+    22.314,
+    22.737,
+    22.227,
+    22.315,
+    22.205,
+    22.206,
+    22.227
+   ],
+   "cut-cpp-d": [
+    19.893,
+    19.856,
+    20.103,
+    20.041,
+    20.018,
+    20.111,
+    19.957,
+    19.724,
+    20.134
+   ],
+   "cut-ocpp-f": [
+    13.348,
+    13.234,
+    13.284,
+    13.197,
+    13.226,
+    13.303,
+    13.396,
+    13.282,
+    13.3
+   ],
+   "cut-ocpp-d": [
+    14.966,
+    14.823,
+    14.866,
+    14.871,
+    14.736,
+    14.774,
+    14.861,
+    14.821,
+    14.697
+   ],
+   "spectral-cpp-f": [
+    22.978,
+    22.349,
+    22.844,
+    22.397,
+    22.287,
+    22.196,
+    22.324,
+    22.385,
+    23.146
+   ],
+   "spectral-cpp-d": [
+    20.034,
+    19.831,
+    19.855,
+    19.987,
+    19.88,
+    19.699,
+    19.652,
+    19.868,
+    20.013
+   ],
+   "spectral-ocpp-f": [
+    20.246,
+    20.177,
+    20.138,
+    20.45,
+    20.412,
+    20.186,
+    20.135,
+    20.565,
+    20.19
+   ],
+   "spectral-ocpp-d": [
+    21.245,
+    21.109,
+    21.183,
+    21.366,
+    21.205,
+    21.228,
+    21.215,
+    21.275,
+    21.448
+   ]
+  },
+  "zitaRev": {
+   "R-d": [
+    21.374,
+    21.139,
+    21.47,
+    21.272,
+    21.288,
+    21.63,
+    21.176,
+    21.167,
+    21.25
+   ],
+   "md-ocpp-d": [
+    18.817,
+    18.543,
+    18.72,
+    18.562,
+    18.581,
+    18.648,
+    18.528,
+    18.675,
+    18.685
+   ],
+   "R-f": [
+    29.326,
+    29.346,
+    29.294,
+    29.425,
+    29.354,
+    29.389,
+    29.354,
+    29.529,
+    29.443
+   ],
+   "md-ocpp-f": [
+    17.447,
+    17.484,
+    17.51,
+    17.492,
+    17.54,
+    17.55,
+    17.547,
+    17.452,
+    17.612
+   ],
+   "mde-cpp-f": [
+    29.292,
+    29.377,
+    29.337,
+    29.513,
+    29.322,
+    29.303,
+    29.479,
+    29.332,
+    29.325
+   ],
+   "mde-cpp-d": [
+    21.411,
+    21.434,
+    21.477,
+    21.14,
+    21.429,
+    21.304,
+    21.254,
+    21.438,
+    21.351
+   ],
+   "mde-ocpp-f": [
+    17.52,
+    17.488,
+    17.483,
+    17.475,
+    17.466,
+    17.485,
+    17.497,
+    17.572,
+    17.512
+   ],
+   "mde-ocpp-d": [
+    18.684,
+    18.672,
+    18.632,
+    18.633,
+    18.611,
+    18.728,
+    18.709,
+    18.826,
+    18.768
+   ],
+   "cut-cpp-f": [
+    29.323,
+    29.445,
+    29.302,
+    29.435,
+    29.333,
+    29.425,
+    29.549,
+    29.438,
+    29.596
+   ],
+   "cut-cpp-d": [
+    21.301,
+    21.187,
+    21.168,
+    21.522,
+    21.42,
+    21.363,
+    21.302,
+    21.484,
+    21.42
+   ],
+   "cut-ocpp-f": [
+    17.522,
+    17.555,
+    17.539,
+    17.544,
+    17.516,
+    17.493,
+    17.528,
+    17.586,
+    17.512
+   ],
+   "cut-ocpp-d": [
+    18.572,
+    18.572,
+    18.531,
+    18.483,
+    18.583,
+    18.711,
+    18.618,
+    18.571,
+    18.679
+   ],
+   "spectral-cpp-f": [
+    29.278,
+    29.532,
+    29.492,
+    29.355,
+    29.324,
+    29.326,
+    29.29,
+    29.286,
+    29.396
+   ],
+   "spectral-cpp-d": [
+    21.558,
+    21.173,
+    21.483,
+    21.6,
+    21.221,
+    21.396,
+    21.381,
+    21.317,
+    21.343
+   ],
+   "spectral-ocpp-f": [
+    17.502,
+    17.476,
+    17.406,
+    17.472,
+    17.501,
+    17.438,
+    17.477,
+    17.425,
+    17.451
+   ],
+   "spectral-ocpp-d": [
+    18.538,
+    18.686,
+    18.597,
+    18.538,
+    18.55,
+    18.544,
+    18.539,
+    18.635,
+    18.618
+   ]
+  },
+  "virtualAnalog": {
+   "R-d": [
+    20.324,
+    20.319,
+    20.324,
+    20.328,
+    20.329,
+    20.478,
+    20.328,
+    20.318,
+    20.324
+   ],
+   "md-ocpp-d": [
+    13.08,
+    13.068,
+    13.091,
+    13.053,
+    13.07,
+    13.086,
+    13.072,
+    13.046,
+    13.034
+   ],
+   "R-f": [
+    32.339,
+    31.37,
+    31.347,
+    31.406,
+    31.405,
+    32.386,
+    31.348,
+    31.36,
+    31.352
+   ],
+   "md-ocpp-f": [
+    29.756,
+    29.8,
+    29.792,
+    29.883,
+    29.873,
+    29.755,
+    29.796,
+    29.761,
+    29.801
+   ],
+   "mde-cpp-f": [
+    32.876,
+    31.232,
+    31.231,
+    31.311,
+    31.815,
+    31.268,
+    31.314,
+    31.846,
+    31.304
+   ],
+   "mde-cpp-d": [
+    20.378,
+    20.387,
+    20.415,
+    20.387,
+    20.389,
+    20.385,
+    20.387,
+    20.381,
+    20.377
+   ],
+   "mde-ocpp-f": [
+    29.796,
+    29.754,
+    29.791,
+    29.824,
+    29.77,
+    29.761,
+    29.816,
+    29.785,
+    29.798
+   ],
+   "mde-ocpp-d": [
+    13.073,
+    13.075,
+    13.08,
+    13.092,
+    13.054,
+    13.035,
+    13.107,
+    13.072,
+    13.09
+   ],
+   "cut-cpp-f": [
+    31.314,
+    31.637,
+    31.393,
+    31.255,
+    31.313,
+    31.254,
+    31.362,
+    31.328,
+    31.199
+   ],
+   "cut-cpp-d": [
+    20.389,
+    20.395,
+    20.381,
+    20.383,
+    20.382,
+    20.379,
+    20.392,
+    20.381,
+    20.43
+   ],
+   "cut-ocpp-f": [
+    29.852,
+    29.839,
+    29.837,
+    29.799,
+    29.882,
+    29.781,
+    29.804,
+    29.838,
+    29.855
+   ],
+   "cut-ocpp-d": [
+    13.047,
+    13.097,
+    13.104,
+    13.051,
+    13.067,
+    13.092,
+    13.092,
+    13.083,
+    13.047
+   ],
+   "spectral-cpp-f": [
+    31.221,
+    31.265,
+    32.171,
+    31.276,
+    31.342,
+    31.43,
+    31.234,
+    31.27,
+    32.181
+   ],
+   "spectral-cpp-d": [
+    20.38,
+    20.395,
+    20.39,
+    20.379,
+    20.383,
+    20.379,
+    20.383,
+    20.391,
+    20.387
+   ],
+   "spectral-ocpp-f": [
+    29.765,
+    29.801,
+    29.766,
+    29.75,
+    29.84,
+    29.789,
+    29.821,
+    29.868,
+    29.836
+   ],
+   "spectral-ocpp-d": [
+    13.043,
+    13.049,
+    13.08,
+    13.093,
+    13.082,
+    13.097,
+    13.092,
+    13.097,
+    13.079
+   ]
+  },
+  "multibandfilter": {
+   "R-d": [
+    5.044,
+    5.041,
+    5.04,
+    5.07,
+    5.042,
+    5.044,
+    5.041,
+    5.041,
+    5.058
+   ],
+   "md-ocpp-d": [
+    5.874,
+    5.542,
+    5.753,
+    5.542,
+    5.543,
+    5.541,
+    5.749,
+    5.873,
+    5.606
+   ],
+   "R-f": [
+    9.681,
+    9.679,
+    9.687,
+    9.678,
+    9.68,
+    9.675,
+    9.679,
+    9.68,
+    9.676
+   ],
+   "md-ocpp-f": [
+    4.982,
+    4.985,
+    4.975,
+    4.984,
+    4.979,
+    4.986,
+    4.984,
+    4.983,
+    4.978
+   ],
+   "mde-cpp-f": [
+    9.673,
+    9.692,
+    9.679,
+    9.679,
+    9.678,
+    9.667,
+    9.679,
+    9.68,
+    9.675
+   ],
+   "mde-cpp-d": [
+    6.4,
+    6.397,
+    6.394,
+    6.396,
+    6.398,
+    6.396,
+    6.398,
+    6.398,
+    6.401
+   ],
+   "mde-ocpp-f": [
+    4.982,
+    4.977,
+    4.985,
+    4.967,
+    4.986,
+    4.979,
+    4.974,
+    4.984,
+    4.979
+   ],
+   "mde-ocpp-d": [
+    5.542,
+    5.872,
+    5.754,
+    5.748,
+    5.753,
+    8.074,
+    5.75,
+    9.377,
+    5.542
+   ],
+   "cut-cpp-f": [
+    9.688,
+    9.682,
+    9.679,
+    9.682,
+    9.692,
+    9.666,
+    9.704,
+    9.668,
+    9.699
+   ],
+   "cut-cpp-d": [
+    6.395,
+    6.394,
+    6.395,
+    6.396,
+    6.397,
+    6.395,
+    6.398,
+    6.393,
+    6.396
+   ],
+   "cut-ocpp-f": [
+    4.98,
+    4.979,
+    4.98,
+    4.981,
+    4.983,
+    4.985,
+    4.989,
+    4.976,
+    4.976
+   ],
+   "cut-ocpp-d": [
+    5.542,
+    5.873,
+    5.558,
+    5.544,
+    5.544,
+    5.567,
+    5.874,
+    5.751,
+    5.747
+   ],
+   "spectral-cpp-f": [
+    9.679,
+    9.682,
+    9.677,
+    9.679,
+    9.676,
+    9.677,
+    9.676,
+    9.676,
+    9.684
+   ],
+   "spectral-cpp-d": [
+    6.394,
+    6.401,
+    6.399,
+    6.395,
+    6.412,
+    6.397,
+    6.404,
+    6.395,
+    6.396
+   ],
+   "spectral-ocpp-f": [
+    4.987,
+    4.978,
+    4.979,
+    4.993,
+    4.975,
+    4.987,
+    4.979,
+    4.976,
+    4.97
+   ],
+   "spectral-ocpp-d": [
+    5.541,
+    5.545,
+    5.879,
+    5.745,
+    5.873,
+    5.547,
+    5.549,
+    5.542,
+    5.748
+   ]
+  },
+  "parametric_eq": {
+   "R-d": [
+    233.185,
+    233.458,
+    233.05,
+    233.091,
+    234.071,
+    233.679,
+    234.371,
+    233.273,
+    233.202
+   ],
+   "md-ocpp-d": [
+    170.049,
+    170.627,
+    170.374,
+    170.604,
+    170.936,
+    171.079,
+    170.44,
+    170.731,
+    170.336
+   ],
+   "R-f": [
+    194.225,
+    196.134,
+    194.284,
+    196.2,
+    194.335,
+    194.449,
+    194.435,
+    194.728,
+    195.919
+   ],
+   "md-ocpp-f": [
+    148.826,
+    148.758,
+    148.771,
+    149.066,
+    148.982,
+    148.88,
+    148.562,
+    149.134,
+    148.859
+   ],
+   "mde-cpp-f": [
+    194.46,
+    194.27,
+    194.323,
+    194.303,
+    194.3,
+    194.717,
+    194.31,
+    194.733,
+    194.308
+   ],
+   "mde-cpp-d": [
+    233.616,
+    233.137,
+    234.698,
+    233.948,
+    233.329,
+    234.595,
+    233.913,
+    235.933,
+    233.978
+   ],
+   "mde-ocpp-f": [
+    148.927,
+    147.573,
+    148.025,
+    148.222,
+    148.301,
+    148.052,
+    147.938,
+    148.896,
+    148.008
+   ],
+   "mde-ocpp-d": [
+    169.901,
+    169.944,
+    169.606,
+    169.275,
+    169.55,
+    170.136,
+    169.296,
+    170.363,
+    170.127
+   ],
+   "cut-cpp-f": [
+    194.336,
+    194.436,
+    194.852,
+    194.284,
+    194.271,
+    205.615,
+    194.32,
+    194.785,
+    194.789
+   ],
+   "cut-cpp-d": [
+    233.051,
+    233.264,
+    233.74,
+    232.896,
+    233.808,
+    232.901,
+    233.778,
+    234.702,
+    234.06
+   ],
+   "cut-ocpp-f": [
+    102.056,
+    102.12,
+    103.282,
+    102.347,
+    102.359,
+    102.092,
+    102.396,
+    102.402,
+    102.464
+   ],
+   "cut-ocpp-d": [
+    113.241,
+    113.244,
+    113.16,
+    113.193,
+    113.213,
+    113.708,
+    113.167,
+    113.156,
+    113.146
+   ],
+   "spectral-cpp-f": [
+    194.478,
+    195.097,
+    194.567,
+    194.205,
+    194.601,
+    194.467,
+    194.94,
+    194.782,
+    194.557
+   ],
+   "spectral-cpp-d": [
+    232.914,
+    233.282,
+    234.793,
+    233.734,
+    235.018,
+    235.336,
+    234.246,
+    233.978,
+    232.869
+   ],
+   "spectral-ocpp-f": [
+    148.035,
+    147.905,
+    149.02,
+    149.156,
+    148.8,
+    148.796,
+    147.92,
+    148.155,
+    148.289
+   ],
+   "spectral-ocpp-d": [
+    169.353,
+    169.394,
+    170.007,
+    169.905,
+    170.158,
+    169.311,
+    169.621,
+    169.3,
+    169.165
+   ]
+  }
+ },
+ "nonfinite": {},
+ "cxx_times": {},
+ "check": {
+  "2dKirchhoffThinPlate md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate mde-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate spectral-ocpp-f": {
+   "verdict": "identical"
+  },
+  "2dKirchhoffThinPlate spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString md-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString md-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString mde-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString mde-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString cut-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString cut-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "StiffString spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "StiffString spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "StiffString spectral-ocpp-f": {
+   "verdict": "divergent",
+   "err_db": -20.6,
+   "peak": 0.8783004283905029,
+   "onset": 616,
+   "vs_double_db": -24.0,
+   "ref_vs_double_db": -30.4
+  },
+  "StiffString spectral-ocpp-d": {
+   "verdict": "close",
+   "err_db": -149.4,
+   "peak": 0.8783625364303589,
+   "onset": null
+  },
+  "dx7 md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 mde-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "dx7 spectral-ocpp-f": {
+   "verdict": "identical"
+  },
+  "dx7 spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT mde-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "FFT spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "FFT spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "FFT spectral-ocpp-f": {
+   "verdict": "identical"
+  },
+  "FFT spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell mde-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "englishBell spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "englishBell spectral-ocpp-f": {
+   "verdict": "close",
+   "err_db": -107.4,
+   "peak": 0.8977883458137512,
+   "onset": null
+  },
+  "englishBell spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder mde-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "vocoder spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "vocoder spectral-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.5,
+   "peak": 1.787315011024475,
+   "onset": null
+  },
+  "vocoder spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo mde-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "oneSourceToStereo spectral-ocpp-f": {
+   "verdict": "close",
+   "err_db": -137.9,
+   "peak": 1.4083410501480103,
+   "onset": null
+  },
+  "oneSourceToStereo spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 mde-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "karplus32 spectral-ocpp-f": {
+   "verdict": "identical"
+  },
+  "karplus32 spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev mde-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "zitaRev spectral-ocpp-f": {
+   "verdict": "identical"
+  },
+  "zitaRev spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog md-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog mde-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog cut-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "virtualAnalog spectral-ocpp-f": {
+   "verdict": "identical"
+  },
+  "virtualAnalog spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter md-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -110.2,
+   "peak": 1.0000118017196655,
+   "onset": null
+  },
+  "multibandfilter mde-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter mde-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter mde-ocpp-f": {
+   "verdict": "close",
+   "err_db": -110.2,
+   "peak": 1.0000118017196655,
+   "onset": null
+  },
+  "multibandfilter mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter cut-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter cut-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -110.2,
+   "peak": 1.0000118017196655,
+   "onset": null
+  },
+  "multibandfilter cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter spectral-cpp-f": {
+   "verdict": "identical"
+  },
+  "multibandfilter spectral-cpp-d": {
+   "verdict": "identical"
+  },
+  "multibandfilter spectral-ocpp-f": {
+   "verdict": "close",
+   "err_db": -110.2,
+   "peak": 1.0000118017196655,
+   "onset": null
+  },
+  "multibandfilter spectral-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq md-ocpp-d": {
+   "verdict": "close",
+   "err_db": -208.9,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq md-ocpp-f": {
+   "verdict": "close",
+   "err_db": -82.9,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq mde-cpp-f": {
+   "verdict": "close",
+   "err_db": -81.4,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq mde-cpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq mde-ocpp-f": {
+   "verdict": "close",
+   "err_db": -81.4,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq mde-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq cut-cpp-f": {
+   "verdict": "close",
+   "err_db": -81.4,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq cut-cpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq cut-ocpp-f": {
+   "verdict": "close",
+   "err_db": -81.4,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq cut-ocpp-d": {
+   "verdict": "identical"
+  },
+  "parametric_eq spectral-cpp-f": {
+   "verdict": "close",
+   "err_db": -81.4,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq spectral-cpp-d": {
+   "verdict": "close",
+   "err_db": -239.0,
+   "peak": 0.2035943865776062,
+   "onset": null
+  },
+  "parametric_eq spectral-ocpp-f": {
+   "verdict": "close",
+   "err_db": -81.4,
+   "peak": 0.2035982310771942,
+   "onset": null
+  },
+  "parametric_eq spectral-ocpp-d": {
+   "verdict": "identical"
+  }
+ }
+}
